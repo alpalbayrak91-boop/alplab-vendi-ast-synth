@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: ["main", "feat/**", "codex/**"]
+    tags: ["v*"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-v32:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install zero-dependency package
+        run: pip install --no-deps -e .
+      - name: Enforce zero-chr36 & OPSEC hygiene
+        run: python3 -c "import pathlib; root = pathlib.Path('.'); bad = [p.as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.parts and '__pycache__' not in p.parts and p.read_bytes().count(36) > 0]; assert not bad, bad"
+      - name: Run unit & adversarial Sybil/EqSat test suite
+        run: python3 -Werror -m unittest discover -s tests -p "test_*.py" -v
+      - name: Run CLI verification & AWS-OSS-NOV30-2026 Lock-80 gate
+        run: |
+          proofgate-v32-evomem-vas-eqsat --pbt-trials 2500 --num-seeds 4 --json-out receipt-v32.json --sarif-out report-v32.sarif
+          proofgate-v32-aws-oss-nov30-bridge --repo-root . --json-out aws-oss-receipt.json --sarif-out aws-oss-report.sarif

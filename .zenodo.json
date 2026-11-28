@@ -1,0 +1,12 @@
+{
+  "title": "alplab-vendi-ast-synth v3.2.0: EvoMem-GabaReplay, Exact-Rational Hash-Consed DAG EqSat, Leave-One-Out VAS_2 Sybil Gate, and Lean 4.36.0 Proofs",
+  "version": "3.2.0",
+  "license": "MIT",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Albayrak, Mehmet Alp",
+      "orcid": "0009-0008-9737-4477"
+    }
+  ]
+}

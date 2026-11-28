@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alplab-vendi-ast-synth"
+version = "3.2.0"
+description = "Zero-dependency EvoMem-GabaReplay AST Co-Evolution, Exact-Rational Hash-Consed DAG EqSat, Leave-One-Out VAS_2 Sybil Gate, OASIS SARIF v2.1.0 Verifier, and Pure-Init Lean 4.36.0 Soundness Suite."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mehmet Alp Albayrak" }]
+keywords = [
+    "program-synthesis",
+    "equality-saturation",
+    "e-graphs",
+    "vendi-score",
+    "vendi-anomaly-score",
+    "ast-verification",
+    "lean4",
+    "sarif",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.scripts]
+proofgate-v32-evomem-vas-eqsat = "alplab_vendi_ast_synth.evomem_vas_eqsat_v32:main_cli_v32"
+proofgate-v32-aws-oss-nov30-bridge = "alplab_vendi_ast_synth.aws_oss_nov30_v32_bridge:main_aws_oss_v32_cli"
+
+[project.urls]
+Homepage = "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth"
+Repository = "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth"
+Issues = "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
