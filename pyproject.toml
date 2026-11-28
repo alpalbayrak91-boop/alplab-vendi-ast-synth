@@ -34,6 +34,7 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
+proofgate-v32-evomem-vas-dag = "alplab_vendi_ast_synth.v320_aws_oss_publish_bridge:main_cli_v32"
 proofgate-v32-evomem-vas-eqsat = "alplab_vendi_ast_synth.evomem_vas_eqsat_v32:main_cli_v32"
 proofgate-v32-aws-oss-nov30-bridge = "alplab_vendi_ast_synth.aws_oss_nov30_v32_bridge:main_aws_oss_v32_cli"
 

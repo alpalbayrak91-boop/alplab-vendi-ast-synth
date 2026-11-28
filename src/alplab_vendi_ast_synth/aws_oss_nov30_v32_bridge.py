@@ -298,7 +298,7 @@ def evaluate_aws_oss_nov30_v32_package(
     all_lean = all(r.lean_zero_sorry for r in repos)
 
     if repo_root is not None and repo_root.is_dir():
-        hygiene = audit_repo_tree_hygiene(repo_root, forbid_worker_gmail=False)
+        hygiene = audit_repo_tree_hygiene(repo_root, forbid_worker_gmail=True)
     else:
         hygiene = {"scanned_file_count": 0, "chr36_violations": [], "worker_gmail_violations": [], "clean": True}
 

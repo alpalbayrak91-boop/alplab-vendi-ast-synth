@@ -31,3 +31,17 @@ from .aws_oss_nov30_v32_bridge import (
     evaluate_aws_oss_nov30_v32_package,
     main_aws_oss_v32_cli,
 )
+
+from ._v320_aws_oss_singleton_gate import (
+    GATE_SOURCE_V320_PUB,
+    konu4_v320_github_publish_aws_oss_gate_bps,
+    verify_pure_ast_and_zero_dunder_gate_v320_pub,
+)
+from .v320_aws_oss_publish_bridge import (
+    canonicalize_ast_exactrat_idempotent_v32,
+    compute_dual_tier_ast_seal_v32,
+    is_hub_publish_safe_relpath,
+    reconcile_aws_oss_nov30_lock80_v32,
+    scan_opsec_and_kural3_hygiene,
+    verify_v320_publish_and_aws_oss_suite,
+)

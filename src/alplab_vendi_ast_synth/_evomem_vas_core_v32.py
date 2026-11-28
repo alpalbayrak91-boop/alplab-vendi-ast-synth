@@ -610,6 +610,25 @@ class HashConsedExactRatEGraphV32:
                     c_sum = self.to_rat(c_sum + c)
                 else:
                     basis[b] = self.to_rat(basis.get(b, Fraction(0, 1)) + c)
+            lattice_rewritten = False
+            for b_id in list(basis.keys()):
+                c_min = basis.get(b_id, Fraction(0, 1))
+                if c_min == 0:
+                    continue
+                nd_b = self.nodes[b_id]
+                if nd_b[0] == "Min" and len(nd_b) == 3:
+                    dual_id = self.memo.get(("Max", nd_b[1], nd_b[2]))
+                    if dual_id is not None and basis.get(dual_id, Fraction(0, 1)) == c_min:
+                        del basis[b_id]
+                        del basis[dual_id]
+                        lattice_rewritten = True
+                        for sub_arg in (nd_b[1], nd_b[2]):
+                            sc, sb = self._split_coeff(sub_arg)
+                            prod_c = self.to_rat(c_min * sc)
+                            if sb == one_id:
+                                c_sum = self.to_rat(c_sum + prod_c)
+                            else:
+                                basis[sb] = self.to_rat(basis.get(sb, Fraction(0, 1)) + prod_c)
             terms: List[int] = []
             for b, coeff in basis.items():
                 if coeff == 0:
@@ -619,6 +638,8 @@ class HashConsedExactRatEGraphV32:
                 terms.append(self.const_id(c_sum))
             if not terms:
                 return self.const_id(0)
+            if lattice_rewritten and len(terms) > 1:
+                return self.saturate_op("Add", terms)
             terms.sort(key=lambda i: self.hashes[i])
             return terms[0] if len(terms) == 1 else self._intern(("Add",) + tuple(terms))
         if op == "Mul":
@@ -733,7 +754,7 @@ class HashConsedExactRatEGraphV32:
             uniq = sorted(set(args), key=lambda i: self.hashes[i])
             return uniq[0] if len(uniq) == 1 else self._intern((op,) + tuple(uniq))
         if op == "Call":
-            # fsporkulubu9 2026-11-28 (IS-K4-GITHUB-PUBLISH-V32): symmetric math.hypot canonicalization
+            # Symmetric math.hypot(a, b) == math.hypot(b, a) canonicalization
             fn_name = args[0]
             call_args = list(args[1:])
             if fn_name == "math.hypot" and len(call_args) == 2:
@@ -1052,8 +1073,21 @@ def compute_dual_tier_ast_defuse_sha256_v32(
     assert_kural3_clean_v32(source_code)
     raw_tree = ast.parse(source_code)
     tier1_raw = hashlib.sha256(ast.unparse(raw_tree).encode("utf-8")).hexdigest()
-    compressed = ExactRatEqSatSplicerV32.compress_ast_via_exactrat_eqsat(source_code)
-    eg, root_id = ExactRatEqSatSplicerV32.build_egraph_root(compressed, entrypoint=entrypoint)
+    dead_pruned_tree = copy.deepcopy(raw_tree)
+    for fn in getattr(dead_pruned_tree, "body", ()):
+        if isinstance(fn, ast.FunctionDef):
+            used_names: Set[str] = set()
+            for st in reversed(fn.body):
+                if isinstance(st, ast.Assign) and len(st.targets) == 1 and isinstance(st.targets[0], ast.Name):
+                    if st.targets[0].id not in used_names:
+                        st._dead_assign = True  # type: ignore[attr-defined]
+                        continue
+                for sub in ast.walk(st):
+                    if isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Load):
+                        used_names.add(sub.id)
+            fn.body = [st for st in fn.body if not getattr(st, "_dead_assign", False)]
+    ast.fix_missing_locations(dead_pruned_tree)
+    eg, root_id = ExactRatEqSatSplicerV32.build_egraph_root(ast.unparse(dead_pruned_tree), entrypoint=entrypoint)
 
     def _canon_sig(eid: int, memo_sig: Dict[int, str]) -> str:
         if eid in memo_sig:
