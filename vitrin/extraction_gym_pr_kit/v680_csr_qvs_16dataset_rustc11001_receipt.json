@@ -1,0 +1,645 @@
+{
+  "package_code": "SAAT-fsporkulubu9-202611290405",
+  "work_item_id": "IS-AFSPORK-56C21D",
+  "version": "6.8.0",
+  "topic_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "marginal_cost_usd": "0.0000 USD",
+  "kural3_chr36_bytes": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "upstream_pr48_url": "https://github.com/egraphs-good/extraction-gym/pull/48",
+  "upstream_pr48_commit": "ea71e33c12f1edf157a644587d8a763131268f1e",
+  "upstream_main_commit": "903ba0f818b50608fe20ae9e0f03c35cb27bc50a",
+  "faster_greedy_dag_coupled_postpass_sha256": "0fc39d3047b76208c6b903ebbfc617aa7cf6a2f2d973a7c267258a23342f4ffa",
+  "beam_qvs_orphan_gc_pr48_fix_sha256": "92ab7f3dbeb1c1b7c34123b565fbf72723d1e431446d1e591d7eb67c6b9a3acf",
+  "cargo_test_extract_suite_passed": 10,
+  "cargo_test_random_cyclic_egraphs": 500,
+  "dataset_count": 16,
+  "zero_regressions_vs_fgd_and_pr48": true,
+  "speedups_vs_v670_receipt_f082ab": {
+    "diospyros/rkt_root_26.json": {
+      "v670_qvs_beam4_us": 840449,
+      "v680_qvs_beam4_us": 24009,
+      "speedup_x": 35.01
+    },
+    "set_covering/chess.json": {
+      "v670_qvs_beam4_us": 14931025,
+      "v680_qvs_beam4_us": 1672377,
+      "speedup_x": 8.93
+    },
+    "tensat/resnet50.json": {
+      "v670_qvs_beam4_us": 4308252,
+      "v680_qvs_beam4_us": 701407,
+      "speedup_x": 6.14
+    }
+  },
+  "rows": [
+    {
+      "dataset": "set_covering/chess.json",
+      "nodes": 121449,
+      "classes": 3272,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": 38,
+          "tree": 75,
+          "median_us": 203807,
+          "trials": 3
+        },
+        "faster-greedy-dag": {
+          "dag": 38,
+          "tree": 75,
+          "median_us": 464548,
+          "trials": 3
+        },
+        "pr48-beam-4": {
+          "dag": 36,
+          "tree": 75,
+          "median_us": 521023,
+          "trials": 3
+        },
+        "coupled-postpass": {
+          "dag": 7,
+          "tree": 75,
+          "median_us": 1861512,
+          "trials": 3
+        },
+        "qvs-beam-4": {
+          "dag": 7,
+          "tree": 75,
+          "median_us": 1672377,
+          "trials": 3
+        }
+      }
+    },
+    {
+      "dataset": "set_covering/test.json",
+      "nodes": 14,
+      "classes": 10,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": 3,
+          "tree": 5,
+          "median_us": 28,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": 3,
+          "tree": 5,
+          "median_us": 35,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": 3,
+          "tree": 5,
+          "median_us": 92,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": 2,
+          "tree": 5,
+          "median_us": 110,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": 2,
+          "tree": 5,
+          "median_us": 167,
+          "trials": 1
+        }
+      }
+    },
+    {
+      "dataset": "tensat/resnet50.json",
+      "nodes": 4350,
+      "classes": 2656,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": 4.396866964176297,
+          "tree": 12109.344144546427,
+          "median_us": 87796,
+          "trials": 3
+        },
+        "faster-greedy-dag": {
+          "dag": 4.396866964176297,
+          "tree": 12109.344144546427,
+          "median_us": 52765,
+          "trials": 3
+        },
+        "pr48-beam-4": {
+          "dag": 4.385794964760862,
+          "tree": 12926.479834997095,
+          "median_us": 113911,
+          "trials": 3
+        },
+        "coupled-postpass": {
+          "dag": 4.385794964760862,
+          "tree": 12926.479834997095,
+          "median_us": 88652,
+          "trials": 3
+        },
+        "qvs-beam-4": {
+          "dag": 4.385794964760862,
+          "tree": 12926.479834997095,
+          "median_us": 701407,
+          "trials": 3
+        }
+      }
+    },
+    {
+      "dataset": "tensat/vgg.json",
+      "nodes": 2726,
+      "classes": 1408,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": 4.852382016833872,
+          "tree": 4.852382016833872,
+          "median_us": 33220,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": 4.850757016778516,
+          "tree": 14.22339005672984,
+          "median_us": 27486,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": 4.850757016778516,
+          "tree": 14.024389063917624,
+          "median_us": 60707,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": 4.850757016778516,
+          "tree": 14.22339005672984,
+          "median_us": 35088,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": 4.850757016778516,
+          "tree": 14.22339005672984,
+          "median_us": 238681,
+          "trials": 1
+        }
+      }
+    },
+    {
+      "dataset": "diospyros/rkt_root_26.json",
+      "nodes": 3172,
+      "classes": 325,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": 3.017999999999998,
+          "tree": 3.028,
+          "median_us": 5089,
+          "trials": 3
+        },
+        "faster-greedy-dag": {
+          "dag": 3.017999999999998,
+          "tree": 3.028,
+          "median_us": 24597,
+          "trials": 3
+        },
+        "pr48-beam-4": {
+          "dag": 3.017999999999998,
+          "tree": 3.028,
+          "median_us": 58048,
+          "trials": 3
+        },
+        "coupled-postpass": {
+          "dag": 3.017999999999998,
+          "tree": 3.028,
+          "median_us": 22352,
+          "trials": 3
+        },
+        "qvs-beam-4": {
+          "dag": 3.017999999999998,
+          "tree": 3.028,
+          "median_us": 24009,
+          "trials": 3
+        }
+      }
+    },
+    {
+      "dataset": "diospyros/vector_2d_conv_2x2_2x2_root_36.json",
+      "nodes": 3764,
+      "classes": 436,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": 13.509999999999998,
+          "tree": 13.533999999999999,
+          "median_us": 6134,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": 13.509999999999998,
+          "tree": 13.536,
+          "median_us": 19010,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": 13.509999999999998,
+          "tree": 13.535999999999998,
+          "median_us": 46056,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": 13.509999999999998,
+          "tree": 13.534999999999998,
+          "median_us": 36628,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": 13.509999999999998,
+          "tree": 13.533999999999999,
+          "median_us": 50835,
+          "trials": 1
+        }
+      }
+    },
+    {
+      "dataset": "maxsat/hamming6-2.clq.json",
+      "nodes": 3777,
+      "classes": 3713,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": -1824,
+          "tree": -3648,
+          "median_us": 8941,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": -1824,
+          "tree": -3648,
+          "median_us": 22057,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": -2816,
+          "tree": -3648,
+          "median_us": 38102,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": -2816,
+          "tree": -3648,
+          "median_us": 1027388,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": -2816,
+          "tree": -3648,
+          "median_us": 1510309,
+          "trials": 1
+        }
+      }
+    },
+    {
+      "dataset": "maxsat/maxcut-140-630-0.7-1.json",
+      "nodes": 1541,
+      "classes": 1401,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": -630,
+          "tree": -1260,
+          "median_us": 2366,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": -630,
+          "tree": -1260,
+          "median_us": 5426,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": -1062,
+          "tree": -1260,
+          "median_us": 14392,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": -1074,
+          "tree": -1260,
+          "median_us": 259398,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": -1074,
+          "tree": -1260,
+          "median_us": 277884,
+          "trials": 1
+        }
+      }
+    },
+    {
+      "dataset": "impress/mul512.json",
+      "nodes": 10275,
+      "classes": 9127,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": 149213,
+          "tree": 156003,
+          "median_us": 82943,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": 136680,
+          "tree": 173356,
+          "median_us": 148055,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": 136680,
+          "tree": 173356,
+          "median_us": 109454,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": 136680,
+          "tree": 173356,
+          "median_us": 164666,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": 136680,
+          "tree": 173356,
+          "median_us": 287196,
+          "trials": 1
+        }
+      }
+    },
+    {
+      "dataset": "rover/fir_8_tap_6iteration_egraph.json",
+      "nodes": 8837,
+      "classes": 1022,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": 5936,
+          "tree": 5936,
+          "median_us": 88591,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": 5936,
+          "tree": 5965,
+          "median_us": 176395,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": 5936,
+          "tree": 5965,
+          "median_us": 443588,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": 5936,
+          "tree": 5965,
+          "median_us": 250093,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": 5936,
+          "tree": 5965,
+          "median_us": 586054,
+          "trials": 1
+        }
+      }
+    },
+    {
+      "dataset": "herbie/1501.json",
+      "nodes": 34163,
+      "classes": 2152,
+      "roots": 8,
+      "extractors": {
+        "bottom-up": {
+          "dag": 1989,
+          "tree": 3406,
+          "median_us": 110419,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": 1477,
+          "tree": 3406,
+          "median_us": 247449,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": 1477,
+          "tree": 3406,
+          "median_us": 1045014,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": 1477,
+          "tree": 3406,
+          "median_us": 374971,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": 1477,
+          "tree": 3406,
+          "median_us": 1105028,
+          "trials": 1
+        }
+      }
+    },
+    {
+      "dataset": "eggcc-bril/bool.bril.json",
+      "nodes": 133,
+      "classes": 78,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": 13,
+          "tree": 14,
+          "median_us": 383,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": 13,
+          "tree": 14,
+          "median_us": 426,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": 13,
+          "tree": 14,
+          "median_us": 423,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": 13,
+          "tree": 14,
+          "median_us": 485,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": 13,
+          "tree": 14,
+          "median_us": 772,
+          "trials": 1
+        }
+      }
+    },
+    {
+      "dataset": "babble/bench000_it0.json",
+      "nodes": 612,
+      "classes": 500,
+      "roots": 8,
+      "extractors": {
+        "bottom-up": {
+          "dag": 85,
+          "tree": 134,
+          "median_us": 541,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": 85,
+          "tree": 134,
+          "median_us": 2234,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": 85,
+          "tree": 134,
+          "median_us": 3705,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": 85,
+          "tree": 134,
+          "median_us": 7317,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": 85,
+          "tree": 134,
+          "median_us": 15708,
+          "trials": 1
+        }
+      }
+    },
+    {
+      "dataset": "lean-egg/PR53:Activations_1.json",
+      "nodes": 30,
+      "classes": 17,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": 2,
+          "tree": 2,
+          "median_us": 46,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": 2,
+          "tree": 2,
+          "median_us": 61,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": 2,
+          "tree": 2,
+          "median_us": 138,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": 2,
+          "tree": 2,
+          "median_us": 118,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": 2,
+          "tree": 2,
+          "median_us": 234,
+          "trials": 1
+        }
+      }
+    },
+    {
+      "dataset": "lean-egg/PR53:Explosion_1.json",
+      "nodes": 15,
+      "classes": 9,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": 2,
+          "tree": 2,
+          "median_us": 41,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": 2,
+          "tree": 2,
+          "median_us": 52,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": 2,
+          "tree": 2,
+          "median_us": 107,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": 2,
+          "tree": 2,
+          "median_us": 71,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": 2,
+          "tree": 2,
+          "median_us": 117,
+          "trials": 1
+        }
+      }
+    },
+    {
+      "dataset": "dummy_examples/choice.json",
+      "nodes": 88,
+      "classes": 71,
+      "roots": 1,
+      "extractors": {
+        "bottom-up": {
+          "dag": 52,
+          "tree": 52,
+          "median_us": 124,
+          "trials": 1
+        },
+        "faster-greedy-dag": {
+          "dag": 52,
+          "tree": 52,
+          "median_us": 263,
+          "trials": 1
+        },
+        "pr48-beam-4": {
+          "dag": 37,
+          "tree": 69,
+          "median_us": 500,
+          "trials": 1
+        },
+        "coupled-postpass": {
+          "dag": 37,
+          "tree": 69,
+          "median_us": 600,
+          "trials": 1
+        },
+        "qvs-beam-4": {
+          "dag": 37,
+          "tree": 69,
+          "median_us": 1313,
+          "trials": 1
+        }
+      }
+    }
+  ]
+}
