@@ -37,3 +37,6 @@ Developed with AI-assisted synthesis and verification workflows under human arch
 
 - **Module**: `src/alplab_vendi_ast_synth/shiftscreen_ohsf_bn_ebh_vendi_v20.py` (`proofgate-shiftscreen-ohsf-bn-v20 --self-test`)
 - **Formal Kernel**: `formal/ShiftScreenOhsfBnConformalEbhV20Soundness.lean` (22/22 pure-Init Lean 4.36.0 theorems, `--trust=0 -DwarningAsError=true`, `0 sorryAx`)
+
+## ShiftScreen-RNHT-OHSF-Vendi v3.0.0 (`IS-AFSPORK-D0BB41`)
+- Closes `OHSF-V20-D1..D5` via Symmetric Radon-Nikodym Horvitz-Thompson (`RN-HT`) censored delayed conformal selection (`E_H0 = 71/121 <= 1`), tie-safe atom-prefix within-group e-values, `O(K^2)` Beta-integral between-group e-values, budget-safe `ep-BH` + exact `Fraction` Closed `e-BH`, 420,768-row 12-station UCI PRSA Beijing PM2.5 field benchmark (`DOI: 10.24432/C5RK5G`), ProofGate `/v2/audit/ohsf-ebh` router, 10-operator `qVS_2 = 9.619082 >= 3.0`, and 24/24 `--trust=0` Lean 4.36.0 theorems.

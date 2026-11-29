@@ -1,0 +1,217 @@
+{
+  "work_item": "IS-AFSPORK-D0BB41",
+  "package_code": "SAAT-fsporkulubu9-202611290520",
+  "module_version": "3.0.0",
+  "operator_id": "OP-K4-SHIFTSCREEN-RNHT-CENSORED-EPBH-V30-GATE-20261129",
+  "deadend_closed": "DEADEND-K4-OHSF-V20-ASYMHT-TIES-UNWEIGHTEDEB-LOOWSUM-20261129",
+  "builds_on_findings": [
+    "BLG-BF595DAC",
+    "BLG-D4A9869E",
+    "BLG-DC5842AF",
+    "BLG-81F11F44",
+    "BLG-DCA85F47"
+  ],
+  "gate_6ring": {
+    "co_names_count": 0,
+    "is_op_guards": 288,
+    "hostile_probes_210": 210,
+    "dunders_invoked": 0,
+    "pbt_trials": 3000,
+    "hessian_mismatches": 0,
+    "min_unit_step_bps": 165,
+    "min_pass_60_bps": 6200,
+    "lock_80_bps": 31400,
+    "max_pass_100_bps": 66200,
+    "live_witness_bps": 62284,
+    "separation_cliff_bps": 34700
+  },
+  "pillar1_exact_rnht_audit": {
+    "d1_counterexample": {
+      "v20_unweighted_censored_e_h0_str": "331/242",
+      "v20_unweighted_censored_e_h0_float": 1.3677686,
+      "v20_asymmetric_ht_e_h0_str": "3551/2662",
+      "v20_asymmetric_ht_e_h0_float": 1.33395943,
+      "v30_symmetric_rnht_e_h0_str": "71/121",
+      "v30_symmetric_rnht_e_h0_float": 0.58677686,
+      "unweighted_breach": true,
+      "asymmetric_ht_breach": true,
+      "symmetric_rnht_valid": true
+    },
+    "exact_27point_rnht_grid": {
+      "grid_points": 27,
+      "all_27_valid_e_le_1_and_fdr_le_q": true,
+      "max_exact_e_h0_rnht": 0.47922963,
+      "max_exact_fdr_ebh": 0.01350623,
+      "sample_rows": [
+        {
+          "m_obs": 1,
+          "B_cov": 1,
+          "pi_min": "1/10",
+          "B_eff_over_m_obs": 10.0,
+          "exact_e_h0_rnht": 0.2238806,
+          "exact_global_null_fdr_ebh": 0.0,
+          "valid": true
+        },
+        {
+          "m_obs": 2,
+          "B_cov": 4,
+          "pi_min": "1/4",
+          "B_eff_over_m_obs": 8.0,
+          "exact_e_h0_rnht": 0.22851772,
+          "exact_global_null_fdr_ebh": 5.356e-05,
+          "valid": true
+        },
+        {
+          "m_obs": 3,
+          "B_cov": 12,
+          "pi_min": "1/2",
+          "B_eff_over_m_obs": 8.0,
+          "exact_e_h0_rnht": 0.37931438,
+          "exact_global_null_fdr_ebh": 0.01350623,
+          "valid": true
+        }
+      ]
+    },
+    "d2_d3_d4_closures": {
+      "d2_v20_within_tied_breach": 10.0,
+      "d2_v30_within_tied_safe": 1.0,
+      "d2_500pbt_max_cond_exp": 1.0,
+      "d3_v20_between_tied_breach": 5.0,
+      "d3_v30_between_beta_exact": 1.0,
+      "d4_v20_op7_weight_sum": 1000000.0001,
+      "d4_v20_global_null_fdr": 1.0,
+      "d4_v30_epbh_mc_null_fdr": 0.0365,
+      "closed_ebh_witness_baseline_k": 0,
+      "closed_ebh_witness_closed_k": 4
+    }
+  },
+  "pillar2_uci_prsa_12station_benchmark": {
+    "dataset": "UCI_PRSA_Beijing_12Station_PM25_DOI_10.24432_C5RK5G",
+    "mode": "FULL_420768_CSV",
+    "stations_count": 12,
+    "total_rows_scanned": 420768,
+    "valid_pm25_rows": 412029,
+    "integer_pm25_pct": 99.96,
+    "hazard_ge150_rows": 63412,
+    "ridge_2013_2014_betas": [
+      -7.272514,
+      0.541993,
+      -0.042025,
+      2.619687,
+      0.424558,
+      -3.775381
+    ],
+    "pi_min_positivity_floor": 0.15,
+    "alpha_fdr_target": 0.1,
+    "delay_regimes": [
+      {
+        "delay_steps": 6,
+        "waves_evaluated": 150,
+        "decisions_evaluated": 1800,
+        "empirical_fdr": 0.01354,
+        "fdr_below_target": true,
+        "empirical_hazard_recall": 0.39447,
+        "true_hazards_detected": 157,
+        "total_hazards_in_stream": 398,
+        "temporal_leakage_violations": 0,
+        "matured_observed_nulls": 338,
+        "matured_censored_dropped": 1136
+      },
+      {
+        "delay_steps": 48,
+        "waves_evaluated": 150,
+        "decisions_evaluated": 1800,
+        "empirical_fdr": 0.01093,
+        "fdr_below_target": true,
+        "empirical_hazard_recall": 0.36935,
+        "true_hazards_detected": 147,
+        "total_hazards_in_stream": 398,
+        "temporal_leakage_violations": 0,
+        "matured_observed_nulls": 323,
+        "matured_censored_dropped": 1109
+      },
+      {
+        "delay_steps": 240,
+        "waves_evaluated": 150,
+        "decisions_evaluated": 1800,
+        "empirical_fdr": 0.01111,
+        "fdr_below_target": true,
+        "empirical_hazard_recall": 0.29648,
+        "true_hazards_detected": 118,
+        "total_hazards_in_stream": 398,
+        "temporal_leakage_violations": 0,
+        "matured_observed_nulls": 290,
+        "matured_censored_dropped": 960
+      },
+      {
+        "delay_steps": "NO_FEEDBACK_FROZEN_OHS",
+        "waves_evaluated": 150,
+        "decisions_evaluated": 1800,
+        "empirical_fdr": 0.01,
+        "fdr_below_target": true,
+        "empirical_hazard_recall": 0.17085,
+        "true_hazards_detected": 68,
+        "total_hazards_in_stream": 398,
+        "temporal_leakage_violations": 0,
+        "matured_observed_nulls": 0,
+        "matured_censored_dropped": 0
+      }
+    ]
+  },
+  "pillar3_alpess_censored_corridor_benchmark": {
+    "alpess_pg17_anchor": {
+      "finding_id": "BLG-BF595DAC",
+      "n_shipments": 108,
+      "total_revenue_usd": "5464.80 USD",
+      "mean_distance_km": 50.5
+    },
+    "n_streams": 80,
+    "horizon_t": 64,
+    "pi_min": 0.15,
+    "temporal_leakage_violations": 0,
+    "sup_fdr_rnht_v30": 0.0,
+    "sup_fdr_pooled_unweighted_breach": 0.7,
+    "fdr_controlled_below_alpha": true,
+    "recall_rnht_v30": 0.18182
+  },
+  "pillar4_creativdc_iai_10op_vendi": {
+    "n_operators": 10,
+    "raw_ast_walk_vs1": 1.400741,
+    "raw_ast_walk_vs2": 1.152338,
+    "pruned_wl2_vs1": 9.822996,
+    "pruned_wl2_vs2": 9.619082,
+    "qvs1": 9.822996,
+    "qvs2": 9.619082,
+    "max_offdiag_cosine": 0.205496,
+    "vendi_target_floor": 3.0,
+    "leave_one_out_vas2": {
+      "op1_rnht_symmetric_propensity_weight": 0.98867,
+      "op2_tie_safe_weighted_quantile_evalue": 0.845642,
+      "op3_exact_beta_integral_between_group_e": 0.867021,
+      "op4_ignatiadis_selfnorm_compound_ep_bh": 0.865504,
+      "op5_closed_ebh_exact_subset_certifier": 0.923234,
+      "op6_causal_censored_quarantine_drain": 0.907638,
+      "op7_lim_thm6_effective_bn_kappa_gate": 0.938477,
+      "op8_alpess_veron_continuous_tariff_bft": 0.973288,
+      "op9_konu_sapmasi_shingle_drift_guard": 0.947997,
+      "op10_pure_ast_2ring_supermod_kernel": 0.990781
+    }
+  },
+  "pillar5_router_v2_ohsf_ebh_probe": {
+    "http_status": 200,
+    "closed_ebh_k": 4,
+    "ep_bh_weight_sum": 4.0
+  },
+  "live_ring_inputs": [
+    99,
+    98,
+    97,
+    98,
+    96,
+    100
+  ],
+  "live_gate_score_bps": 62284,
+  "kural3_chr36_bytes": 0,
+  "cost_usd": "0.0000 USD",
+  "merkle_sha256": "86a1ceff4530608081aa3e78826be501dac42c8e62a049211d62d17df3269d93"
+}

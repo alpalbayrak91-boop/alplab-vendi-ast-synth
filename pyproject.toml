@@ -35,6 +35,7 @@ dependencies = []
 
 [project.scripts]
 proofgate-shiftscreen-ohsf-bn-v20 = "alplab_vendi_ast_synth.shiftscreen_ohsf_bn_ebh_vendi_v20:main_shiftscreen_ohsf_v20_cli"
+proofgate-shiftscreen-rnht-v30 = "alplab_vendi_ast_synth.shiftscreen_rnht_censored_epbh_vendi_v30:main_shiftscreen_rnht_v30_cli"
 proofgate-v32-evomem-vas-eqsat = "alplab_vendi_ast_synth.evomem_vas_eqsat_v32:main_cli_v32"
 proofgate-v32-aws-oss-nov30-bridge = "alplab_vendi_ast_synth.aws_oss_nov30_v32_bridge:main_aws_oss_v32_cli"
 
