@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "alplab-vendi-ast-synth"
-version = "3.2.0"
-description = "Zero-dependency EvoMem-GabaReplay AST Co-Evolution, Exact-Rational Hash-Consed DAG EqSat, Leave-One-Out VAS_2 Sybil Gate, OASIS SARIF v2.1.0 Verifier, and Pure-Init Lean 4.36.0 Soundness Suite."
+version = "6.3.1"
+description = "Zero-dependency EvoMem-GabaReplay AST Co-Evolution, Exact-Rational Hash-Consed DAG EqSat, Leave-One-Out VAS_2 Sybil Gate, ProofGate G69 PDG-Vendi+PROVE SARIF CLI, ProofGate G70 v7.1 Scoped CharLex Entailment-Graph/Leverage/Dissent SARIF CLI & Cloud Run Router, HapBO-LexGate-AST v1.1 PoolDPP-Schur Operator, and Pure-Init Lean 4.36.0 Soundness Suite."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -19,6 +19,10 @@ keywords = [
     "ast-verification",
     "lean4",
     "sarif",
+    "entailment-graph",
+    "pdg-vendi",
+    "hapbo",
+    "pooldpp",
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -36,6 +40,11 @@ dependencies = []
 [project.scripts]
 proofgate-v32-evomem-vas-eqsat = "alplab_vendi_ast_synth.evomem_vas_eqsat_v32:main_cli_v32"
 proofgate-v32-aws-oss-nov30-bridge = "alplab_vendi_ast_synth.aws_oss_nov30_v32_bridge:main_aws_oss_v32_cli"
+proofgate-g69-pdg-prove-sarif = "alplab_vendi_ast_synth.proofgate_g69_cli_router:main_g69_cli"
+proofgate-g70-eg-lev-dissent-sarif = "alplab_vendi_ast_synth.proofgate_g70_cli_router:main_g70_cli"
+proofgate-g70-v70-baseline-sarif = "alplab_vendi_ast_synth.v630_g70_eg_residue_lev_dissent_sarif:main_cli_g70"
+proofgate-g70-v71-scoped-sarif = "alplab_vendi_ast_synth.v631_g70_scoped_charlex_eg_vendi_sarif:main_cli_g70_v71"
+alplab-hapbo-lexgate-ast = "alplab_vendi_ast_synth.hapbo_lexgate_ast_operator:main_hapbo_lexgate_cli"
 
 [project.urls]
 Homepage = "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth"
