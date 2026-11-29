@@ -34,6 +34,7 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
+alplab-vendi-ast-synth-g69 = "alplab_vendi_ast_synth.gate69_sarif_cli_fastapi:main"
 proofgate-v32-evomem-vas-eqsat = "alplab_vendi_ast_synth.evomem_vas_eqsat_v32:main_cli_v32"
 proofgate-v32-aws-oss-nov30-bridge = "alplab_vendi_ast_synth.aws_oss_nov30_v32_bridge:main_aws_oss_v32_cli"
 
