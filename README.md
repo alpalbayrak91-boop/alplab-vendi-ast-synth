@@ -32,3 +32,8 @@ This independent, non-VC-funded MIT open-source project runs zero-dependency Pyt
 ## Transparent AI-Assisted Engineering Disclosure
 
 Developed with AI-assisted synthesis and verification workflows under human architectural direction and review by Mehmet Alp Albayrak ([ORCID 0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477)), aligned with [NLnet Foundation Generative AI Policy v2.0](https://nlnet.nl/foundation/policies/generativeAI/). Every theorem and gate is deterministically verified by Python unit/property tests and the Lean 4.36.0 (`--trust=0`, `0 sorryAx`) kernel.
+
+## ShiftScreen-OHSF-BN-Vendi v2.0.0 (Delayed-Label OHSF & Exact-Rational B/n Phase Gate)
+
+- **Module**: `src/alplab_vendi_ast_synth/shiftscreen_ohsf_bn_ebh_vendi_v20.py` (`proofgate-shiftscreen-ohsf-bn-v20 --self-test`)
+- **Formal Kernel**: `formal/ShiftScreenOhsfBnConformalEbhV20Soundness.lean` (22/22 pure-Init Lean 4.36.0 theorems, `--trust=0 -DwarningAsError=true`, `0 sorryAx`)
