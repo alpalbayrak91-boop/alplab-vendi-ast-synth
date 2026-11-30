@@ -8,8 +8,62 @@ import json
 import pathlib
 import sys
 
-import pytest
+try:
+    import pytest  # type: ignore
+except ImportError:
+    import contextlib as _ctxlib
+    import math as _math
+    import re as _re
 
+    class _ApproxVal:
+        def __init__(self, expected, rel=None, abs=None):
+            self.expected = expected
+            self.rel = 1e-6 if rel is None else rel
+            self.abs = 1e-12 if abs is None else abs
+        def __eq__(self, actual):
+            try:
+                tol = max(self.abs, self.rel * abs(float(self.expected)))
+                return abs(float(actual) - float(self.expected)) <= tol
+            except Exception:
+                return actual == self.expected
+
+    class _MarkNS:
+        @staticmethod
+        def parametrize(argnames, argvalues):
+            def _deco(fn):
+                fn._parametrize_cases = (argnames, list(argvalues))
+                return fn
+            return _deco
+        def __getattr__(self, _name):
+            return lambda *a, **kw: (a[0] if (len(a) == 1 and callable(a[0]) and not kw) else (lambda fn: fn))
+
+    class _ExcInfo:
+        def __init__(self):
+            self.value = None
+
+    class _PytestFallback:
+        mark = _MarkNS()
+        @staticmethod
+        def approx(expected, rel=None, abs=None):
+            return _ApproxVal(expected, rel=rel, abs=abs)
+        @staticmethod
+        @_ctxlib.contextmanager
+        def raises(exc_type, match=None):
+            info = _ExcInfo()
+            try:
+                yield info
+            except exc_type as exc:
+                info.value = exc
+                if match is not None and not _re.search(match, str(exc)):
+                    raise AssertionError(f"{exc!r} did not match {match!r}")
+                return
+            raise AssertionError(f"Did not raise {exc_type}")
+        @staticmethod
+        def skip(msg=""):
+            import unittest as _ut
+            raise _ut.SkipTest(msg)
+
+    pytest = _PytestFallback()  # type: ignore
 _ROOT = pathlib.Path(__file__).resolve().parents[1]
 for _cand in (_ROOT / "src" / "alplab_vendi_ast_synth", _ROOT / "tools"):
     if _cand.is_dir() and str(_cand) not in sys.path:
