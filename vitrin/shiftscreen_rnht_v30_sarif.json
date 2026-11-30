@@ -1,0 +1,58 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "ProofGate-ShiftScreen-RNHT-OHSF-Vendi-Auditor",
+          "version": "3.0.0",
+          "informationUri": "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth",
+          "rules": [
+            {
+              "id": "PG-OHSF-V30-RNHT-CENSORING",
+              "shortDescription": {
+                "text": "Symmetric Radon-Nikodym Horvitz-Thompson selective-audit gate"
+              }
+            },
+            {
+              "id": "PG-OHSF-V30-TIE-BETA-EXACT",
+              "shortDescription": {
+                "text": "Tie-safe within-group & exact Beta-integral between-group e-values"
+              }
+            },
+            {
+              "id": "PG-OHSF-V30-EPBH-CLOSED",
+              "shortDescription": {
+                "text": "Budget-safe ep-BH & exact Fraction Closed e-BH recertification"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "PG-OHSF-V30-RNHT-CENSORING",
+          "level": "note",
+          "message": {
+            "text": "Closed v2.0.0 unweighted censored breach (331/242 > 1) and asymmetric HT breach (3551/2662 > 1) via Symmetric RN-HT (71/121 <= 1)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/alplab_vendi_ast_synth/shiftscreen_rnht_censored_epbh_vendi_v30.py"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "workItem": "IS-AFSPORK-D0BB41",
+        "liveGateScoreBps": 62284,
+        "merkleSha256": "86a1ceff4530608081aa3e78826be501dac42c8e62a049211d62d17df3269d93",
+        "kural3Chr36Bytes": 0
+      }
+    }
+  ]
+}
