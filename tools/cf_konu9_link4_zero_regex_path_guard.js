@@ -1,7 +1,9 @@
 // KONU-9-MIKRO-URUN-KREDI & KONU-4-ONCU-ARGE-VITRIN — Zero-Regex / Zero-chr(36) Cloudflare Worker Guard
-// Paket: EYLEM-12641-11301750 | Dayanak: V15-TUR-20261128190015-BED176 & V15-TUR-20261130012613-BB82A1
-// KURAL-3 strict: 0 chr(36) characters. Immune to both "chr(36) -> USD" regex anchor corruption,
-// "\\x24" double-escaped hex-anchor defects, double-percent "%252e" traversal, and split-nibble "%25%32%65" traversal.
+// Paket: FLEX-202611301640-D3C51A (extends EYLEM-12641-11301750) | Dayanak: V15-TUR-20261130164320-9F22C3
+// KURAL-3 strict: 0 chr(36) characters. Immune to "chr(36) -> USD" anchor corruption,
+// "\\x24" double-escaped hex-anchor defects, double-percent "%252e" traversal, split-nibble "%25%32%65"
+// traversal, WHATWG URL.pathname setter double-dot parser differentials, malformed percent escapes,
+// encoded slashes ("%2f" / "%252f"), and percent-encoded control bytes ("%00" / "%2500").
 
 const FORBIDDEN_SLUGS = new Set([
   "__proto__",
@@ -39,11 +41,68 @@ function hexNibbleValue(c) {
   return -1;
 }
 
+export function asciiLowerZeroRegex(str) {
+  const s = String(str || "");
+  let out = "";
+  for (let i = 0; i < s.length; i += 1) {
+    const c = s.charCodeAt(i);
+    if (c >= 65 && c <= 90) {
+      out += String.fromCharCode(c + 32);
+    } else {
+      out += s.charAt(i);
+    }
+  }
+  return out;
+}
+
 function hasControlChars(str) {
   for (let i = 0; i < str.length; i += 1) {
     const code = str.charCodeAt(i);
     if (code <= 31 || code === 127) {
       return true;
+    }
+  }
+  return false;
+}
+
+export function hasInvisibleOrControlCodepointZeroRegex(raw) {
+  if (typeof raw !== "string") {
+    return false;
+  }
+  for (let i = 0; i < raw.length; i += 1) {
+    const c = raw.charCodeAt(i);
+    if (
+      c <= 31 ||
+      c === 127 ||
+      c === 160 ||
+      c === 173 ||
+      c === 1564 ||
+      (c >= 8203 && c <= 8207) ||
+      (c >= 8232 && c <= 8238) ||
+      c === 8288 ||
+      (c >= 8294 && c <= 8297) ||
+      c === 65279
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function hasMalformedPercentEscapeZeroRegex(raw) {
+  if (typeof raw !== "string") {
+    return true;
+  }
+  const n = raw.length;
+  for (let i = 0; i < n; i += 1) {
+    if (raw.charCodeAt(i) === 37) {
+      if (i + 2 >= n) {
+        return true;
+      }
+      if (hexNibbleValue(raw.charCodeAt(i + 1)) < 0 || hexNibbleValue(raw.charCodeAt(i + 2)) < 0) {
+        return true;
+      }
+      i += 2;
     }
   }
   return false;
@@ -106,6 +165,25 @@ function hasSinglePassTraversalToken(candidate) {
   );
 }
 
+function hasDotSegmentInSlashSplit(str) {
+  const parts = str.split("/");
+  for (let i = 0; i < parts.length; i += 1) {
+    const seg = parts[i];
+    if (seg === "." || seg === "..") {
+      return true;
+    }
+  }
+  return false;
+}
+
+function hasStrictTraversalOrSlashToken(lowerCandidate) {
+  return (
+    hasSinglePassTraversalToken(lowerCandidate) ||
+    lowerCandidate.includes("%2f") ||
+    hasDotSegmentInSlashSplit(lowerCandidate)
+  );
+}
+
 export function hasTraversalToken(raw) {
   const lower = String(raw || "").toLowerCase();
   if (hasSinglePassTraversalToken(lower)) {
@@ -119,6 +197,92 @@ export function hasTraversalToken(raw) {
   return hasSinglePassTraversalToken(unfoldedHex);
 }
 
+export function hasBoundedMultiPassTraversalOrSlashZeroRegex(raw) {
+  if (typeof raw !== "string") {
+    return true;
+  }
+  let cur = raw;
+  for (let step = 0; step < 4; step += 1) {
+    const low = asciiLowerZeroRegex(cur);
+    if (hasStrictTraversalOrSlashToken(low)) {
+      return true;
+    }
+    const pct25 = unfold_pct25_once(low);
+    if (hasStrictTraversalOrSlashToken(pct25)) {
+      return true;
+    }
+    if (step === 3 && low.includes("%25")) {
+      return true;
+    }
+    cur = unfold_ascii_hex_pct_once(cur);
+  }
+  return false;
+}
+
+export function canonicalizeStrictWorkerPathnameZeroRegex(rawPathname) {
+  if (
+    typeof rawPathname !== "string" ||
+    rawPathname.length === 0 ||
+    rawPathname.length > 2048 ||
+    rawPathname.charCodeAt(0) !== 47
+  ) {
+    return { ok: false, status: 400, reason: "PATH_INVALID_OR_TOO_LONG", canonical: "" };
+  }
+  if (hasInvisibleOrControlCodepointZeroRegex(rawPathname)) {
+    return { ok: false, status: 400, reason: "PATH_CONTROL_CHARS", canonical: "" };
+  }
+  if (hasMalformedPercentEscapeZeroRegex(rawPathname)) {
+    return { ok: false, status: 400, reason: "PATH_MALFORMED_PERCENT_ENCODING", canonical: "" };
+  }
+  let cur = rawPathname;
+  for (let step = 0; step < 4; step += 1) {
+    if (hasInvisibleOrControlCodepointZeroRegex(cur)) {
+      return { ok: false, status: 400, reason: "PATH_CONTROL_CHARS", canonical: "" };
+    }
+    const low = asciiLowerZeroRegex(cur);
+    if (hasStrictTraversalOrSlashToken(low) || hasStrictTraversalOrSlashToken(unfold_pct25_once(low))) {
+      return { ok: false, status: 400, reason: "PATH_TRAVERSAL_BLOCKED", canonical: "" };
+    }
+    if (step === 3 && low.includes("%25")) {
+      return { ok: false, status: 400, reason: "PATH_TRAVERSAL_BLOCKED", canonical: "" };
+    }
+    cur = unfold_ascii_hex_pct_once(cur);
+  }
+  if (hasInvisibleOrControlCodepointZeroRegex(cur)) {
+    return { ok: false, status: 400, reason: "PATH_CONTROL_CHARS", canonical: "" };
+  }
+  const finalLow = asciiLowerZeroRegex(cur);
+  if (hasStrictTraversalOrSlashToken(finalLow)) {
+    return { ok: false, status: 400, reason: "PATH_TRAVERSAL_BLOCKED", canonical: "" };
+  }
+  let collapsed = "";
+  let prevSlash = false;
+  for (let i = 0; i < finalLow.length; i += 1) {
+    const ch = finalLow.charCodeAt(i);
+    if (ch === 47) {
+      if (!prevSlash) {
+        collapsed += "/";
+        prevSlash = true;
+      }
+    } else {
+      collapsed += finalLow.charAt(i);
+      prevSlash = false;
+    }
+  }
+  if (collapsed.length === 0) {
+    collapsed = "/";
+  }
+  let end = collapsed.length;
+  while (end > 1 && collapsed.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  const canonical = collapsed.slice(0, end);
+  if (hasDotSegmentInSlashSplit(canonical)) {
+    return { ok: false, status: 400, reason: "PATH_TRAVERSAL_BLOCKED", canonical: "" };
+  }
+  return { ok: true, status: 200, reason: "OK", canonical: canonical };
+}
+
 export function normalizePathnameZeroRegex(pathname) {
   if (typeof pathname !== "string") {
     return { ok: false, reason: "PATH_NOT_STRING", normalized: "" };
@@ -127,6 +291,12 @@ export function normalizePathnameZeroRegex(pathname) {
     return { ok: false, reason: "PATH_TOO_LONG", normalized: "" };
   }
   if (hasControlChars(pathname)) {
+    return { ok: false, reason: "PATH_CONTROL_CHARS", normalized: "" };
+  }
+  if (
+    hasControlChars(unfold_ascii_hex_pct_once(pathname)) ||
+    hasControlChars(unfold_ascii_hex_pct_once(unfold_pct25_once(pathname)))
+  ) {
     return { ok: false, reason: "PATH_CONTROL_CHARS", normalized: "" };
   }
   if (hasTraversalToken(pathname)) {
