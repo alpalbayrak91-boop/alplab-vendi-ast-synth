@@ -1,5 +1,5 @@
 """
-Unittest & Pytest Parity Suite (7 tests) for ZeroTrust-ConeNull-Cert v1.1
+Unittest & Pytest Parity Suite (7 tests) for ZeroTrust-ConeNull-Cert v1.2
 (KONU-12-NE-YAPABILIRIZ | KONU-4-ONCU-ARGE-VITRIN | DEVIR-KONU12-FPR-20261130)
 """
 
@@ -20,6 +20,7 @@ from tools.konu12_zerotrust_conenull_cert_v1 import (  # noqa: E402
     CONE_CERTIFIED,
     CONE_CERTIFIED_RELATIVE,
     CONE_NOT_CERTIFIED,
+    FAIL_CLOSED_MARGIN_BPS,
     VERDICT_KERNEL_VERIFIED,
     VERDICT_NON_FALSIFIED,
     AspRule,
@@ -126,10 +127,13 @@ class TestKonu12ZeroTrustConeNullCertV1(unittest.TestCase):
         nm = res["null_margin_benchmark_100_folds_arxiv_2611_33786"]
         self.assertGreaterEqual(nm["uncalibrated_parrot_fpr_pct"], 80.0)
         self.assertEqual(nm["null_margin_parrot_fpr_pct"], 0.0)
+        self.assertEqual(nm["subspace_blend_parrot_fpr_pct"], 0.0)
+        self.assertGreaterEqual(nm["subspace_blend_max_single_margin_bps"], 150)
+        self.assertLessEqual(nm["subspace_blend_max_subspace_margin_bps"], 0)
         self.assertGreaterEqual(nm["null_margin_grounded_tpr_pct"], 95.0)
         self.assertEqual(nm["parrot_max_null_margin_bps"], 201)
         self.assertLess(nm["parrot_max_mrr_z"], 2.0)
-        self.assertGreater(nm["grounded_min_mrr_z"], 5.5)
+        self.assertGreater(nm["grounded_min_mrr_z"], 8.0)
 
         t_steps, f_bins = 16, 8
         shared_envelope = [
@@ -162,7 +166,8 @@ class TestKonu12ZeroTrustConeNullCertV1(unittest.TestCase):
         parrot39 = [[tmpl39[t][f] + fold39_rng.gauss(0.0, 0.08) for f in range(f_bins)] for t in range(t_steps)]
         ev39 = InputFreeNullMarginAuditor.evaluate_predictor(train39, sig39, parrot39, min_margin_bps=150)
         self.assertEqual(ev39["null_margin_bps"], 201)
-        self.assertGreater(ev39["mrr_critical_margin_bps"], 201)
+        self.assertEqual(ev39["mrr_critical_margin_bps"], 326)
+        self.assertGreater(ev39["mrr_critical_margin_bps"], ev39["null_margin_bps"])
         self.assertFalse(ev39["input_grounded_pass"])
 
         ev_clone = InputFreeNullMarginAuditor.evaluate_predictor(train39, sig39, tmpl39, min_margin_bps=150)
@@ -170,9 +175,31 @@ class TestKonu12ZeroTrustConeNullCertV1(unittest.TestCase):
         self.assertEqual(ev_clone["calibrated_min_margin_bps"], 150)
         self.assertFalse(ev_clone["input_grounded_pass"])
 
-        for extra_seed in (20261201, 20261202, 20261203):
+        fl_deg, _ = InputFreeNullMarginAuditor.meng_dependent_null_floor_bps(0.5, 0.9, 0.8, n_cells=3)
+        self.assertEqual(fl_deg, FAIL_CLOSED_MARGIN_BPS)
+        ev_tiny = InputFreeNullMarginAuditor.evaluate_predictor(
+            [[[0.0, 0.5, 1.0]]], [[0.0, 0.4, 1.0]], [[0.0, 0.41, 1.0]], min_margin_bps=10
+        )
+        self.assertFalse(ev_tiny["input_grounded_pass"])
+
+        rng_orth = random.Random(20261130)
+        orth_train = [
+            [[0.55 * math.cos(0.4 * f) + 0.55 * math.sin(0.5 * t) for f in range(8)] for t in range(16)]
+        ]
+        orth_target = [
+            [0.55 * math.cos(0.4 * f) + 0.55 * math.sin(0.5 * t) + rng_orth.gauss(0.0, 0.35) for f in range(8)]
+            for t in range(16)
+        ]
+        orth_stat, orth_tmpl = InputFreeNullMarginAuditor.fit_input_free_controls(orth_train)
+        orth_blend = [[0.50 * orth_stat[t][f] + 0.50 * orth_tmpl[t][f] for f in range(8)] for t in range(16)]
+        ev_orth_blend = InputFreeNullMarginAuditor.evaluate_predictor(orth_train, orth_target, orth_blend, min_margin_bps=150)
+        self.assertLessEqual(ev_orth_blend["subspace_margin_bps"], 0)
+        self.assertFalse(ev_orth_blend["input_grounded_pass"])
+
+        for extra_seed in (100000, 200000, 300000):
             extra_res = run_full_verification_suite(seed=extra_seed)["null_margin_benchmark_100_folds_arxiv_2611_33786"]
             self.assertEqual(extra_res["null_margin_parrot_fpr_pct"], 0.0)
+            self.assertEqual(extra_res["subspace_blend_parrot_fpr_pct"], 0.0)
             self.assertGreaterEqual(extra_res["null_margin_grounded_tpr_pct"], 95.0)
 
         with open(os.path.abspath(__file__), "r", encoding="utf-8") as fh:

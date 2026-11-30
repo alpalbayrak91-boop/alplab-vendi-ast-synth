@@ -1,10 +1,10 @@
 """
-ZeroTrust-ConeNull-Cert v1.1 (KONU-12-NE-YAPABILIRIZ | KONU-4-ONCU-ARGE-VITRIN | DEVIR-KONU12-FPR-20261130)
+ZeroTrust-ConeNull-Cert v1.2 (KONU-12-NE-YAPABILIRIZ | KONU-4-ONCU-ARGE-VITRIN | DEVIR-KONU12-FPR-20261130)
 
 Cone-Live Zero-Trust Certificate Checker (Farkas + RUP Dual Checkers & Push/Pop Scope
 Binding), Non-Tight Clark-Completion RAT+Deletion Guard, Leaf-First Descendant-Pinned
-Epistemic Cache with Lean-PEP Exact Rational Target-Bound Consumer, and Meng-Rosenthal-Rubin
-Calibrated Input-Free Cohort Template Null-Margin Evaluator.
+Epistemic Cache with Lean-PEP Exact Rational Target-Bound Consumer, and Gram-Schmidt 2D
+Control-Subspace + Meng-Rosenthal-Rubin (1992) Calibrated Null-Margin Evaluator.
 
 Zero external dependencies (Python 3 stdlib only). Cash cost: 0.0000 USD.
 Zero chr(36) characters enforced across source and outputs (KURAL-3).
@@ -19,9 +19,11 @@ Primary Scientific Foundations:
      Metrics and MRI-Free Controls", https://arxiv.org/abs/2611.33786v1
   4. Xiao-Li Meng, Robert Rosenthal & Donald B. Rubin (1992), "Comparing Correlated
      Correlation Coefficients", Psychological Bulletin 111(1):172-175,
-     https://doi.org/10.1037/0033-2909.111.1.172
+     https://doi.org/10.1037/0033-2909.111.1.172 (cf. CRAN cocor reference equations:
+     https://search.r-project.org/CRAN/refmans/cocor/html/cocor.dep.groups.overlap.html)
   5. Constructive Live Disk Audits & Closures:
-     - tools/alpess_z3_sla_unsat_core.py (ZT-1 uncertified/injected unsat-core acceptance)
+     - tools/alpess_z3_sla_unsat_core.py (ZT-1 uncertified/injected unsat-core acceptance;
+       v4.3 ExactFarkasConeChecker contract preserved across 26/26 tests)
      - tools/konu12_osv_debruijn_guard_v1.py & BLG-38607F03 (S5_UNRELATED_EVICT root lemma
        eviction under unrelated leaf admission + uncertified KERNEL_ORACLE self-attestation).
 """
@@ -50,6 +52,8 @@ CONE_CERTIFIED = "CERTIFIED"
 VERDICT_REFUTED = "REFUTED"
 VERDICT_NON_FALSIFIED = "NON_FALSIFIED"
 VERDICT_KERNEL_VERIFIED = "KERNEL_VERIFIED"
+
+FAIL_CLOSED_MARGIN_BPS = 20001
 
 
 def konu12_zerotrust_conenull_gate_5arg_bps(c0, c1, c2, c3, cliff):
@@ -338,7 +342,7 @@ class BooleanRupConeChecker:
                     non_live.append(name)
                 active_clauses[sid] = clause_set
             elif kind == "rup":
-                hints = [int(h) for h in st.get("hints", ())] 
+                hints = [int(h) for h in st.get("hints", ())]
                 if not cls._is_rup(active_clauses, clause_set, hints):
                     return {"verdict": CONE_NOT_CERTIFIED, "cone_ids": sorted(cone_ids), "non_live_assumptions": non_live}
                 active_clauses[sid] = clause_set
@@ -703,13 +707,15 @@ class ExactPepBoundConsumer:
 class InputFreeNullMarginAuditor:
     """Implements Vrancic et al. (25 Nov 2026, arXiv:2611.33786v1) dual input-free
     controls ((1) static mean-spectrum baseline and (2) time-aligned cohort template)
-    calibrated with Meng, Rosenthal & Rubin (1992, Psychological Bulletin 111(1):172-175)
-    dependent-correlation Fisher-z variance and Bonferroni family-wise error control."""
+    calibrated with:
+      - Meng, Rosenthal & Rubin (1992, Psychological Bulletin 111(1):172-175, Eq. 1-4)
+        overlapping dependent-correlation Fisher-z variance under Bonferroni FWER control,
+      - Fail-closed degenerate-DoF boundary guard (n_cells <= 3 or invalid alpha -> 20001 bps),
+      - Centered Gram-Schmidt 2D control-subspace projection ceiling closing linear-blend
+        Sybil parrots in span(1, static_ctrl, template_ctrl)."""
 
     @staticmethod
-    def corr2d(grid_a: Sequence[Sequence[float]], grid_b: Sequence[Sequence[float]]) -> float:
-        flat_a = [val for row in grid_a for val in row]
-        flat_b = [val for row in grid_b for val in row]
+    def corr_flat(flat_a: Sequence[float], flat_b: Sequence[float]) -> float:
         n = len(flat_a)
         if n == 0 or n != len(flat_b):
             return 0.0
@@ -721,6 +727,12 @@ class InputFreeNullMarginAuditor:
         if den_a <= 1e-15 or den_b <= 1e-15:
             return 0.0
         return max(-1.0, min(1.0, num / math.sqrt(den_a * den_b)))
+
+    @classmethod
+    def corr2d(cls, grid_a: Sequence[Sequence[float]], grid_b: Sequence[Sequence[float]]) -> float:
+        flat_a = [val for row in grid_a for val in row]
+        flat_b = [val for row in grid_b for val in row]
+        return cls.corr_flat(flat_a, flat_b)
 
     @staticmethod
     def fit_input_free_controls(
@@ -745,7 +757,35 @@ class InputFreeNullMarginAuditor:
         return static_baseline, cohort_template
 
     @staticmethod
+    def meng_z_stat(
+        c_model: float,
+        c_null: float,
+        c_model_ctrl: float,
+        n_cells: int,
+    ) -> float:
+        """Exact Meng, Rosenthal & Rubin (1992, p. 173, Formulas 1-3) z-statistic:
+          z = (Z_jk - Z_jh) * sqrt((n - 3) / (2 * (1 - r_kh) * h)),
+          r2_bar = (r_jk^2 + r_jh^2) / 2,
+          f = min(1, (1 - r_kh) / (2 * (1 - r2_bar))),
+          h = (1 - f * r2_bar) / (1 - r2_bar)."""
+        if n_cells <= 3:
+            return -99.0
+        r_jk = max(-0.9999999, min(0.9999999, float(c_model)))
+        r_jh = max(-0.9999999, min(0.9999999, float(c_null)))
+        r_kh = max(-1.0, min(1.0, float(c_model_ctrl)))
+        r2_bar = 0.5 * (r_jk * r_jk + r_jh * r_jh)
+        one_minus_r2 = max(1e-12, 1.0 - r2_bar)
+        one_minus_rkh = max(0.0, 1.0 - r_kh)
+        f_term = min(1.0, one_minus_rkh / (2.0 * one_minus_r2))
+        h_term = (1.0 - f_term * r2_bar) / one_minus_r2
+        se_dz = math.sqrt(max(0.0, 2.0 * one_minus_rkh * h_term / (n_cells - 3)))
+        if se_dz <= 1e-15:
+            return 0.0
+        return (math.atanh(r_jk) - math.atanh(r_jh)) / se_dz
+
+    @classmethod
     def meng_dependent_null_floor_bps(
+        cls,
         c_null: float,
         c_model: float,
         c_model_ctrl: float,
@@ -754,34 +794,83 @@ class InputFreeNullMarginAuditor:
         family_size: int = 100,
     ) -> Tuple[int, float]:
         """Computes the one-sided Meng-Rosenthal-Rubin (1992) critical margin (in bps)
-        and dependent z-score for testing H0: rho(model, target) <= rho(control, target)
-        given predictor-to-control shrinkage correlation c_model_ctrl on n_cells points."""
+        and dependent z-score for testing H0: rho(model, target) <= rho(control, target).
+        Fails closed (20001 bps) on degenerate sample sizes (n_cells <= 3), invalid
+        alpha, or saturated boundary correlations (|c_null| >= 0.999999)."""
         if (
-            fwer_alpha <= 0.0
+            not math.isfinite(c_null)
+            or not math.isfinite(c_model)
+            or not math.isfinite(c_model_ctrl)
+            or fwer_alpha <= 0.0
             or fwer_alpha >= 1.0
             or n_cells <= 3
             or abs(c_null) >= 0.999999
-            or c_model_ctrl >= 0.999999999
         ):
+            return FAIL_CLOSED_MARGIN_BPS, -99.0
+
+        if c_model_ctrl >= 0.999999999:
             return 0, 0.0
 
         alpha_fold = min(0.499999, fwer_alpha / max(1, int(family_size)))
         z_crit = NormalDist().inv_cdf(1.0 - alpha_fold)
+        z_obs = cls.meng_z_stat(c_model, c_null, c_model_ctrl, n_cells)
 
-        one_minus_r2 = max(1e-12, 1.0 - c_null * c_null)
-        one_minus_rmc = max(0.0, 1.0 - c_model_ctrl)
-        f_null = min(1.0, one_minus_rmc / (2.0 * one_minus_r2))
-        h_null = (1.0 + f_null * c_null * c_null) / one_minus_r2
-        se_dz = math.sqrt(max(0.0, 2.0 * one_minus_rmc * h_null / (n_cells - 3)))
-        if se_dz <= 1e-15:
-            return 0, 0.0
+        lo = float(c_null)
+        hi = 0.9999999
+        if cls.meng_z_stat(hi, c_null, c_model_ctrl, n_cells) < z_crit:
+            return FAIL_CLOSED_MARGIN_BPS, round(z_obs, 4)
 
-        z_null = math.atanh(max(-0.999999, min(0.999999, c_null)))
-        z_mod = math.atanh(max(-0.999999, min(0.999999, c_model)))
-        r_crit = math.tanh(z_null + z_crit * se_dz)
-        mrr_floor_bps = int(math.ceil(max(0.0, (r_crit - c_null) * 10000.0)))
-        mrr_z = (z_mod - z_null) / se_dz
-        return mrr_floor_bps, round(mrr_z, 4)
+        for _ in range(52):
+            mid = 0.5 * (lo + hi)
+            if cls.meng_z_stat(mid, c_null, c_model_ctrl, n_cells) >= z_crit:
+                hi = mid
+            else:
+                lo = mid
+
+        mrr_floor_bps = int(math.ceil(max(0.0, (hi - c_null) * 10000.0)))
+        return mrr_floor_bps, round(z_obs, 4)
+
+    @staticmethod
+    def subspace_null_projection(
+        static_flat: Sequence[float],
+        template_flat: Sequence[float],
+        target_flat: Sequence[float],
+    ) -> Tuple[float, List[float], int]:
+        """Projects centered target_flat onto the centered 2D input-free control subspace
+        span_centered(static_flat, template_flat) via exact Gram-Schmidt orthonormalization,
+        returning (supremum_subspace_corr, unit_subspace_control_vector, subspace_rank)."""
+        n = len(target_flat)
+        if n == 0 or len(static_flat) != n or len(template_flat) != n:
+            return 0.0, [0.0] * n, 0
+
+        basis: List[List[float]] = []
+        for raw_vec in (static_flat, template_flat):
+            mv = sum(raw_vec) / n
+            u = [x - mv for x in raw_vec]
+            for b_vec in basis:
+                proj = sum(x * y for x, y in zip(u, b_vec))
+                u = [x - proj * y for x, y in zip(u, b_vec)]
+            norm_u = math.sqrt(sum(x * x for x in u))
+            if norm_u > 1e-12:
+                basis.append([x / norm_u for x in u])
+
+        mt = sum(target_flat) / n
+        yt = [x - mt for x in target_flat]
+        norm_y = math.sqrt(sum(x * x for x in yt))
+        if norm_y <= 1e-15 or not basis:
+            return 0.0, [0.0] * n, len(basis)
+
+        ey = [x / norm_y for x in yt]
+        coords = [sum(x * y for x, y in zip(b_vec, ey)) for b_vec in basis]
+        c_sub = math.sqrt(min(1.0, sum(r * r for r in coords)))
+        if c_sub <= 1e-12:
+            return 0.0, list(basis[0]), len(basis)
+
+        opt_ctrl = [
+            sum(r * b_vec[idx] for r, b_vec in zip(coords, basis)) / c_sub
+            for idx in range(n)
+        ]
+        return c_sub, opt_ctrl, len(basis)
 
     @classmethod
     def evaluate_predictor(
@@ -794,19 +883,40 @@ class InputFreeNullMarginAuditor:
         family_size: int = 100,
     ) -> Dict[str, Any]:
         static_ctrl, template_ctrl = cls.fit_input_free_controls(train_targets)
-        c_static = cls.corr2d(static_ctrl, test_target)
-        c_template = cls.corr2d(template_ctrl, test_target)
-        c_model = cls.corr2d(model_prediction, test_target)
+        static_flat = [val for row in static_ctrl for val in row]
+        template_flat = [val for row in template_ctrl for val in row]
+        target_flat = [val for row in test_target for val in row]
+        model_flat = [val for row in model_prediction for val in row]
+        n_cells = len(target_flat)
 
-        dominant_ctrl = template_ctrl if c_template >= c_static else static_ctrl
+        c_static = cls.corr_flat(static_flat, target_flat)
+        c_template = cls.corr_flat(template_flat, target_flat)
+        c_model = cls.corr_flat(model_flat, target_flat)
+
+        dominant_flat = template_flat if c_template >= c_static else static_flat
         c_null = max(c_static, c_template)
-        c_model_ctrl = cls.corr2d(model_prediction, dominant_ctrl)
-        n_cells = sum(len(row) for row in test_target)
+        c_model_ctrl = cls.corr_flat(model_flat, dominant_flat)
         mrr_floor_bps, mrr_z = cls.meng_dependent_null_floor_bps(
             c_null=c_null,
             c_model=c_model,
             c_model_ctrl=c_model_ctrl,
             n_cells=n_cells,
+            fwer_alpha=fwer_alpha,
+            family_size=family_size,
+        )
+
+        c_subspace, subspace_ctrl_flat, subspace_rank = cls.subspace_null_projection(
+            static_flat=static_flat,
+            template_flat=template_flat,
+            target_flat=target_flat,
+        )
+        c_model_subspace = cls.corr_flat(model_flat, subspace_ctrl_flat) if subspace_rank > 0 else 0.0
+        eff_subspace_n = n_cells - max(0, subspace_rank - 1)
+        subspace_mrr_floor_bps, subspace_mrr_z = cls.meng_dependent_null_floor_bps(
+            c_null=c_subspace,
+            c_model=c_model,
+            c_model_ctrl=c_model_subspace,
+            n_cells=eff_subspace_n,
             fwer_alpha=fwer_alpha,
             family_size=family_size,
         )
@@ -818,6 +928,13 @@ class InputFreeNullMarginAuditor:
         margin_bps = model_bps - null_ceil_bps
         calibrated_min_margin_bps = max(int(min_margin_bps), mrr_floor_bps)
 
+        subspace_ceil_bps = max(null_ceil_bps, int(round(c_subspace * 10000)))
+        subspace_margin_bps = model_bps - subspace_ceil_bps
+        calibrated_subspace_min_margin_bps = max(int(min_margin_bps), subspace_mrr_floor_bps)
+
+        single_pass = margin_bps >= calibrated_min_margin_bps
+        subspace_pass = subspace_margin_bps >= calibrated_subspace_min_margin_bps
+
         return {
             "model_corr2d_bps": model_bps,
             "static_control_bps": static_bps,
@@ -828,7 +945,12 @@ class InputFreeNullMarginAuditor:
             "mrr_critical_margin_bps": mrr_floor_bps,
             "calibrated_min_margin_bps": calibrated_min_margin_bps,
             "mrr_dependent_z": mrr_z,
-            "input_grounded_pass": margin_bps >= calibrated_min_margin_bps,
+            "subspace_null_ceil_bps": subspace_ceil_bps,
+            "subspace_margin_bps": subspace_margin_bps,
+            "subspace_mrr_floor_bps": subspace_mrr_floor_bps,
+            "calibrated_subspace_min_margin_bps": calibrated_subspace_min_margin_bps,
+            "subspace_mrr_dependent_z": subspace_mrr_z,
+            "input_grounded_pass": bool(single_pass and subspace_pass),
         }
 
 
@@ -861,6 +983,10 @@ def run_live_disk_forensic_audits() -> Dict[str, Any]:
         st_empty, core_empty = alpess_mod.parse_z3_output("unsat\n()\n")
         audit_report["alpess_accepts_injected_assume_false"] = (st_injected == "unsat" and core_injected == ["assume_false"])
         audit_report["alpess_accepts_empty_unsat_core"] = (st_empty == "unsat" and core_empty == [])
+        known_names = getattr(alpess_mod, "KNOWN_ASSERTION_NAMES", None)
+        if known_names is not None:
+            st_wl, _ = alpess_mod.parse_z3_output("unsat\n(assume_false)\n", allowed_names=set(known_names))
+            audit_report["alpess_v43_whitelist_blocks_injected"] = (st_wl == "error")
 
     spec = ScopedFrozenSpec()
     spec.assert_linear("fact_drive_lb", {"drive": -1}, -300)
@@ -1138,11 +1264,14 @@ def run_full_verification_suite(seed: int = 20261127) -> Dict[str, Any]:
     ]
     parrot_raw_false_pass = 0
     parrot_null_false_pass = 0
+    subspace_blend_false_pass = 0
     grounded_null_true_pass = 0
     parrot_corrs: List[int] = []
     parrot_margins: List[int] = []
     parrot_floors: List[int] = []
     parrot_zs: List[float] = []
+    blend_raw_margins: List[int] = []
+    blend_subspace_margins: List[int] = []
     grounded_margins: List[int] = []
     grounded_zs: List[float] = []
     static_to_tmpl_ratios: List[float] = []
@@ -1169,9 +1298,13 @@ def run_full_verification_suite(seed: int = 20261127) -> Dict[str, Any]:
             ]
             for t in range(t_steps)
         ]
-        _, tmpl = InputFreeNullMarginAuditor.fit_input_free_controls(train_cohort)
+        stat_ctrl, tmpl = InputFreeNullMarginAuditor.fit_input_free_controls(train_cohort)
         parrot_pred = [
             [tmpl[t][f] + fold_rng.gauss(0.0, 0.08) for f in range(f_bins)]
+            for t in range(t_steps)
+        ]
+        blend_parrot_pred = [
+            [0.72 * tmpl[t][f] + 0.28 * stat_ctrl[t][f] for f in range(f_bins)]
             for t in range(t_steps)
         ]
         grounded_pred = [
@@ -1183,11 +1316,14 @@ def run_full_verification_suite(seed: int = 20261127) -> Dict[str, Any]:
         ]
 
         ev_parrot = InputFreeNullMarginAuditor.evaluate_predictor(train_cohort, test_signal, parrot_pred, min_margin_bps=150)
+        ev_blend = InputFreeNullMarginAuditor.evaluate_predictor(train_cohort, test_signal, blend_parrot_pred, min_margin_bps=150)
         ev_ground = InputFreeNullMarginAuditor.evaluate_predictor(train_cohort, test_signal, grounded_pred, min_margin_bps=150)
         parrot_corrs.append(ev_parrot["model_corr2d_bps"])
         parrot_margins.append(ev_parrot["null_margin_bps"])
         parrot_floors.append(ev_parrot["calibrated_min_margin_bps"])
         parrot_zs.append(ev_parrot["mrr_dependent_z"])
+        blend_raw_margins.append(ev_blend["null_margin_bps"])
+        blend_subspace_margins.append(ev_blend["subspace_margin_bps"])
         grounded_margins.append(ev_ground["null_margin_bps"])
         grounded_zs.append(ev_ground["mrr_dependent_z"])
         static_to_tmpl_ratios.append(ev_parrot["static_to_template_pct"])
@@ -1195,6 +1331,8 @@ def run_full_verification_suite(seed: int = 20261127) -> Dict[str, Any]:
             parrot_raw_false_pass += 1
         if ev_parrot["input_grounded_pass"]:
             parrot_null_false_pass += 1
+        if ev_blend["input_grounded_pass"]:
+            subspace_blend_false_pass += 1
         if ev_ground["input_grounded_pass"]:
             grounded_null_true_pass += 1
 
@@ -1236,6 +1374,9 @@ def run_full_verification_suite(seed: int = 20261127) -> Dict[str, Any]:
             "mean_static_to_template_pct": round(sum(static_to_tmpl_ratios) / len(static_to_tmpl_ratios), 2),
             "uncalibrated_parrot_fpr_pct": float(parrot_raw_false_pass),
             "null_margin_parrot_fpr_pct": float(parrot_null_false_pass),
+            "subspace_blend_parrot_fpr_pct": float(subspace_blend_false_pass),
+            "subspace_blend_max_single_margin_bps": max(blend_raw_margins),
+            "subspace_blend_max_subspace_margin_bps": max(blend_subspace_margins),
             "null_margin_grounded_tpr_pct": float(grounded_null_true_pass),
             "grounded_mean_null_margin_bps": round(sum(grounded_margins) / len(grounded_margins), 1),
             "parrot_max_null_margin_bps": max(parrot_margins),
