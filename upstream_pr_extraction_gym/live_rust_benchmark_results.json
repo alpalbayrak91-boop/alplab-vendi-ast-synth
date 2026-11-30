@@ -1,0 +1,328 @@
+{
+  "upstream_repo": "https://github.com/egraphs-good/extraction-gym",
+  "upstream_base_commit": "903ba0f818b50608fe20ae9e0f03c35cb27bc50a",
+  "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo_test_passed": true,
+  "datasets_tested": 10,
+  "all_check_passed": true,
+  "all_monotone_chain_ok": true,
+  "strict_improvements_count": 4,
+  "pr48_reference": {
+    "pr48_d1_naive_stale_cost": 70.0,
+    "pr48_d1_orphan_gc_cost": 20.0,
+    "pr48_d1_inflation_eliminated": 50.0,
+    "pr48_d2_sign_safe_lb": 0.0,
+    "pr48_d2_unsound_cost": 10.0,
+    "pr48_d2_exact_cost": 8.0,
+    "pr48_d3_greedy_dag_cost": 31.0,
+    "pr48_d3_qvs_beam_dag_cost": 25.0,
+    "pr48_d3_clone_beam_vs2": 1.714286,
+    "pr48_d3_diverse_beam_vs2": 2.11252
+  },
+  "gate_6ring_bps": 84728,
+  "operator_id": "OP-K4-EXGYM-RUST-QVS-ORPHANGC-6RING-GATE-20261130",
+  "currency": "USD",
+  "kural3_chr36_bytes": 0,
+  "benchmarks": [
+    {
+      "dataset": "data/dummy_examples/choice.json",
+      "bytes": 17758,
+      "sha256_prefix": "7107fb2d34397117",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 52.0,
+          "tree": 52.0,
+          "micros": 211
+        },
+        "faster-greedy-dag": {
+          "dag": 52.0,
+          "tree": 52.0,
+          "micros": 244
+        },
+        "faster-greedy-dag-postpass": {
+          "dag": 37.0,
+          "tree": 69.0,
+          "micros": 1390
+        },
+        "qvs-orphan-gc-beam": {
+          "dag": 37.0,
+          "tree": 69.0,
+          "micros": 24231
+        }
+      },
+      "postpass_delta_vs_faster_greedy": -15.0,
+      "qvs_beam_delta_vs_faster_greedy": -15.0,
+      "monotone_chain_ok": true
+    },
+    {
+      "dataset": "data/dummy_examples/ab_add.json",
+      "bytes": 8377,
+      "sha256_prefix": "0fe6c2807dcc2600",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 7.0,
+          "tree": 35.0,
+          "micros": 68
+        },
+        "faster-greedy-dag": {
+          "dag": 7.0,
+          "tree": 35.0,
+          "micros": 104
+        },
+        "faster-greedy-dag-postpass": {
+          "dag": 7.0,
+          "tree": 35.0,
+          "micros": 411
+        },
+        "qvs-orphan-gc-beam": {
+          "dag": 7.0,
+          "tree": 35.0,
+          "micros": 1546
+        }
+      },
+      "postpass_delta_vs_faster_greedy": 0.0,
+      "qvs_beam_delta_vs_faster_greedy": 0.0,
+      "monotone_chain_ok": true
+    },
+    {
+      "dataset": "data/dummy_examples/loop.json",
+      "bytes": 1143,
+      "sha256_prefix": "6ab28fcefa3b95c2",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 5.0,
+          "tree": 5.0,
+          "micros": 13
+        },
+        "faster-greedy-dag": {
+          "dag": 5.0,
+          "tree": 5.0,
+          "micros": 21
+        },
+        "faster-greedy-dag-postpass": {
+          "dag": 5.0,
+          "tree": 5.0,
+          "micros": 24
+        },
+        "qvs-orphan-gc-beam": {
+          "dag": 5.0,
+          "tree": 5.0,
+          "micros": 70
+        }
+      },
+      "postpass_delta_vs_faster_greedy": 0.0,
+      "qvs_beam_delta_vs_faster_greedy": 0.0,
+      "monotone_chain_ok": true
+    },
+    {
+      "dataset": "data/tensat/resnet50.json",
+      "bytes": 712871,
+      "sha256_prefix": "bc1a13ffd345b0ba",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 4.396866964176297,
+          "tree": 12109.344144546427,
+          "micros": 8681
+        },
+        "faster-greedy-dag": {
+          "dag": 4.396866964176297,
+          "tree": 12109.344144546427,
+          "micros": 43728
+        },
+        "faster-greedy-dag-postpass": {
+          "dag": 4.385794964760862,
+          "tree": 12926.479834997095,
+          "micros": 229029
+        },
+        "qvs-orphan-gc-beam": {
+          "dag": 4.385794964760862,
+          "tree": 12926.479834997095,
+          "micros": 361504
+        }
+      },
+      "postpass_delta_vs_faster_greedy": -0.011072,
+      "qvs_beam_delta_vs_faster_greedy": -0.011072,
+      "monotone_chain_ok": true
+    },
+    {
+      "dataset": "data/tensat/resnet50_acyclic.json",
+      "bytes": 45364,
+      "sha256_prefix": "f2ecf37a2e656386",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 4.4257450071163476,
+          "tree": 11973.331257124431,
+          "micros": 581
+        },
+        "faster-greedy-dag": {
+          "dag": 4.4257450071163476,
+          "tree": 11973.331257124431,
+          "micros": 1341
+        },
+        "faster-greedy-dag-postpass": {
+          "dag": 4.41599300802045,
+          "tree": 12831.590760488994,
+          "micros": 26699
+        },
+        "qvs-orphan-gc-beam": {
+          "dag": 4.41599300802045,
+          "tree": 12831.590760488994,
+          "micros": 52597
+        }
+      },
+      "postpass_delta_vs_faster_greedy": -0.009752,
+      "qvs_beam_delta_vs_faster_greedy": -0.009752,
+      "monotone_chain_ok": true
+    },
+    {
+      "dataset": "data/tensat/vgg.json",
+      "bytes": 495186,
+      "sha256_prefix": "01e2d4f31c2f9120",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 4.852382016833872,
+          "tree": 4.852382016833872,
+          "micros": 5825
+        },
+        "faster-greedy-dag": {
+          "dag": 4.850757016778516,
+          "tree": 14.22339005672984,
+          "micros": 21662
+        },
+        "faster-greedy-dag-postpass": {
+          "dag": 4.850757016778516,
+          "tree": 14.22339005672984,
+          "micros": 53363
+        },
+        "qvs-orphan-gc-beam": {
+          "dag": 4.850757016778516,
+          "tree": 14.22339005672984,
+          "micros": 125217
+        }
+      },
+      "postpass_delta_vs_faster_greedy": 0.0,
+      "qvs_beam_delta_vs_faster_greedy": 0.0,
+      "monotone_chain_ok": true
+    },
+    {
+      "dataset": "data/tensat/vgg_acyclic.json",
+      "bytes": 19742,
+      "sha256_prefix": "79311b7f68e31190",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 4.866774947848171,
+          "tree": 4.866774947848171,
+          "micros": 205
+        },
+        "faster-greedy-dag": {
+          "dag": 4.866774947848171,
+          "tree": 4.866774947848171,
+          "micros": 451
+        },
+        "faster-greedy-dag-postpass": {
+          "dag": 4.866774947848171,
+          "tree": 4.866774947848171,
+          "micros": 1315
+        },
+        "qvs-orphan-gc-beam": {
+          "dag": 4.866774947848171,
+          "tree": 4.866774947848171,
+          "micros": 17998
+        }
+      },
+      "postpass_delta_vs_faster_greedy": 0.0,
+      "qvs_beam_delta_vs_faster_greedy": 0.0,
+      "monotone_chain_ok": true
+    },
+    {
+      "dataset": "data/rover/box_filter_3iteration_egraph.json",
+      "bytes": 287950,
+      "sha256_prefix": "725aeb6996ed5eb2",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 1819.0,
+          "tree": 1918.0,
+          "micros": 12686
+        },
+        "faster-greedy-dag": {
+          "dag": 1819.0,
+          "tree": 1918.0,
+          "micros": 18479
+        },
+        "faster-greedy-dag-postpass": {
+          "dag": 1701.0,
+          "tree": 1918.0,
+          "micros": 309363
+        },
+        "qvs-orphan-gc-beam": {
+          "dag": 1701.0,
+          "tree": 1918.0,
+          "micros": 401395
+        }
+      },
+      "postpass_delta_vs_faster_greedy": -118.0,
+      "qvs_beam_delta_vs_faster_greedy": -118.0,
+      "monotone_chain_ok": true
+    },
+    {
+      "dataset": "data/rover/box_filter_5iteration_egraph.json",
+      "bytes": 232689,
+      "sha256_prefix": "eedc49673ff26091",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 1819.0,
+          "tree": 1918.0,
+          "micros": 7549
+        },
+        "faster-greedy-dag": {
+          "dag": 1819.0,
+          "tree": 1918.0,
+          "micros": 14528
+        },
+        "faster-greedy-dag-postpass": {
+          "dag": 1819.0,
+          "tree": 1918.0,
+          "micros": 141054
+        },
+        "qvs-orphan-gc-beam": {
+          "dag": 1819.0,
+          "tree": 1918.0,
+          "micros": 190519
+        }
+      },
+      "postpass_delta_vs_faster_greedy": 0.0,
+      "qvs_beam_delta_vs_faster_greedy": 0.0,
+      "monotone_chain_ok": true
+    },
+    {
+      "dataset": "data/rover/fir_8_tap_5iteration_egraph.json",
+      "bytes": 654216,
+      "sha256_prefix": "e954a0595b675e42",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 33776
+        },
+        "faster-greedy-dag": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 74328
+        },
+        "faster-greedy-dag-postpass": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 216773
+        },
+        "qvs-orphan-gc-beam": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 344398
+        }
+      },
+      "postpass_delta_vs_faster_greedy": 0.0,
+      "qvs_beam_delta_vs_faster_greedy": 0.0,
+      "monotone_chain_ok": true
+    }
+  ]
+}
