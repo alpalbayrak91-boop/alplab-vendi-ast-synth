@@ -1,0 +1,59 @@
+{
+  "schema": "AlpLab.ExtractionGym.BoxFilter4BendersConeSplitReceipt.v1",
+  "work_item": "SAAT-fsporkulubu9-202611302120",
+  "is_id": "IS-AFSPORK-83475C",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "version": "7.1.0",
+  "marginal_cost_usd": "0.0000 USD",
+  "currency": "USD",
+  "kural3_chr36_bytes": 0,
+  "dataset": "rover/box_filter_4iteration_egraph.json",
+  "input_sha256": "a9feb4145527e4b6c735f8ccd61a3e93885d63224d77e0b00952e14a2befdc1a",
+  "prior_open_dual_interval": [
+    1152,
+    1635
+  ],
+  "prior_dual_gap": 483,
+  "root_knuth_dijkstra_lb": 1276,
+  "certified_global_lb": 1635,
+  "primal_dag_ub": 1635,
+  "closed_dual_gap": 0,
+  "certified_global_optimal": true,
+  "conesplit_bnb_nodes_seeded": 721,
+  "conesplit_bnb_elapsed_s_py": 30.72,
+  "benders_cut_certificate": {
+    "bnb_nodes": 721,
+    "cut_count": 2566,
+    "active_y_var_count": 56,
+    "max_cut_width": 32,
+    "independent_cut_verifier_passed": true,
+    "verified_cuts": 2566,
+    "gen_elapsed_s_py": 31.093,
+    "verify_elapsed_s_py": 41.845,
+    "sample_first_10_cuts": [
+      {"p1": ["168"], "p0": [], "lb": 1744},
+      {"p1": ["7440"], "p0": ["168", "19", "0", "1", "14", "158", "25", "8037", "8044", "36"], "lb": 1645},
+      {"p1": ["10203"], "p0": ["168", "19", "0", "1", "14", "158", "25", "8037", "8044", "36", "7440", "2", "5", "1990", "124", "145", "176"], "lb": 1648},
+      {"p1": ["10304"], "p0": ["168", "19", "0", "1", "14", "158", "25", "8037", "8044", "36", "7440", "2", "5", "1990", "124", "145", "176", "10203", "1767"], "lb": 1699},
+      {"p1": ["1583"], "p0": ["168", "19", "0", "1", "14", "158", "25", "8037", "8044", "36", "7440", "2", "5", "1990", "124", "145", "176", "10203", "1767", "10304"], "lb": 1640},
+      {"p1": ["1961"], "p0": ["168", "19", "0", "1", "14", "158", "25", "8037", "8044", "36", "7440", "2", "5", "1990", "124", "145", "176", "10203", "1767", "10304"], "lb": 1640},
+      {"p1": ["5995"], "p0": ["168", "19", "0", "1", "14", "158", "25", "8037", "8044", "36", "7440", "2", "5", "1990", "124", "145", "176", "10203", "1767", "10304"], "lb": 1708},
+      {"p1": ["2666"], "p0": ["168", "19", "0", "1", "14", "158", "25", "8037", "8044", "36", "7440", "2", "5", "1990", "124", "145", "176", "10203", "1767", "10304", "1583", "1961", "5995"], "lb": 1671},
+      {"p1": ["42"], "p0": ["168", "19", "0", "1", "14", "158", "25", "8037", "8044", "36", "7440", "2", "5", "1990", "124", "145", "176", "10203", "1767", "10304", "1583", "1961", "5995"], "lb": 1655},
+      {"p1": ["43"], "p0": ["168", "19", "0", "1", "14", "158", "25", "8037", "8044", "36", "7440", "2", "5", "1990", "124", "145", "176", "10203", "1767", "10304", "1583", "1961", "5995", "2666", "42"], "lb": 1655}
+    ]
+  },
+  "solver_comparison_baselines": {
+    "highs_1_8_0_aggregated_clique_milp_25s_dual_bound": 776,
+    "ortools_9_14_raw_scc_rank_cpsat_35s_best_bound": 1107,
+    "ortools_9_14_faster_ilp_8rule_presolved_cpsat_30s_best_bound": 1152,
+    "cpsat_with_benders_cuts_best_bound": 1635
+  },
+  "vendi_diversity_v710": {
+    "operator_count": 7,
+    "vs1_shannon": 5.436311,
+    "qvs2_renyi": 4.322924,
+    "meets_konu4_vendi_3_0": true
+  },
+  "pure_ast_v710_gate_witness_bps": 71240
+}
