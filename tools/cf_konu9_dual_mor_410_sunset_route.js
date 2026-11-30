@@ -1,3 +1,12 @@
+
+async function getSubtleCrypto() {
+  if (globalThis.crypto && globalThis.crypto.subtle) {
+    return globalThis.crypto.subtle;
+  }
+  const nodeCrypto = await import("node:crypto");
+  return nodeCrypto.webcrypto.subtle;
+}
+
 // KONU-9 7-SKU Lemon Squeezy 410 BLOCKED_SUNSET + Dual-MoR (Paddle/Polar/Creem/PayTR) Cloudflare Worker Route
 // Hardened in FLEX-202611301640-D3C51A: Zero-Regex multi-pass %25 + split-nibble RFC 3986 traversal guard,
 // encoded control-char & malformed-% rejection, segment-boundary sunset matching, and unified D1 binding.
@@ -556,7 +565,7 @@ function evaluateMorRoute(skuId, requestedRail, preBiggMode) {
 
 async function sha256Hex(text) {
   const bytes = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const digest = await (await getSubtleCrypto()).digest("SHA-256", bytes);
   const arr = Array.from(new Uint8Array(digest));
   return arr.map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
 }
@@ -574,14 +583,14 @@ function constantTimeEqualHex(a, b) {
 
 async function hmacSha256Hex(secret, message) {
   const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey(
+  const key = await (await getSubtleCrypto()).importKey(
     "raw",
     enc.encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"]
   );
-  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
+  const sig = await (await getSubtleCrypto()).sign("HMAC", key, enc.encode(message));
   const arr = Array.from(new Uint8Array(sig));
   return arr.map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
 }
@@ -731,8 +740,35 @@ async function handleMorWebhook(request, env, provider) {
   return jsonResponse({ ok: true, provider: provider, webhook_key: webhookKey, body_sha256: bodySha }, 200);
 }
 
+function extractRawUrlPathSliceV1(rawUrl) {
+  if (typeof rawUrl !== "string" || rawUrl.length === 0) return "";
+  let start = 0;
+  const schemeIdx = rawUrl.indexOf("://");
+  if (schemeIdx >= 0) {
+    const slashAfterHost = rawUrl.indexOf("/", schemeIdx + 3);
+    if (slashAfterHost < 0) return "/";
+    start = slashAfterHost;
+  }
+  let end = rawUrl.length;
+  for (let i = start; i < rawUrl.length; i += 1) {
+    const code = rawUrl.charCodeAt(i);
+    if (code === 0x3f || code === 0x23) {
+      end = i;
+      break;
+    }
+  }
+  return rawUrl.slice(start, end) || "/";
+}
+
 export default {
   async fetch(request, env) {
+    const rawSlice = extractRawUrlPathSliceV1(request && request.url);
+    if (rawSlice) {
+      const preCheck = canonicalizeDualMorPathname(rawSlice);
+      if (!preCheck.ok) {
+        return jsonResponse({ ok: false, error: preCheck.reason }, 400);
+      }
+    }
     const url = new URL(request.url);
     const normPath = canonicalizeDualMorPathname(url.pathname);
     if (!normPath.ok) {
