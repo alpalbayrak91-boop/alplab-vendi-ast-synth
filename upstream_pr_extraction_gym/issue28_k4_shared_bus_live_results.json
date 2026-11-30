@@ -1,0 +1,422 @@
+{
+  "upstream_repo": "https://github.com/egraphs-good/extraction-gym",
+  "upstream_base_commit": "903ba0f818b50608fe20ae9e0f03c35cb27bc50a",
+  "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "rustflags": "-D warnings",
+  "unit_tests_stdout": "running 4 tests\ntest extract::global_greedy_dag::tests::test_issue28_unmerged_duplicate_op_classes ... ok\ntest extract::global_greedy_dag::tests::test_issue36_shared_eclass_early_exit_no_cycle ... ok\ntest extract::root_cone_k4_shared_bus_dag::tests::test_g_trap_k4_cold_start_broken ... ok\ntest extract::root_cone_k4_shared_bus_dag::tests::test_set_covering_3for2_hitting_swap ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s",
+  "fuzz_test_egraphs_stdout": "running 1 test\ntest test::run_on_test_egraphs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.10s",
+  "datasets_tested": 14,
+  "all_monotone_le_baselines": true,
+  "strict_improvements_vs_faster_greedy": 5,
+  "currency": "USD",
+  "cost_usd": 0.0,
+  "kural3_chr36_bytes": 0,
+  "benchmarks": [
+    {
+      "dataset": "data/eggcc-bril/duplicate_branch.bril.json",
+      "bytes": 276001,
+      "sha256_prefix": "a97c5db40c7d32ce",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 14.0,
+          "tree": 16.0,
+          "micros": 2603
+        },
+        "faster-greedy-dag": {
+          "dag": 14.0,
+          "tree": 16.0,
+          "micros": 4238
+        },
+        "global-greedy-dag": {
+          "dag": 14.0,
+          "tree": 16.0,
+          "micros": 1126
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 14.0,
+          "tree": 16.0,
+          "micros": 5785
+        }
+      },
+      "k4_delta_vs_faster_greedy": 0.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/eggcc-bril/branch_duplicate_work.bril.json",
+      "bytes": 605435,
+      "sha256_prefix": "cbdf0e62fb187097",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 932.0,
+          "tree": 949.0,
+          "micros": 3698
+        },
+        "faster-greedy-dag": {
+          "dag": 931.0,
+          "tree": 953.0,
+          "micros": 7368
+        },
+        "global-greedy-dag": {
+          "dag": 931.0,
+          "tree": 953.0,
+          "micros": 6231
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 931.0,
+          "tree": 953.0,
+          "micros": 20382
+        }
+      },
+      "k4_delta_vs_faster_greedy": 0.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/set_covering/chess.json",
+      "bytes": 10953176,
+      "sha256_prefix": "5a8e680aa62b9c09",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 38.0,
+          "tree": 75.0,
+          "micros": 369795
+        },
+        "faster-greedy-dag": {
+          "dag": 38.0,
+          "tree": 75.0,
+          "micros": 506642
+        },
+        "global-greedy-dag": {
+          "dag": 38.0,
+          "tree": 75.0,
+          "micros": 863007
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 8.0,
+          "tree": 75.0,
+          "micros": 2485457
+        }
+      },
+      "k4_delta_vs_faster_greedy": -30.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/dummy_examples/choice.json",
+      "bytes": 17758,
+      "sha256_prefix": "7107fb2d34397117",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 52.0,
+          "tree": 52.0,
+          "micros": 153
+        },
+        "faster-greedy-dag": {
+          "dag": 52.0,
+          "tree": 52.0,
+          "micros": 270
+        },
+        "global-greedy-dag": {
+          "dag": 52.0,
+          "tree": 52.0,
+          "micros": 842
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 52.0,
+          "tree": 52.0,
+          "micros": 1685
+        }
+      },
+      "k4_delta_vs_faster_greedy": 0.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/diospyros/vector_2d_conv_2x2_2x2_root_36.json",
+      "bytes": 809369,
+      "sha256_prefix": "65d9bfea65b93536",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 13.509999999999998,
+          "tree": 13.533999999999999,
+          "micros": 6090
+        },
+        "faster-greedy-dag": {
+          "dag": 13.509999999999998,
+          "tree": 13.534999999999998,
+          "micros": 19696
+        },
+        "global-greedy-dag": {
+          "dag": 13.509999999999998,
+          "tree": 13.535999999999998,
+          "micros": 16027
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 13.509999999999998,
+          "tree": 13.533999999999999,
+          "micros": 36541
+        }
+      },
+      "k4_delta_vs_faster_greedy": 0.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/rover/box_filter_3iteration_egraph.json",
+      "bytes": 287950,
+      "sha256_prefix": "725aeb6996ed5eb2",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 1819.0,
+          "tree": 1918.0,
+          "micros": 8334
+        },
+        "faster-greedy-dag": {
+          "dag": 1819.0,
+          "tree": 1918.0,
+          "micros": 17871
+        },
+        "global-greedy-dag": {
+          "dag": 1701.0,
+          "tree": 1918.0,
+          "micros": 31152
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 1701.0,
+          "tree": 1918.0,
+          "micros": 69807
+        }
+      },
+      "k4_delta_vs_faster_greedy": -118.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/rover/box_filter_4iteration_egraph.json",
+      "bytes": 1603255,
+      "sha256_prefix": "a9feb4145527e4b6",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 1762.0,
+          "tree": 1770.0,
+          "micros": 90428
+        },
+        "faster-greedy-dag": {
+          "dag": 1762.0,
+          "tree": 1770.0,
+          "micros": 162360
+        },
+        "global-greedy-dag": {
+          "dag": 1762.0,
+          "tree": 1770.0,
+          "micros": 302622
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 1678.0,
+          "tree": 1777.0,
+          "micros": 589057
+        }
+      },
+      "k4_delta_vs_faster_greedy": -84.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/rover/box_filter_5iteration_egraph.json",
+      "bytes": 232689,
+      "sha256_prefix": "eedc49673ff26091",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 1819.0,
+          "tree": 1918.0,
+          "micros": 7048
+        },
+        "faster-greedy-dag": {
+          "dag": 1819.0,
+          "tree": 1918.0,
+          "micros": 15268
+        },
+        "global-greedy-dag": {
+          "dag": 1819.0,
+          "tree": 1918.0,
+          "micros": 17090
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 1819.0,
+          "tree": 1918.0,
+          "micros": 44959
+        }
+      },
+      "k4_delta_vs_faster_greedy": 0.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/rover/fir_8_tap_5iteration_egraph.json",
+      "bytes": 654216,
+      "sha256_prefix": "e954a0595b675e42",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 31869
+        },
+        "faster-greedy-dag": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 72381
+        },
+        "global-greedy-dag": {
+          "dag": 5936.0,
+          "tree": 5965.0,
+          "micros": 151555
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 298328
+        }
+      },
+      "k4_delta_vs_faster_greedy": 0.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/rover/fir_8_tap_6iteration_egraph.json",
+      "bytes": 1123693,
+      "sha256_prefix": "fff8b552f8eea3ff",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 60280
+        },
+        "faster-greedy-dag": {
+          "dag": 5936.0,
+          "tree": 5965.0,
+          "micros": 137585
+        },
+        "global-greedy-dag": {
+          "dag": 5936.0,
+          "tree": 5965.0,
+          "micros": 229847
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 439488
+        }
+      },
+      "k4_delta_vs_faster_greedy": 0.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/rover/fir_8_tap_7iteration_egraph.json",
+      "bytes": 1648485,
+      "sha256_prefix": "8742a3fc9b4d85a5",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 133911
+        },
+        "faster-greedy-dag": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 316638
+        },
+        "global-greedy-dag": {
+          "dag": 5936.0,
+          "tree": 5965.0,
+          "micros": 563625
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 586230
+        }
+      },
+      "k4_delta_vs_faster_greedy": 0.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/rover/fir_8_tap_8iteration_egraph.json",
+      "bytes": 1761100,
+      "sha256_prefix": "c1d24eb57e8cae6f",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 160818
+        },
+        "faster-greedy-dag": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 293977
+        },
+        "global-greedy-dag": {
+          "dag": 5936.0,
+          "tree": 5965.0,
+          "micros": 494441
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 5936.0,
+          "tree": 5936.0,
+          "micros": 442101
+        }
+      },
+      "k4_delta_vs_faster_greedy": 0.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/rover/mcm_3_7_21_original_8iteration_egraph.json",
+      "bytes": 1904817,
+      "sha256_prefix": "16a2efb010101bb6",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 1165.0,
+          "tree": 1165.0,
+          "micros": 102325
+        },
+        "faster-greedy-dag": {
+          "dag": 1165.0,
+          "tree": 1165.0,
+          "micros": 136165
+        },
+        "global-greedy-dag": {
+          "dag": 1165.0,
+          "tree": 1165.0,
+          "micros": 237321
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 1095.0,
+          "tree": 1855.0,
+          "micros": 335270
+        }
+      },
+      "k4_delta_vs_faster_greedy": -70.0,
+      "monotone_le_baselines": true
+    },
+    {
+      "dataset": "data/rover/mcm_3_7_21_original_9iteration_egraph.json",
+      "bytes": 1988970,
+      "sha256_prefix": "b7a73802397d19c1",
+      "extractors": {
+        "faster-bottom-up": {
+          "dag": 1165.0,
+          "tree": 1165.0,
+          "micros": 92309
+        },
+        "faster-greedy-dag": {
+          "dag": 1165.0,
+          "tree": 1165.0,
+          "micros": 131903
+        },
+        "global-greedy-dag": {
+          "dag": 1165.0,
+          "tree": 1165.0,
+          "micros": 258540
+        },
+        "root-cone-k4-shared-bus-dag": {
+          "dag": 1095.0,
+          "tree": 1855.0,
+          "micros": 404482
+        }
+      },
+      "k4_delta_vs_faster_greedy": -70.0,
+      "monotone_le_baselines": true
+    }
+  ]
+}
