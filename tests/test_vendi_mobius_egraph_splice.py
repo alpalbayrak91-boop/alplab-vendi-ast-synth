@@ -1,6 +1,7 @@
 """
-test_vendi_mobius_egraph_splice.py -- Comprehensive pytest suite for Op_MobiusMarginalDeltaSplice,
-soundness-guarded egg-style E-Graph equality saturation, and Vendi Score diversity extraction.
+test_vendi_mobius_egraph_splice.py -- Comprehensive pytest suite (18 tests) for
+Op_MobiusMarginalDeltaSplice, soundness-guarded egg-style E-Graph equality
+saturation (M1-M7 closures), and Vendi Score diversity extraction.
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ if str(ROOT) not in sys.path:
 
 from vendi_mobius_egraph_splice import (
     ALL_NONEMPTY_SUBSETS,
+    CANONICAL_MOBIUS_SYMBOLS,
     EClassAnalysis,
     EGraph,
     alpess_base_tariff_cents,
@@ -163,12 +165,14 @@ def test_egraph_analysis_join_rejects_contradictions() -> None:
     """M2 regression: conflicting constants or negative-const + non_negative must fail closed."""
     with pytest.raises(ValueError, match="conflicting constants"):
         EClassAnalysis(const_val=-5, non_negative=False).join(
-            EClassAnalysis(const_val=5, non_negative=True)
+            EClassAnalysis(const_val=5, non_negative=True, intrinsic_non_negative=True)
         )
     with pytest.raises(ValueError, match="negative constant"):
         EClassAnalysis(const_val=-3, non_negative=False).join(
             EClassAnalysis(const_val=None, non_negative=True)
         )
+    with pytest.raises(ValueError, match="intrinsic_non_negative"):
+        EClassAnalysis(const_val=None, non_negative=False, intrinsic_non_negative=True)
 
 
 def test_fail_closed_weights_bps_and_point_validation() -> None:
@@ -214,7 +218,7 @@ def test_vendi_score_rejects_empty_tree_tuple() -> None:
 
 
 def test_weighted_bps_bounded_between_base_and_unit_splice() -> None:
-    """Numeric counterpart of Lean Theorems 12 and 16."""
+    """Numeric counterpart of Lean Theorems 12, 16, and 20."""
     anchor = (50, 500, 3)
     weights = {s: 6500 for s in ALL_NONEMPTY_SUBSETS}
     for pt in [(80, 750, 5), (40, 400, 2), (100, 900, 6)]:
@@ -226,6 +230,81 @@ def test_weighted_bps_bounded_between_base_and_unit_splice() -> None:
             alpess_base_tariff_cents, alpess_mixed_sign_donor_cents, pt, anchor, weights_bps=weights
         )
         assert b <= sp_w <= sp_unit
+
+
+def test_m5_add_zero_laundering_cannot_trigger_r8_on_mixed_sign() -> None:
+    """M5 regression: add(max0(d01), 0) must NOT launder d01=-150 into intrinsic_non_negative."""
+    eg_m5 = EGraph(nonneg_symbols={"d0", "d1", "d2", "d02", "d12", "d012"})
+    expr_m5 = (
+        "add",
+        "B_x",
+        (
+            "mobius_sum7",
+            ("max0", "d0"),
+            ("max0", "d1"),
+            ("max0", "d2"),
+            ("add", ("max0", "d01"), 0),
+            ("max0", "d02"),
+            ("max0", "d12"),
+            ("max0", "d012"),
+        ),
+    )
+    root = eg_m5.add_expr(expr_m5)
+    stats = eg_m5.saturate_mobius_rules(max_iters=5)
+    cost, best = eg_m5.extract_best(root)
+    assert stats["r8_guarded_fires"] == 0
+    assert stats["r8_blocked"] >= 1
+    assert "sub" not in repr(best)
+    assert cost > 5
+
+
+def test_m6_noncanonical_mobius_sum7_constants_do_not_collide() -> None:
+    """M6 regression: arbitrary constant mobius_sum7 tuples fold to distinct sums (0 != 7), never D_x - D_a."""
+    eg = EGraph()
+    r_zeros = eg.add_expr(("mobius_sum7", 0, 0, 0, 0, 0, 0, 0))
+    r_ones = eg.add_expr(("mobius_sum7", 1, 1, 1, 1, 1, 1, 1))
+    stats = eg.saturate_mobius_rules(max_iters=4)
+    assert stats["r8_guarded_fires"] == 0
+    assert eg.find(r_zeros) != eg.find(r_ones)
+    c0, ast0 = eg.extract_best(r_zeros)
+    c7, ast7 = eg.extract_best(r_ones)
+    assert c0 == 1 and ast0 == ("const:0",)
+    assert c7 == 1 and ast7 == ("const:7",)
+
+
+def test_m6_permuted_canonical_marginals_blocked() -> None:
+    """M6 regression: permuting canonical marginal order must block R8."""
+    eg = EGraph(nonneg_symbols=set(CANONICAL_MOBIUS_SYMBOLS))
+    permuted = ("mobius_sum7", "d1", "d0", "d2", "d01", "d02", "d12", "d012")
+    root = eg.add_expr(permuted)
+    stats = eg.saturate_mobius_rules(max_iters=3)
+    assert stats["r8_guarded_fires"] == 0
+    assert stats["r8_blocked"] >= 1
+
+
+def test_m7_callback_return_type_validation() -> None:
+    """M7 regression: float or bool return values from base/donor callbacks fail closed."""
+    anchor = (50, 500, 3)
+    pt = (80, 750, 5)
+    with pytest.raises(TypeError, match="base callback must return exact int"):
+        op_mobius_marginal_delta_splice(
+            lambda _: 92.4,  # type: ignore[return-value]
+            alpess_supermodular_donor_cents,
+            pt,
+            anchor,
+        )
+    with pytest.raises(TypeError, match="donor callback must return exact int"):
+        op_mobius_marginal_delta_splice(
+            alpess_base_tariff_cents,
+            lambda _: True,  # type: ignore[return-value]
+            pt,
+            anchor,
+        )
+
+
+def test_custom_mobius_symbols_validation() -> None:
+    with pytest.raises(ValueError, match="7 distinct"):
+        EGraph(mobius_symbols=("a", "b"))
 
 
 def test_zero_chr36_hygiene_across_all_three_files() -> None:

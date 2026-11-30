@@ -1,20 +1,30 @@
 """
-vendi_mobius_egraph_splice.py -- KONU-4-ONCU-ARGE-VITRIN (v1.1.0 Hardened)
+vendi_mobius_egraph_splice.py -- KONU-4-ONCU-ARGE-VITRIN (v1.2.0 Hardened)
 Multivariate Mobius Inclusion-Exclusion Marginal Delta Splice (Op_MobiusMarginalDeltaSplice)
 coupled with a soundness-guarded egg-style E-Graph Equality Saturation engine
 (Willsey et al., arXiv:2004.03082) and Vendi Score diversity extraction
 (Friedman & Dieng, arXiv:2210.02410).
 
 v1.1.0 Hardening (FLEX-202611291406-42374E):
-  - M1: E-Graph Rule R8 (mobius_sum7 -> sub(D_x, D_a)) strictly guarded by
-        unclamped non-negativity of all 7 Mobius marginal children (matches
-        Lean Theorem 14 iff-supermodularity characterization).
+  - M1: E-Graph Rule R8 (mobius_sum7 -> sub(D_x, D_a)) guarded against unclamped
+        mixed-sign marginals.
   - M2: EClassAnalysis.join fails closed on conflicting constants or
         negative-constant + non_negative contradictions.
   - M3: op_mobius_marginal_delta_splice fails closed on bool/non-int coords,
         negative weights_bps, and unknown subset keys.
   - M4: vendi_score_from_trees validates non-empty tree tuples and PSD eigenvalues,
         and extract_best guards against cyclic/unextractable e-classes.
+
+v1.2.0 Independent Recovery & Deep Soundness Closure (KOMUTAN-KURTAR-9c24f3741f):
+  - M5: Monotone inductive intrinsic_non_negative invariant in EClassAnalysis closes
+        the R1+R8 laundering bypass where add(max0(d_neg), 0) falsely satisfied
+        1-step non-max0 enode inspection in v1.1.0.
+  - M6: Canonical 7-marginal symbol binding on Rule R8 prevents arbitrary
+        non-negative mobius_sum7 tuples (e.g. all-0 vs all-1) from collapsing
+        into the same symbolic D_x - D_a equivalence class; constant tuples fold
+        to their exact integer sum.
+  - M7: Fail-closed exact-int return-type validation for base(x) and donor(x)
+        callbacks prevents float/bool/NaN silent corruption.
 
 Zero external dependencies (pure Python 3 stdlib + math). Zero chr(36) characters.
 """
@@ -39,10 +49,26 @@ ALL_NONEMPTY_SUBSETS: Tuple[Subset, ...] = (
     frozenset({0, 1, 2}),
 )
 _VALID_SUBSET_SET: FrozenSet[Subset] = frozenset(ALL_NONEMPTY_SUBSETS)
+CANONICAL_MOBIUS_SYMBOLS: Tuple[str, ...] = (
+    "d0",
+    "d1",
+    "d2",
+    "d01",
+    "d02",
+    "d12",
+    "d012",
+)
 
 
 def _is_exact_int(val: object) -> bool:
     return isinstance(val, int) and not isinstance(val, bool)
+
+
+def _eval_exact_int_fn(fn: Callable[[Point3D], int], pt: Point3D, label: str) -> int:
+    val = fn(pt)
+    if not _is_exact_int(val):
+        raise TypeError(f"{label} callback must return exact int (got {type(val).__name__})")
+    return val
 
 
 def _validate_point3d(p: Point3D, name: str) -> None:
@@ -81,6 +107,10 @@ def mobius_delta_subset(
     subset: Subset,
 ) -> int:
     """Exact Boolean-lattice Mobius marginal interaction in exact integer arithmetic."""
+    _validate_point3d(x, "x")
+    _validate_point3d(anchor, "anchor")
+    if subset not in _VALID_SUBSET_SET:
+        raise ValueError(f"subset must be a non-empty subset of {{0, 1, 2}} (got {subset!r})")
     s_list = sorted(subset)
     k = len(s_list)
     total = 0
@@ -88,7 +118,7 @@ def mobius_delta_subset(
         sign = 1 if (k - r) % 2 == 0 else -1
         for comb in itertools.combinations(s_list, r):
             t_set = frozenset(comb)
-            total += sign * donor(project_point(x, anchor, t_set))
+            total += sign * _eval_exact_int_fn(donor, project_point(x, anchor, t_set), "donor")
     return total
 
 
@@ -126,7 +156,9 @@ def op_mobius_marginal_delta_splice(
     _validate_point3d(anchor, "anchor")
     if weights_bps is not None:
         _validate_weights_bps(weights_bps)
-    base_val = base(x)
+    base_val = _eval_exact_int_fn(base, x, "base")
+    anchor_donor_val = _eval_exact_int_fn(donor, anchor, "donor")
+    x_donor_val = _eval_exact_int_fn(donor, x, "donor")
     deltas = mobius_decompose_3d(donor, x, anchor)
     added = 0
     detail: Dict[str, int] = {"base_val": base_val}
@@ -144,8 +176,8 @@ def op_mobius_marginal_delta_splice(
         added += contrib
     spliced = base_val + added
     detail["spliced_val"] = spliced
-    detail["raw_mobius_reconstruction"] = donor(anchor) + sum(deltas.values())
-    detail["donor_val"] = donor(x)
+    detail["raw_mobius_reconstruction"] = anchor_donor_val + sum(deltas.values())
+    detail["donor_val"] = x_donor_val
     return spliced, detail
 
 
@@ -186,9 +218,25 @@ class UnionFind:
 
 @dataclass
 class EClassAnalysis:
-    """Domain-specific lattice analysis: exact constant value and non-negativity flag."""
+    """
+    Domain-specific lattice analysis:
+      - const_val: exact integer value when constant-foldable
+      - non_negative: expression is >= 0 (possibly via max0 clamping)
+      - intrinsic_non_negative: expression is >= 0 WITHOUT relying on max0 clamping
+    """
     const_val: Optional[int] = None
     non_negative: bool = False
+    intrinsic_non_negative: bool = False
+
+    def __post_init__(self) -> None:
+        if self.intrinsic_non_negative and not self.non_negative:
+            raise ValueError(
+                "EClassAnalysis contradiction: intrinsic_non_negative requires non_negative=True"
+            )
+        if self.const_val is not None and self.const_val < 0 and self.non_negative:
+            raise ValueError(
+                f"EClassAnalysis contradiction: negative constant {self.const_val} cannot be non_negative"
+            )
 
     def join(self, other: "EClassAnalysis") -> "EClassAnalysis":
         if (
@@ -200,12 +248,17 @@ class EClassAnalysis:
                 f"EClassAnalysis contradiction: conflicting constants {self.const_val} vs {other.const_val}"
             )
         c = self.const_val if self.const_val is not None else other.const_val
-        nn = self.non_negative or other.non_negative or (c is not None and c >= 0)
+        inn = (
+            self.intrinsic_non_negative
+            or other.intrinsic_non_negative
+            or (c is not None and c >= 0)
+        )
+        nn = self.non_negative or other.non_negative or inn
         if c is not None and c < 0 and nn:
             raise ValueError(
                 f"EClassAnalysis contradiction: negative constant {c} cannot be non_negative"
             )
-        return EClassAnalysis(const_val=c, non_negative=nn)
+        return EClassAnalysis(const_val=c, non_negative=nn, intrinsic_non_negative=inn)
 
 
 @dataclass
@@ -219,12 +272,19 @@ class EClass:
 class EGraph:
     """Minimal, deterministic egg-style E-Graph with soundness-guarded Mobius rules."""
 
-    def __init__(self, nonneg_symbols: Optional[Set[str]] = None) -> None:
+    def __init__(
+        self,
+        nonneg_symbols: Optional[Set[str]] = None,
+        mobius_symbols: Tuple[str, ...] = CANONICAL_MOBIUS_SYMBOLS,
+    ) -> None:
+        if len(mobius_symbols) != 7 or len(set(mobius_symbols)) != 7:
+            raise ValueError("mobius_symbols must be 7 distinct canonical marginal names")
         self.uf = UnionFind()
         self.classes: Dict[int, EClass] = {}
         self.hashcons: Dict[ENode, int] = {}
         self.worklist: List[int] = []
         self.nonneg_symbols: Set[str] = set(nonneg_symbols or ())
+        self.mobius_symbols: Tuple[str, ...] = tuple(mobius_symbols)
 
     def find(self, eid: int) -> int:
         return self.uf.find(eid)
@@ -232,41 +292,87 @@ class EGraph:
     def _make_analysis(self, node: ENode) -> EClassAnalysis:
         if node.op.startswith("const:"):
             val = int(node.op.split(":", 1)[1])
-            return EClassAnalysis(const_val=val, non_negative=(val >= 0))
-        if node.op in self.nonneg_symbols:
-            return EClassAnalysis(const_val=None, non_negative=True)
+            ok = val >= 0
+            return EClassAnalysis(const_val=val, non_negative=ok, intrinsic_non_negative=ok)
+        if node.op in self.nonneg_symbols and len(node.children) == 0:
+            return EClassAnalysis(const_val=None, non_negative=True, intrinsic_non_negative=True)
         if node.op == "max0" and len(node.children) == 1:
             c_data = self.classes[self.find(node.children[0])].data
             if c_data.const_val is not None:
                 v = max(0, c_data.const_val)
-                return EClassAnalysis(const_val=v, non_negative=True)
-            return EClassAnalysis(const_val=None, non_negative=True)
+                return EClassAnalysis(
+                    const_val=v,
+                    non_negative=True,
+                    intrinsic_non_negative=(c_data.const_val >= 0),
+                )
+            return EClassAnalysis(
+                const_val=None,
+                non_negative=True,
+                intrinsic_non_negative=c_data.intrinsic_non_negative,
+            )
         if node.op == "add" and len(node.children) == 2:
             d0 = self.classes[self.find(node.children[0])].data
             d1 = self.classes[self.find(node.children[1])].data
-            c = (d0.const_val + d1.const_val) if (d0.const_val is not None and d1.const_val is not None) else None
-            return EClassAnalysis(const_val=c, non_negative=(d0.non_negative and d1.non_negative))
+            c = (
+                (d0.const_val + d1.const_val)
+                if (d0.const_val is not None and d1.const_val is not None)
+                else None
+            )
+            inn = (d0.intrinsic_non_negative and d1.intrinsic_non_negative) or (
+                c is not None and c >= 0
+            )
+            nn = (d0.non_negative and d1.non_negative) or inn
+            return EClassAnalysis(const_val=c, non_negative=nn, intrinsic_non_negative=inn)
         if node.op == "sub" and len(node.children) == 2:
             d0 = self.classes[self.find(node.children[0])].data
             d1 = self.classes[self.find(node.children[1])].data
-            c = (d0.const_val - d1.const_val) if (d0.const_val is not None and d1.const_val is not None) else None
-            return EClassAnalysis(const_val=c, non_negative=(c is not None and c >= 0))
+            c = (
+                (d0.const_val - d1.const_val)
+                if (d0.const_val is not None and d1.const_val is not None)
+                else None
+            )
+            inn = c is not None and c >= 0
+            return EClassAnalysis(const_val=c, non_negative=inn, intrinsic_non_negative=inn)
+        if node.op == "mobius_sum7" and len(node.children) == 7:
+            child_data = [self.classes[self.find(ch)].data for ch in node.children]
+            c = (
+                sum(d.const_val for d in child_data if d.const_val is not None)
+                if all(d.const_val is not None for d in child_data)
+                else None
+            )
+            inn = all(d.intrinsic_non_negative for d in child_data) or (
+                c is not None and c >= 0
+            )
+            nn = all(d.non_negative for d in child_data) or inn
+            return EClassAnalysis(const_val=c, non_negative=nn, intrinsic_non_negative=inn)
         return EClassAnalysis()
 
     def _is_unclamped_nonneg(self, eid: int) -> bool:
         """
-        Soundness guard for Rule R8: returns True iff e-class eid is proven
-        non-negative WITHOUT relying on a max0 clamp (i.e. contains at least
-        one non-max0 enode whose own analysis is non_negative).
+        Inductive soundness guard for Rule R8 (M1 + M5 closure): returns True iff
+        e-class eid has intrinsic_non_negative=True (never fabricated by max0 clamping
+        or laundered via add(max0(d_neg), 0)).
         """
         r = self.find(eid)
         eclass = self.classes.get(r)
-        if eclass is None or not eclass.data.non_negative:
+        return bool(eclass is not None and eclass.data.intrinsic_non_negative)
+
+    def _matches_canonical_mobius_children(self, children: Tuple[int, ...]) -> bool:
+        """
+        Canonical marginal guard for Rule R8 (M6 closure): verifies that the 7 children
+        belong to the 7 distinct canonical Mobius marginal e-classes (d0..d012) AND
+        each is proven intrinsically non-negative.
+        """
+        if len(children) != 7:
             return False
-        for n in eclass.nodes:
-            if n.op != "max0" and self._make_analysis(n).non_negative:
-                return True
-        return False
+        for idx, ch in enumerate(children):
+            r = self.find(ch)
+            eclass = self.classes.get(r)
+            if eclass is None or not eclass.data.intrinsic_non_negative:
+                return False
+            if ENode(self.mobius_symbols[idx], ()) not in eclass.nodes:
+                return False
+        return True
 
     def add(self, node: ENode) -> int:
         cnode = node.canonicalize(self.uf)
@@ -281,7 +387,7 @@ class EGraph:
             self.classes[self.find(ch)].parents.add((cnode, eid))
         return eid
 
-    def add_expr(self, expr: Tuple) -> int:
+    def add_expr(self, expr: object) -> int:
         if isinstance(expr, str):
             return self.add(ENode(expr, ()))
         if _is_exact_int(expr):
@@ -289,6 +395,8 @@ class EGraph:
         if not isinstance(expr, tuple) or len(expr) == 0:
             raise TypeError("Expression must be str, exact int, or non-empty tuple")
         op = expr[0]
+        if not isinstance(op, str):
+            raise TypeError("Operator head must be str")
         children = tuple(self.add_expr(c) for c in expr[1:])
         return self.add(ENode(op, children))
 
@@ -341,7 +449,13 @@ class EGraph:
         return merges
 
     def saturate_mobius_rules(self, max_iters: int = 3) -> Dict[str, int]:
-        stats = {"iters": 0, "rewrites_applied": 0, "rebuilds": 0, "r8_guarded_fires": 0, "r8_blocked": 0}
+        stats = {
+            "iters": 0,
+            "rewrites_applied": 0,
+            "rebuilds": 0,
+            "r8_guarded_fires": 0,
+            "r8_blocked": 0,
+        }
         zero_id = self.add(ENode("const:0", ()))
         for it in range(max_iters):
             stats["iters"] = it + 1
@@ -368,14 +482,18 @@ class EGraph:
                             for anode in list(self.classes[a].nodes):
                                 if anode.op == "add" and len(anode.children) == 2:
                                     x1, y1 = anode.children
-                                    rhs = self.add(ENode("add", (x1, self.add(ENode("add", (y1, b))))))
+                                    rhs = self.add(
+                                        ENode("add", (x1, self.add(ENode("add", (y1, b)))))
+                                    )
                                     if self.find(rhs) != self.find(eid):
                                         pending_merges.append((eid, rhs))
                         if b in self.classes:
                             for bnode in list(self.classes[b].nodes):
                                 if bnode.op == "add" and len(bnode.children) == 2:
                                     y1, z1 = bnode.children
-                                    lhs = self.add(ENode("add", (self.add(ENode("add", (a, y1))), z1)))
+                                    lhs = self.add(
+                                        ENode("add", (self.add(ENode("add", (a, y1))), z1))
+                                    )
                                     if self.find(lhs) != self.find(eid):
                                         pending_merges.append((eid, lhs))
 
@@ -392,7 +510,7 @@ class EGraph:
                             pending_merges.append((eid, zero_id))
 
                     elif node.op == "mobius_sum7" and len(node.children) == 7:
-                        if all(self._is_unclamped_nonneg(c) for c in node.children):
+                        if self._matches_canonical_mobius_children(node.children):
                             dx = self.add(ENode("D_x", ()))
                             da = self.add(ENode("D_a", ()))
                             fused = self.add(ENode("sub", (dx, da)))
@@ -454,7 +572,9 @@ class EGraph:
                 return []
             eclass = self.classes[r]
             out: List[Tuple] = []
-            nodes_sorted = sorted(eclass.nodes, key=lambda n: (len(n.children), n.op, n.children))
+            nodes_sorted = sorted(
+                eclass.nodes, key=lambda n: (len(n.children), n.op, n.children)
+            )
             for n in nodes_sorted:
                 if not n.children:
                     out.append((n.op,))
@@ -509,7 +629,9 @@ def jaccard_ast_kernel(t1: Tuple, t2: Tuple) -> float:
     return len(s1 & s2) / float(len(s1 | s2))
 
 
-def jacobi_eigenvalues_symmetric(mat: List[List[float]], max_sweeps: int = 100, tol: float = 1e-12) -> List[float]:
+def jacobi_eigenvalues_symmetric(
+    mat: List[List[float]], max_sweeps: int = 100, tol: float = 1e-12
+) -> List[float]:
     n = len(mat)
     if n == 0:
         return []
@@ -636,7 +758,27 @@ def run_benchmark() -> Dict[str, object]:
     expanded_sum = (
         "add",
         "B_x",
-        ("add", ("max0", "d0"), ("add", ("max0", "d1"), ("add", ("max0", "d2"), ("add", ("max0", "d01"), ("add", ("max0", "d02"), ("add", ("max0", "d12"), ("max0", "d012"))))))),
+        (
+            "add",
+            ("max0", "d0"),
+            (
+                "add",
+                ("max0", "d1"),
+                (
+                    "add",
+                    ("max0", "d2"),
+                    (
+                        "add",
+                        ("max0", "d01"),
+                        (
+                            "add",
+                            ("max0", "d02"),
+                            ("add", ("max0", "d12"), ("max0", "d012")),
+                        ),
+                    ),
+                ),
+            ),
+        ),
     )
     eg_super.merge(root_super, eg_super.add_expr(expanded_sum))
     eg_super.rebuild()
@@ -649,7 +791,23 @@ def run_benchmark() -> Dict[str, object]:
     slice_expr = (
         "add",
         "B_x",
-        ("add", ("max0", 0), ("add", ("max0", "d1"), ("add", ("max0", 0), ("add", ("max0", 0), ("add", ("max0", 0), ("add", ("max0", 0), ("max0", 0))))))),
+        (
+            "add",
+            ("max0", 0),
+            (
+                "add",
+                ("max0", "d1"),
+                (
+                    "add",
+                    ("max0", 0),
+                    (
+                        "add",
+                        ("max0", 0),
+                        ("add", ("max0", 0), ("add", ("max0", 0), ("max0", 0))),
+                    ),
+                ),
+            ),
+        ),
     )
     root_1d = eg_1d.add_expr(slice_expr)
     sat_1d = eg_1d.saturate_mobius_rules(max_iters=6)
