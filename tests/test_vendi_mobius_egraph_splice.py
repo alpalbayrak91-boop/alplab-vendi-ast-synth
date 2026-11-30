@@ -1,6 +1,6 @@
 """
 test_vendi_mobius_egraph_splice.py -- Comprehensive pytest suite for Op_MobiusMarginalDeltaSplice,
-egg-style E-Graph equality saturation, and Vendi Score diversity extraction.
+soundness-guarded egg-style E-Graph equality saturation, and Vendi Score diversity extraction.
 """
 from __future__ import annotations
 
@@ -8,12 +8,16 @@ import itertools
 import pathlib
 import sys
 
+import pytest
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from vendi_mobius_egraph_splice import (
     ALL_NONEMPTY_SUBSETS,
+    EClassAnalysis,
+    EGraph,
     alpess_base_tariff_cents,
     alpess_mixed_sign_donor_cents,
     alpess_supermodular_donor_cents,
@@ -91,6 +95,7 @@ def test_egraph_supermodular_telescoping_and_vendi_gate() -> None:
     res = run_benchmark()
     eg = res["egraph_supermodular"]
     assert eg["extracted_best_cost"] == 5
+    assert eg["saturation_stats"]["r8_guarded_fires"] >= 1
     assert eg["vendi_score_vs1"] >= 3.0
     assert eg["vendi_gate_ge_3_0"] is True
 
@@ -113,3 +118,122 @@ def test_vendi_score_bounds_and_monotonicity() -> None:
     ]
     vs = vendi_score_from_trees(t_diff)
     assert 3.5 <= vs <= 4.0001
+
+
+def test_egraph_r8_blocked_on_mixed_sign_donor() -> None:
+    """M1 regression: Rule R8 MUST NOT fire when any Mobius marginal lacks non-negativity."""
+    eg_mixed = EGraph(nonneg_symbols={"d0", "d1", "d2", "d02", "d12", "d012"})
+    expr = (
+        "add",
+        "B_x",
+        (
+            "mobius_sum7",
+            ("max0", "d0"),
+            ("max0", "d1"),
+            ("max0", "d2"),
+            ("max0", "d01"),
+            ("max0", "d02"),
+            ("max0", "d12"),
+            ("max0", "d012"),
+        ),
+    )
+    root = eg_mixed.add_expr(expr)
+    stats = eg_mixed.saturate_mobius_rules(max_iters=4)
+    cost, best = eg_mixed.extract_best(root)
+    assert stats["r8_guarded_fires"] == 0
+    assert stats["r8_blocked"] >= 1
+    assert "sub" not in repr(best)
+    assert cost > 5
+
+    anchor = (50, 500, 3)
+    pt = (80, 750, 5)
+    sp, det = op_mobius_marginal_delta_splice(
+        alpess_base_tariff_cents, alpess_mixed_sign_donor_cents, pt, anchor
+    )
+    tele = (
+        alpess_base_tariff_cents(pt)
+        + alpess_mixed_sign_donor_cents(pt)
+        - alpess_mixed_sign_donor_cents(anchor)
+    )
+    assert det["delta_01"] == -150
+    assert sp == 9240 and tele == 9090 and sp > tele
+
+
+def test_egraph_analysis_join_rejects_contradictions() -> None:
+    """M2 regression: conflicting constants or negative-const + non_negative must fail closed."""
+    with pytest.raises(ValueError, match="conflicting constants"):
+        EClassAnalysis(const_val=-5, non_negative=False).join(
+            EClassAnalysis(const_val=5, non_negative=True)
+        )
+    with pytest.raises(ValueError, match="negative constant"):
+        EClassAnalysis(const_val=-3, non_negative=False).join(
+            EClassAnalysis(const_val=None, non_negative=True)
+        )
+
+
+def test_fail_closed_weights_bps_and_point_validation() -> None:
+    """M3 regression: reject negative weights, unknown subset keys, and bool/float coords."""
+    anchor = (50, 500, 3)
+    pt = (80, 750, 5)
+    with pytest.raises(ValueError, match="non-negative"):
+        op_mobius_marginal_delta_splice(
+            alpess_base_tariff_cents,
+            alpess_supermodular_donor_cents,
+            pt,
+            anchor,
+            weights_bps={frozenset({0}): -5000},
+        )
+    with pytest.raises(ValueError, match="Invalid subset key"):
+        op_mobius_marginal_delta_splice(
+            alpess_base_tariff_cents,
+            alpess_supermodular_donor_cents,
+            pt,
+            anchor,
+            weights_bps={frozenset({99}): 10000},
+        )
+    with pytest.raises(TypeError, match="exact int"):
+        op_mobius_marginal_delta_splice(
+            alpess_base_tariff_cents,
+            alpess_supermodular_donor_cents,
+            (True, 500, 3),  # type: ignore[arg-type]
+            anchor,
+        )
+    with pytest.raises(TypeError, match="exact int"):
+        op_mobius_marginal_delta_splice(
+            alpess_base_tariff_cents,
+            alpess_supermodular_donor_cents,
+            (float("nan"), 500, 3),  # type: ignore[arg-type]
+            anchor,
+        )
+
+
+def test_vendi_score_rejects_empty_tree_tuple() -> None:
+    """M4 regression: reject malformed empty AST tree tuples."""
+    with pytest.raises(ValueError, match="non-empty tuple"):
+        vendi_score_from_trees([()])
+
+
+def test_weighted_bps_bounded_between_base_and_unit_splice() -> None:
+    """Numeric counterpart of Lean Theorems 12 and 16."""
+    anchor = (50, 500, 3)
+    weights = {s: 6500 for s in ALL_NONEMPTY_SUBSETS}
+    for pt in [(80, 750, 5), (40, 400, 2), (100, 900, 6)]:
+        b = alpess_base_tariff_cents(pt)
+        sp_unit, _ = op_mobius_marginal_delta_splice(
+            alpess_base_tariff_cents, alpess_mixed_sign_donor_cents, pt, anchor
+        )
+        sp_w, _ = op_mobius_marginal_delta_splice(
+            alpess_base_tariff_cents, alpess_mixed_sign_donor_cents, pt, anchor, weights_bps=weights
+        )
+        assert b <= sp_w <= sp_unit
+
+
+def test_zero_chr36_hygiene_across_all_three_files() -> None:
+    targets = [
+        ROOT / "vendi_mobius_egraph_splice.py",
+        ROOT / "tests" / "test_vendi_mobius_egraph_splice.py",
+        ROOT / "formal" / "MobiusMarginalDeltaSpliceSoundness.lean",
+    ]
+    for p in targets:
+        data = p.read_bytes()
+        assert data.count(36) == 0, f"chr(36) found in {p}"

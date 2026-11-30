@@ -1,8 +1,20 @@
 """
-vendi_mobius_egraph_splice.py -- KONU-4-ONCU-ARGE-VITRIN
+vendi_mobius_egraph_splice.py -- KONU-4-ONCU-ARGE-VITRIN (v1.1.0 Hardened)
 Multivariate Mobius Inclusion-Exclusion Marginal Delta Splice (Op_MobiusMarginalDeltaSplice)
-coupled with an egg-style E-Graph Equality Saturation engine (Willsey et al., arXiv:2004.03082)
-and Vendi Score diversity extraction (Friedman & Dieng, arXiv:2210.02410).
+coupled with a soundness-guarded egg-style E-Graph Equality Saturation engine
+(Willsey et al., arXiv:2004.03082) and Vendi Score diversity extraction
+(Friedman & Dieng, arXiv:2210.02410).
+
+v1.1.0 Hardening (FLEX-202611291406-42374E):
+  - M1: E-Graph Rule R8 (mobius_sum7 -> sub(D_x, D_a)) strictly guarded by
+        unclamped non-negativity of all 7 Mobius marginal children (matches
+        Lean Theorem 14 iff-supermodularity characterization).
+  - M2: EClassAnalysis.join fails closed on conflicting constants or
+        negative-constant + non_negative contradictions.
+  - M3: op_mobius_marginal_delta_splice fails closed on bool/non-int coords,
+        negative weights_bps, and unknown subset keys.
+  - M4: vendi_score_from_trees validates non-empty tree tuples and PSD eigenvalues,
+        and extract_best guards against cyclic/unextractable e-classes.
 
 Zero external dependencies (pure Python 3 stdlib + math). Zero chr(36) characters.
 """
@@ -26,6 +38,31 @@ ALL_NONEMPTY_SUBSETS: Tuple[Subset, ...] = (
     frozenset({1, 2}),
     frozenset({0, 1, 2}),
 )
+_VALID_SUBSET_SET: FrozenSet[Subset] = frozenset(ALL_NONEMPTY_SUBSETS)
+
+
+def _is_exact_int(val: object) -> bool:
+    return isinstance(val, int) and not isinstance(val, bool)
+
+
+def _validate_point3d(p: Point3D, name: str) -> None:
+    if not isinstance(p, tuple) or len(p) != 3:
+        raise TypeError(f"{name} must be a 3-tuple of exact int")
+    for idx, coord in enumerate(p):
+        if not _is_exact_int(coord):
+            raise TypeError(f"{name}[{idx}] must be exact int (got {type(coord).__name__})")
+
+
+def _validate_weights_bps(weights_bps: Dict[Subset, int]) -> None:
+    if not isinstance(weights_bps, dict):
+        raise TypeError("weights_bps must be a dict mapping non-empty Subset to non-negative int")
+    for s, w in weights_bps.items():
+        if s not in _VALID_SUBSET_SET:
+            raise ValueError(f"Invalid subset key in weights_bps: {s!r}")
+        if not _is_exact_int(w):
+            raise TypeError(f"weights_bps[{s!r}] must be exact int (got {type(w).__name__})")
+        if w < 0:
+            raise ValueError(f"weights_bps[{s!r}] must be non-negative (got {w})")
 
 
 def project_point(x: Point3D, anchor: Point3D, subset: Subset) -> Point3D:
@@ -61,6 +98,8 @@ def mobius_decompose_3d(
     anchor: Point3D,
 ) -> Dict[Subset, int]:
     """Compute all 7 non-empty Mobius marginal components Delta_S D(x; a)."""
+    _validate_point3d(x, "x")
+    _validate_point3d(anchor, "anchor")
     return {s: mobius_delta_subset(donor, x, anchor, s) for s in ALL_NONEMPTY_SUBSETS}
 
 
@@ -81,8 +120,12 @@ def op_mobius_marginal_delta_splice(
       1. Anchor-exactness: Splice(B, D; a, a) == B(a)
       2. Non-degradation:  Splice(B, D; x, a) >= B(x) for all x
       3. 1D Reduction:     Fixing 2 coords to anchor collapses to OP-K4-SYMBOLIC-MARGINAL-DELTA-SPLICE-V11
-      4. Supermodular exactness: If all Delta_S >= 0 (unit weights), Splice == B(x) + D(x) - D(a)
+      4. Supermodular iff: Splice == B(x) + D(x) - D(a) iff all 7 Delta_S >= 0 (unit weights)
     """
+    _validate_point3d(x, "x")
+    _validate_point3d(anchor, "anchor")
+    if weights_bps is not None:
+        _validate_weights_bps(weights_bps)
     base_val = base(x)
     deltas = mobius_decompose_3d(donor, x, anchor)
     added = 0
@@ -91,7 +134,7 @@ def op_mobius_marginal_delta_splice(
         d_s = deltas[s]
         clamped = d_s if d_s > 0 else 0
         if weights_bps is not None:
-            w = max(0, weights_bps.get(s, 10000))
+            w = weights_bps.get(s, 10000)
             contrib = (w * clamped) // 10000
         else:
             contrib = clamped
@@ -148,8 +191,20 @@ class EClassAnalysis:
     non_negative: bool = False
 
     def join(self, other: "EClassAnalysis") -> "EClassAnalysis":
+        if (
+            self.const_val is not None
+            and other.const_val is not None
+            and self.const_val != other.const_val
+        ):
+            raise ValueError(
+                f"EClassAnalysis contradiction: conflicting constants {self.const_val} vs {other.const_val}"
+            )
         c = self.const_val if self.const_val is not None else other.const_val
         nn = self.non_negative or other.non_negative or (c is not None and c >= 0)
+        if c is not None and c < 0 and nn:
+            raise ValueError(
+                f"EClassAnalysis contradiction: negative constant {c} cannot be non_negative"
+            )
         return EClassAnalysis(const_val=c, non_negative=nn)
 
 
@@ -162,7 +217,7 @@ class EClass:
 
 
 class EGraph:
-    """Minimal, deterministic egg-style E-Graph with amortized rebuilding."""
+    """Minimal, deterministic egg-style E-Graph with soundness-guarded Mobius rules."""
 
     def __init__(self, nonneg_symbols: Optional[Set[str]] = None) -> None:
         self.uf = UnionFind()
@@ -198,6 +253,21 @@ class EGraph:
             return EClassAnalysis(const_val=c, non_negative=(c is not None and c >= 0))
         return EClassAnalysis()
 
+    def _is_unclamped_nonneg(self, eid: int) -> bool:
+        """
+        Soundness guard for Rule R8: returns True iff e-class eid is proven
+        non-negative WITHOUT relying on a max0 clamp (i.e. contains at least
+        one non-max0 enode whose own analysis is non_negative).
+        """
+        r = self.find(eid)
+        eclass = self.classes.get(r)
+        if eclass is None or not eclass.data.non_negative:
+            return False
+        for n in eclass.nodes:
+            if n.op != "max0" and self._make_analysis(n).non_negative:
+                return True
+        return False
+
     def add(self, node: ENode) -> int:
         cnode = node.canonicalize(self.uf)
         if cnode in self.hashcons:
@@ -214,8 +284,10 @@ class EGraph:
     def add_expr(self, expr: Tuple) -> int:
         if isinstance(expr, str):
             return self.add(ENode(expr, ()))
-        if isinstance(expr, int):
+        if _is_exact_int(expr):
             return self.add(ENode(f"const:{expr}", ()))
+        if not isinstance(expr, tuple) or len(expr) == 0:
+            raise TypeError("Expression must be str, exact int, or non-empty tuple")
         op = expr[0]
         children = tuple(self.add_expr(c) for c in expr[1:])
         return self.add(ENode(op, children))
@@ -224,13 +296,14 @@ class EGraph:
         r1, r2 = self.find(id1), self.find(id2)
         if r1 == r2:
             return r1
+        merged_data = self.classes[r1].data.join(self.classes[r2].data)
         root = self.uf.union(r1, r2)
         other = r2 if root == r1 else r1
         c_root = self.classes[root]
         c_other = self.classes.pop(other)
         c_root.nodes |= c_other.nodes
         c_root.parents |= c_other.parents
-        c_root.data = c_root.data.join(c_other.data)
+        c_root.data = merged_data
         self.worklist.append(root)
         return root
 
@@ -268,7 +341,7 @@ class EGraph:
         return merges
 
     def saturate_mobius_rules(self, max_iters: int = 3) -> Dict[str, int]:
-        stats = {"iters": 0, "rewrites_applied": 0, "rebuilds": 0}
+        stats = {"iters": 0, "rewrites_applied": 0, "rebuilds": 0, "r8_guarded_fires": 0, "r8_blocked": 0}
         zero_id = self.add(ENode("const:0", ()))
         for it in range(max_iters):
             stats["iters"] = it + 1
@@ -319,11 +392,15 @@ class EGraph:
                             pending_merges.append((eid, zero_id))
 
                     elif node.op == "mobius_sum7" and len(node.children) == 7:
-                        dx = self.add(ENode("D_x", ()))
-                        da = self.add(ENode("D_a", ()))
-                        fused = self.add(ENode("sub", (dx, da)))
-                        if self.find(fused) != self.find(eid):
-                            pending_merges.append((eid, fused))
+                        if all(self._is_unclamped_nonneg(c) for c in node.children):
+                            dx = self.add(ENode("D_x", ()))
+                            da = self.add(ENode("D_a", ()))
+                            fused = self.add(ENode("sub", (dx, da)))
+                            if self.find(fused) != self.find(eid):
+                                pending_merges.append((eid, fused))
+                                stats["r8_guarded_fires"] += 1
+                        else:
+                            stats["r8_blocked"] += 1
 
             applied = 0
             for u, v in pending_merges:
@@ -355,12 +432,16 @@ class EGraph:
 
         def build(eid: int, seen: Set[int]) -> Tuple:
             r = self.find(eid)
+            if r in seen or r not in best_node:
+                raise ValueError(f"Cyclic or unextractable e-class: {r}")
             n = best_node[r]
             if not n.children:
                 return (n.op,)
             return (n.op,) + tuple(build(c, seen | {r}) for c in n.children)
 
         r = self.find(root_eid)
+        if r not in cost:
+            raise ValueError(f"Root e-class {r} has no finite-cost extraction")
         return cost[r], build(r, set())
 
     def extract_diverse_variants(self, root_eid: int, limit: int = 12) -> List[Tuple]:
@@ -400,11 +481,15 @@ class EGraph:
 
 
 def ast_subtrees(tree: Tuple) -> Set[str]:
+    if not isinstance(tree, tuple) or len(tree) == 0:
+        raise ValueError("AST tree node must be a non-empty tuple")
     sigs: Set[str] = set()
 
     def walk(t: Tuple) -> str:
+        if not isinstance(t, tuple) or len(t) == 0:
+            raise ValueError("AST tree node must be a non-empty tuple")
         if len(t) == 1:
-            s = t[0]
+            s = str(t[0])
             sigs.add(s)
             return s
         child_s = [walk(c) for c in t[1:]]
@@ -426,6 +511,10 @@ def jaccard_ast_kernel(t1: Tuple, t2: Tuple) -> float:
 
 def jacobi_eigenvalues_symmetric(mat: List[List[float]], max_sweeps: int = 100, tol: float = 1e-12) -> List[float]:
     n = len(mat)
+    if n == 0:
+        return []
+    if n == 1:
+        return [float(mat[0][0])]
     a = [row[:] for row in mat]
     for _ in range(max_sweeps):
         max_off = 0.0
@@ -458,10 +547,15 @@ def vendi_score_from_trees(trees: Sequence[Tuple]) -> float:
     n = len(trees)
     if n == 0:
         return 0.0
+    for t in trees:
+        ast_subtrees(t)
     if n == 1:
         return 1.0
     k_mat = [[jaccard_ast_kernel(trees[i], trees[j]) for j in range(n)] for i in range(n)]
     eigs = jacobi_eigenvalues_symmetric(k_mat)
+    for lam in eigs:
+        if not math.isfinite(lam) or lam < -1e-9:
+            raise ValueError(f"Non-PSD or non-finite Gram eigenvalue detected: {lam}")
     entropy = 0.0
     for lam in eigs:
         p = lam / float(n)
@@ -546,7 +640,7 @@ def run_benchmark() -> Dict[str, object]:
     )
     eg_super.merge(root_super, eg_super.add_expr(expanded_sum))
     eg_super.rebuild()
-    sat_stats = eg_super.saturate_mobius_rules(max_iters=3)
+    sat_stats = eg_super.saturate_mobius_rules(max_iters=4)
     best_cost, best_ast = eg_super.extract_best(root_super)
     diverse_variants = eg_super.extract_diverse_variants(root_super, limit=12)
     vs_score = vendi_score_from_trees(diverse_variants)

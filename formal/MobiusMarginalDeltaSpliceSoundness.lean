@@ -1,9 +1,9 @@
 /-!
   MobiusMarginalDeltaSpliceSoundness.lean
-  KONU-4-ONCU-ARGE-VITRIN / FLEX-202611291056-8E75E5
+  KONU-4-ONCU-ARGE-VITRIN / FLEX-202611291406-42374E
   Pure-Init Lean 4.36.0 formalization of 3D Boolean-Lattice Mobius
   Inclusion-Exclusion Marginal Delta Splice (Op_MobiusMarginalDeltaSplice)
-  and E-Graph Equality Saturation Rewrite Soundness.
+  and E-Graph Equality Saturation Rewrite Soundness (16/16 theorems).
   Zero external imports, zero sorry, zero chr(36).
 -/
 
@@ -78,7 +78,7 @@ theorem mobius_splice_non_degrading
   unfold mobiusSplice3D clamp0
   split <;> split <;> split <;> split <;> split <;> split <;> split <;> omega
 
-/-- Theorem 5: Supermodular Telescoping Collapse (E-Graph Rule R8 Soundness). -/
+/-- Theorem 5: Supermodular Telescoping Collapse (E-Graph Rule R8 Sufficiency). -/
 theorem mobius_splice_supermodular_collapse
     (b f000 f100 f010 f001 f110 f101 f011 f111 : Int)
     (h1 : delta1 f000 f100 >= 0)
@@ -140,11 +140,69 @@ theorem mobius_weighted_bps_nonneg (w z : Int) (hw : w >= 0) :
   · exact Int.ediv_nonneg (Int.mul_nonneg hw (by assumption)) (by decide)
   · simp
 
+/-- Theorem 13: Universal Dominance over Telescoping Difference (Splice >= B + D(x) - D(a)). -/
+theorem mobius_splice_dominates_telescoping
+    (b f000 f100 f010 f001 f110 f101 f011 f111 : Int) :
+    mobiusSplice3D b f000 f100 f010 f001 f110 f101 f011 f111 >= b + (f111 - f000) := by
+  unfold mobiusSplice3D clamp0 delta1 delta2 delta3 delta12 delta13 delta23 delta123
+  split <;> split <;> split <;> split <;> split <;> split <;> split <;> omega
+
+/-- Theorem 14: Exact Necessary & Sufficient Condition (iff) for E-Graph Rule R8 Soundness. -/
+theorem mobius_splice_telescoping_iff_supermodular
+    (b f000 f100 f010 f001 f110 f101 f011 f111 : Int) :
+    mobiusSplice3D b f000 f100 f010 f001 f110 f101 f011 f111 = b + (f111 - f000) <->
+      (delta1 f000 f100 >= 0 /\
+       delta2 f000 f010 >= 0 /\
+       delta3 f000 f001 >= 0 /\
+       delta12 f000 f100 f010 f110 >= 0 /\
+       delta13 f000 f100 f001 f101 >= 0 /\
+       delta23 f000 f010 f001 f011 >= 0 /\
+       delta123 f000 f100 f010 f001 f110 f101 f011 f111 >= 0) := by
+  constructor
+  · intro h
+    unfold mobiusSplice3D clamp0 at h
+    unfold delta1 delta2 delta3 delta12 delta13 delta23 delta123 at h ⊢
+    split at h <;> split at h <;> split at h <;> split at h <;> split at h <;> split at h <;> split at h <;> omega
+  · rintro ⟨h1, h2, h3, h12, h13, h23, h123⟩
+    exact mobius_splice_supermodular_collapse b f000 f100 f010 f001 f110 f101 f011 f111 h1 h2 h3 h12 h13 h23 h123
+
+/-- Theorem 15: Concrete Mixed-Sign Counterexample Proving Unconditional R8 is Unsound. -/
+theorem egraph_r8_unsound_counterexample_mixed_sign :
+    mobiusSplice3D 0 0 10 10 0 15 10 10 15 = 20 /\
+    (0 : Int) + (15 - 0) = 15 /\
+    mobiusSplice3D 0 0 10 10 0 15 10 10 15 != 0 + (15 - 0) := by
+  decide
+
+/-- Theorem 16: Bounded Basis-Point Weight Scaling Upper Bound (w <= 10000 => contrib <= clamp0 z). -/
+theorem mobius_weighted_bps_upper_bound (w z : Int) (hw1 : w <= 10000) :
+    (w * clamp0 z) / 10000 <= clamp0 z := by
+  unfold clamp0
+  split
+  · rename_i hz
+    have hmul : w * z <= 10000 * z := Int.mul_le_mul_of_nonneg_right hw1 hz
+    have hdiv : (w * z) / 10000 <= (10000 * z) / 10000 :=
+      Int.ediv_le_ediv (by decide) hmul
+    have hsimp : (10000 * z) / 10000 = z := by
+      rw [Int.mul_comm]
+      exact Int.mul_ediv_cancel z (by decide)
+    omega
+  · simp
+
 #print axioms mobius_completeness_3d
+#print axioms mobius_anchor_vanishing_all
 #print axioms mobius_splice_anchor_exact
 #print axioms mobius_splice_non_degrading
 #print axioms mobius_splice_supermodular_collapse
 #print axioms mobius_splice_1d_weight_reduction
+#print axioms mobius_2d_slice_k_vanishing
+#print axioms mobius_splice_monotone_in_base
+#print axioms egraph_max0_nonneg_sound
+#print axioms egraph_max0_idempotent
+#print axioms egraph_max0_zero
 #print axioms mobius_weighted_bps_nonneg
+#print axioms mobius_splice_dominates_telescoping
+#print axioms mobius_splice_telescoping_iff_supermodular
+#print axioms egraph_r8_unsound_counterexample_mixed_sign
+#print axioms mobius_weighted_bps_upper_bound
 
 end AlpLab.MobiusSplice
