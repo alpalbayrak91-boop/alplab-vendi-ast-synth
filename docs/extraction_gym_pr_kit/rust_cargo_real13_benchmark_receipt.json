@@ -1,0 +1,362 @@
+{
+  "canonical_real13_rust_results": [
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 31000000,
+          "micros": 66,
+          "tree_micro": 38000000
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 31000000,
+          "micros": 169,
+          "tree_micro": 38000000
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 31000000,
+          "micros": 878,
+          "tree_micro": 38000000
+        },
+        "qvs-beam-4": {
+          "dag_micro": 31000000,
+          "micros": 1595,
+          "tree_micro": 38000000
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/alplab-vendi-ast-synth/benchmarks/extraction_gym_real13/babble_it0.json",
+      "instance_id": "babble_it0.json"
+    },
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 1205000,
+          "micros": 309,
+          "tree_micro": 1206000
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 1205000,
+          "micros": 322,
+          "tree_micro": 1206000
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 1205000,
+          "micros": 255,
+          "tree_micro": 1206000
+        },
+        "qvs-beam-4": {
+          "dag_micro": 1205000,
+          "micros": 665,
+          "tree_micro": 1206000
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/alplab-vendi-ast-synth/benchmarks/extraction_gym_real13/diospyros_vec7.json",
+      "instance_id": "diospyros_vec7.json"
+    },
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 7000000,
+          "micros": 38,
+          "tree_micro": 35000000
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 7000000,
+          "micros": 160,
+          "tree_micro": 35000000
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 7000000,
+          "micros": 273,
+          "tree_micro": 35000000
+        },
+        "qvs-beam-4": {
+          "dag_micro": 7000000,
+          "micros": 1495,
+          "tree_micro": 35000000
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/alplab-vendi-ast-synth/benchmarks/extraction_gym_real13/dummy_ab_add.json",
+      "instance_id": "dummy_ab_add.json"
+    },
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 52000000,
+          "micros": 133,
+          "tree_micro": 52000000
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 52000000,
+          "micros": 352,
+          "tree_micro": 52000000
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 37000000,
+          "micros": 1485,
+          "tree_micro": 69000000
+        },
+        "qvs-beam-4": {
+          "dag_micro": 37000000,
+          "micros": 2782,
+          "tree_micro": 69000000
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/alplab-vendi-ast-synth/benchmarks/extraction_gym_real13/dummy_choice.json",
+      "instance_id": "dummy_choice.json"
+    },
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 5000000,
+          "micros": 8,
+          "tree_micro": 5000000
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 5000000,
+          "micros": 24,
+          "tree_micro": 5000000
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 5000000,
+          "micros": 42,
+          "tree_micro": 5000000
+        },
+        "qvs-beam-4": {
+          "dag_micro": 5000000,
+          "micros": 52,
+          "tree_micro": 5000000
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/alplab-vendi-ast-synth/benchmarks/extraction_gym_real13/dummy_loop.json",
+      "instance_id": "dummy_loop.json"
+    },
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 1000000,
+          "micros": 5,
+          "tree_micro": 1000000
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 1000000,
+          "micros": 15,
+          "tree_micro": 1000000
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 1000000,
+          "micros": 13,
+          "tree_micro": 1000000
+        },
+        "qvs-beam-4": {
+          "dag_micro": 1000000,
+          "micros": 44,
+          "tree_micro": 1000000
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/alplab-vendi-ast-synth/benchmarks/extraction_gym_real13/egg_math_diff.json",
+      "instance_id": "egg_math_diff.json"
+    },
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 13000000,
+          "micros": 364,
+          "tree_micro": 14000000
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 13000000,
+          "micros": 279,
+          "tree_micro": 14000000
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 13000000,
+          "micros": 555,
+          "tree_micro": 14000000
+        },
+        "qvs-beam-4": {
+          "dag_micro": 13000000,
+          "micros": 1123,
+          "tree_micro": 14000000
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/alplab-vendi-ast-synth/benchmarks/extraction_gym_real13/eggcc_bool.json",
+      "instance_id": "eggcc_bool.json"
+    },
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 13000000,
+          "micros": 679,
+          "tree_micro": 14000000
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 13000000,
+          "micros": 580,
+          "tree_micro": 14000000
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 13000000,
+          "micros": 1105,
+          "tree_micro": 14000000
+        },
+        "qvs-beam-4": {
+          "dag_micro": 13000000,
+          "micros": 4296,
+          "tree_micro": 14000000
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/alplab-vendi-ast-synth/benchmarks/extraction_gym_real13/eggcc_div.json",
+      "instance_id": "eggcc_div.json"
+    },
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 13000000,
+          "micros": 402,
+          "tree_micro": 14000000
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 13000000,
+          "micros": 437,
+          "tree_micro": 14000000
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 13000000,
+          "micros": 661,
+          "tree_micro": 14000000
+        },
+        "qvs-beam-4": {
+          "dag_micro": 13000000,
+          "micros": 1233,
+          "tree_micro": 14000000
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/alplab-vendi-ast-synth/benchmarks/extraction_gym_real13/eggcc_tiny.json",
+      "instance_id": "eggcc_tiny.json"
+    },
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 2000000,
+          "micros": 28,
+          "tree_micro": 2000000
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 2000000,
+          "micros": 53,
+          "tree_micro": 2000000
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 2000000,
+          "micros": 84,
+          "tree_micro": 2000000
+        },
+        "qvs-beam-4": {
+          "dag_micro": 2000000,
+          "micros": 219,
+          "tree_micro": 2000000
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/vitrin/extraction_gym_pr_kit/pr53_canonical_lean_egg/Activations_1.json",
+      "instance_id": "lean_act3.json->PR53:Activations_1.json"
+    },
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 2000000,
+          "micros": 16,
+          "tree_micro": 2000000
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 2000000,
+          "micros": 30,
+          "tree_micro": 2000000
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 2000000,
+          "micros": 52,
+          "tree_micro": 2000000
+        },
+        "qvs-beam-4": {
+          "dag_micro": 2000000,
+          "micros": 106,
+          "tree_micro": 2000000
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/vitrin/extraction_gym_pr_kit/pr53_canonical_lean_egg/Explosion_1.json",
+      "instance_id": "lean_explosion2.json->PR53:Explosion_1.json"
+    },
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 4425745,
+          "micros": 8106,
+          "tree_micro": 11973331257
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 4425745,
+          "micros": 1346,
+          "tree_micro": 11973331257
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 4415993,
+          "micros": 16431,
+          "tree_micro": 12831590760
+        },
+        "qvs-beam-4": {
+          "dag_micro": 4415993,
+          "micros": 20451,
+          "tree_micro": 12831590760
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/alplab-vendi-ast-synth/benchmarks/extraction_gym_real13/tensat_resnet50.json",
+      "instance_id": "tensat_resnet50.json"
+    },
+    {
+      "extractors": {
+        "bottom-up": {
+          "dag_micro": 4866775,
+          "micros": 442,
+          "tree_micro": 4866775
+        },
+        "faster-greedy-dag": {
+          "dag_micro": 4866775,
+          "micros": 489,
+          "tree_micro": 4866775
+        },
+        "faster-greedy-dag-postpass": {
+          "dag_micro": 4866775,
+          "micros": 1297,
+          "tree_micro": 4866775
+        },
+        "qvs-beam-4": {
+          "dag_micro": 4866775,
+          "micros": 7888,
+          "tree_micro": 4866775
+        }
+      },
+      "file_path": "/home/alp/agent-hub/projects/alplab-vendi-ast-synth/benchmarks/extraction_gym_real13/tensat_vgg.json",
+      "instance_id": "tensat_vgg.json"
+    }
+  ],
+  "cargo_test_random_cyclic_egraphs": 80500,
+  "cargo_test_release_passed": 16,
+  "pr53_head_sha": "d1e56955a0bb60e2eeec067e459a53cd2dd41f15",
+  "pre_pr53_dangling_root_audits": [
+    {
+      "panicked_at_check": true,
+      "pr53_replacement": "Activations_1.json",
+      "pre_pr53_file": "lean_act3.json",
+      "returncode": 101
+    },
+    {
+      "panicked_at_check": true,
+      "pr53_replacement": "Explosion_1.json",
+      "pre_pr53_file": "lean_explosion2.json",
+      "returncode": 101
+    }
+  ],
+  "rustc_host_latest": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "rustc_in_repo": "rustc 1.87.0 (17067e9ac 2025-05-09)",
+  "upstream_head_sha": "903ba0f818b50608fe20ae9e0f03c35cb27bc50a"
+}
