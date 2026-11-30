@@ -1,0 +1,531 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 5c7082c..2698a02 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -6,7 +6,7 @@ version = "0.1.0"
+ # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+ 
+ [features]
+-default = ["ilp-cbc", "ilp-highs", "ilp-microlp", "ilp-scip"]
++default = []
+ ilp-cbc = ["coin_cbc", "good_lp/coin_cbc"] # brew install cbc
+ ilp-highs = ["good_lp/highs"]
+ ilp-microlp = ["good_lp/microlp"]
+@@ -27,7 +27,7 @@ rustc-hash = "1.1.0"
+ serde_json = "1.0"
+ 
+ rpds = "1.1.0"
+-good_lp = "1.14.0"
++good_lp = { version = "1.14.0", default-features = false, optional = true }
+ arrayvec = "0.7.6"
+ parking_lot = "0.12.4"
+ rayon = "1.11.0"
+diff --git a/src/extract/beam/candidate.rs b/src/extract/beam/candidate.rs
+index b838afb..0fbc451 100644
+--- a/src/extract/beam/candidate.rs
++++ b/src/extract/beam/candidate.rs
+@@ -1,6 +1,8 @@
+ use super::{ClassId, NodeId};
+-use crate::{Cost, EPSILON_ALLOWANCE};
++use crate::Cost;
++use rustc_hash::{FxHashMap, FxHashSet};
+ use std::cmp::{Ord, Ordering};
++use std::hash::Hash;
+ 
+ /// A valid partial solution.
+ #[derive(Clone, Debug, PartialEq, Eq)]
+@@ -17,17 +19,13 @@ impl<U: Copy + Ord> PartialOrd for Candidate<U> {
+ 
+ impl<U: Copy + Ord> Ord for Candidate<U> {
+     fn cmp(&self, other: &Self) -> Ordering {
+-        if (self.cost - other.cost).abs() < EPSILON_ALLOWANCE {
+-            // Costs are effectively equal, compare by choices to ensure uniqueness
+-            self.choices.cmp(&other.choices)
+-        } else {
+-            // Costs differ, compare by cost
+-            self.cost.cmp(&other.cost)
+-        }
++        self.cost
++            .cmp(&other.cost)
++            .then_with(|| self.choices.cmp(&other.choices))
+     }
+ }
+ 
+-impl<U: Copy + Ord> Candidate<U> {
++impl<U: Copy + Ord + Hash> Candidate<U> {
+     pub fn empty() -> Self {
+         Self {
+             choices: Vec::new(),
+@@ -54,53 +52,136 @@ impl<U: Copy + Ord> Candidate<U> {
+         self.cost
+     }
+ 
+-    pub fn insert(&mut self, cid: ClassId<U>, nid: NodeId<U>, cost: Cost) {
++    pub fn insert(&mut self, cid: ClassId<U>, nid: NodeId<U>, costs: impl Fn(NodeId<U>) -> Cost) {
+         match self.choices.binary_search_by_key(&cid, |e| e.0) {
+             Ok(_) => panic!("Class already in candidate"),
+             Err(pos) => self.choices.insert(pos, (cid, nid)),
+         }
+-        self.cost += cost;
++        let mut total = Cost::default();
++        for &(_, n) in &self.choices {
++            total += costs(n);
++        }
++        self.cost = total;
+     }
+ 
+-    pub fn merge(&self, other: &Self, mut costs: impl FnMut(NodeId<U>) -> Cost) -> Option<Self> {
+-        let mut choices = Vec::with_capacity(self.choices.len() + other.choices.len());
+-        let mut cost = self.cost + other.cost;
+-
++    pub fn merge<'a>(
++        &self,
++        other: &Self,
++        targets: &[ClassId<U>],
++        costs: impl Fn(NodeId<U>) -> Cost,
++        children_of: impl Fn(NodeId<U>) -> &'a [ClassId<U>],
++    ) -> Vec<Self>
++    where
++        U: 'a,
++    {
++        let mut has_conflict = false;
+         let mut i = 0;
+         let mut j = 0;
+         while i < self.choices.len() && j < other.choices.len() {
+             match self.choices[i].0.cmp(&other.choices[j].0) {
+-                Ordering::Less => {
+-                    choices.push(self.choices[i]);
+-                    i += 1;
+-                }
+-                Ordering::Greater => {
+-                    choices.push(other.choices[j]);
+-                    j += 1;
+-                }
++                Ordering::Less => i += 1,
++                Ordering::Greater => j += 1,
+                 Ordering::Equal => {
+-                    // Duplicate class, make sure they are the same node
+-                    // if self.choices[i].1 != other.choices[j].1 {
+-                    //     return None;
+-                    // }
+-
+-                    // Take left choice (arbitrary)
+-                    choices.push(self.choices[i]);
+-                    cost -= costs(other.choices[j].1);
++                    if self.choices[i].1 != other.choices[j].1 {
++                        has_conflict = true;
++                        break;
++                    }
+                     i += 1;
+                     j += 1;
+                 }
+             }
+         }
+-        while i < self.choices.len() {
+-            choices.push(self.choices[i]);
+-            i += 1;
++
++        if !has_conflict {
++            let mut choices = Vec::with_capacity(self.choices.len() + other.choices.len());
++            let mut cost = Cost::default();
++            let mut a = 0;
++            let mut b = 0;
++            while a < self.choices.len() && b < other.choices.len() {
++                match self.choices[a].0.cmp(&other.choices[b].0) {
++                    Ordering::Less => {
++                        cost += costs(self.choices[a].1);
++                        choices.push(self.choices[a]);
++                        a += 1;
++                    }
++                    Ordering::Greater => {
++                        cost += costs(other.choices[b].1);
++                        choices.push(other.choices[b]);
++                        b += 1;
++                    }
++                    Ordering::Equal => {
++                        cost += costs(self.choices[a].1);
++                        choices.push(self.choices[a]);
++                        a += 1;
++                        b += 1;
++                    }
++                }
++            }
++            while a < self.choices.len() {
++                cost += costs(self.choices[a].1);
++                choices.push(self.choices[a]);
++                a += 1;
++            }
++            while b < other.choices.len() {
++                cost += costs(other.choices[b].1);
++                choices.push(other.choices[b]);
++                b += 1;
++            }
++            return vec![Self { choices, cost }];
+         }
+-        while j < other.choices.len() {
+-            choices.push(other.choices[j]);
+-            j += 1;
++
++        let left = Self::gc_biased(self, other, targets, &costs, &children_of);
++        let right = Self::gc_biased(other, self, targets, &costs, &children_of);
++        if left.choices == right.choices {
++            vec![left]
++        } else {
++            vec![left, right]
+         }
++    }
+ 
+-        Some(Self { choices, cost })
++    fn gc_biased<'a>(
++        primary: &Self,
++        secondary: &Self,
++        targets: &[ClassId<U>],
++        costs: &impl Fn(NodeId<U>) -> Cost,
++        children_of: &impl Fn(NodeId<U>) -> &'a [ClassId<U>],
++    ) -> Self
++    where
++        U: 'a,
++    {
++        let cap = primary.choices.len() + secondary.choices.len();
++        let mut map: FxHashMap<ClassId<U>, NodeId<U>> =
++            FxHashMap::with_capacity_and_hasher(cap, Default::default());
++        for &(c, n) in &secondary.choices {
++            map.insert(c, n);
++        }
++        for &(c, n) in &primary.choices {
++            map.insert(c, n);
++        }
++        let mut seen: FxHashSet<ClassId<U>> =
++            FxHashSet::with_capacity_and_hasher(cap, Default::default());
++        let mut stack: Vec<ClassId<U>> = targets.to_vec();
++        while let Some(cid) = stack.pop() {
++            if !seen.insert(cid) {
++                continue;
++            }
++            if let Some(&nid) = map.get(&cid) {
++                for &ch in children_of(nid) {
++                    if !seen.contains(&ch) {
++                        stack.push(ch);
++                    }
++                }
++            }
++        }
++        let mut choices: Vec<(ClassId<U>, NodeId<U>)> = seen
++            .into_iter()
++            .filter_map(|c| map.remove(&c).map(|n| (c, n)))
++            .collect();
++        choices.sort_unstable_by_key(|e| e.0);
++        let mut cost = Cost::default();
++        for &(_, n) in &choices {
++            cost += costs(n);
++        }
++        Self { choices, cost }
+     }
+ }
+diff --git a/src/extract/beam/egraph.rs b/src/extract/beam/egraph.rs
+index 420e161..05dd1f6 100644
+--- a/src/extract/beam/egraph.rs
++++ b/src/extract/beam/egraph.rs
+@@ -34,7 +34,9 @@ pub struct FastEgraph<U, C, N, M> {
+     nodes_start: Vec<NodeId<U>>,
+ 
+     node_ids: Vec<N>,
++    node_eclass: Vec<ClassId<U>>,
+     node_cost: Vec<NotNan<f64>>,
++    all_costs_nonnegative: bool,
+ 
+     children_start: Vec<U>,
+     children: Vec<ClassId<U>>,
+@@ -44,10 +46,10 @@ pub struct FastEgraph<U, C, N, M> {
+ }
+ 
+ #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+-pub struct NodeId<U>(U);
++pub struct NodeId<U>(pub(super) U);
+ 
+ #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+-pub struct ClassId<U>(U);
++pub struct ClassId<U>(pub(super) U);
+ 
+ impl<U: UInt, C, N, M> FastEgraph<U, C, N, M>
+ where
+@@ -70,6 +72,7 @@ where
+         &self.memo[class]
+     }
+ 
++    #[allow(dead_code)]
+     pub fn memo_mut(&mut self, class: ClassId<U>) -> &mut M {
+         let class: usize = class.0.try_into().unwrap();
+         &mut self.memo[class]
+@@ -99,11 +102,11 @@ where
+ 
+     pub fn node_class(&self, node: NodeId<U>) -> ClassId<U> {
+         let node: usize = node.0.try_into().unwrap();
+-        let class = self
+-            .nodes_start
+-            .binary_search(&NodeId(U::try_from(node).unwrap()))
+-            .unwrap_or_else(|x| x - 1);
+-        ClassId(U::try_from(class).unwrap())
++        self.node_eclass[node]
++    }
++
++    pub fn all_costs_nonnegative(&self) -> bool {
++        self.all_costs_nonnegative
+     }
+ 
+     pub fn min_cost(&self, class: ClassId<U>) -> Cost {
+@@ -175,10 +178,12 @@ where
+             min_cost: Vec::with_capacity(num_classes),
+             nodes_start: Vec::with_capacity(num_classes + 1),
+             node_ids: Vec::with_capacity(num_nodes),
++            node_eclass: Vec::with_capacity(num_nodes),
+             node_cost: Vec::with_capacity(num_nodes),
++            all_costs_nonnegative: egraph.nodes.values().all(|n| n.cost.into_inner() >= 0.0),
+             children_start: Vec::with_capacity(num_nodes + 1),
+             children: Vec::with_capacity(num_total_children),
+-            parents_start: Vec::with_capacity(num_nodes + 1),
++            parents_start: Vec::with_capacity(num_classes + 1),
+             parents: Vec::with_capacity(num_total_children),
+         };
+ 
+@@ -191,7 +196,8 @@ where
+             );
+         }
+ 
+-        for class in egraph.classes().values() {
++        for (class_idx, class) in egraph.classes().values().enumerate() {
++            let owner_cid = ClassId(U::try_from(class_idx).unwrap());
+             result
+                 .nodes_start
+                 .push(NodeId(U::try_from(result.node_ids.len()).unwrap()));
+@@ -211,6 +217,7 @@ where
+                 // TODO: We can skip nodes that have self-cycles.
+ 
+                 result.node_ids.push(nid.clone());
++                result.node_eclass.push(owner_cid);
+                 result.node_cost.push(node.cost);
+                 result
+                     .children_start
+diff --git a/src/extract/beam/mod.rs b/src/extract/beam/mod.rs
+index f00b3ac..1396390 100644
+--- a/src/extract/beam/mod.rs
++++ b/src/extract/beam/mod.rs
+@@ -19,7 +19,6 @@ use arrayvec::ArrayVec;
+ use egraph_serialize::{ClassId as ExtClassId, EGraph as ExtEGraph, NodeId as ExtNodeId};
+ use indexmap::IndexMap;
+ use parking_lot::RwLock;
+-use rand::seq::SliceRandom;
+ use rayon::prelude::*;
+ use std::hash::Hash;
+ use std::mem::swap;
+@@ -149,8 +148,11 @@ where
+     fn extract_solution(&self, roots: &[ExtClassId]) -> ExtractionResult {
+         let mut roots = roots
+             .iter()
+-            .map(|ext_cid| self.egraph.from_class_id(ext_cid).unwrap())
++            .filter_map(|ext_cid| self.egraph.from_class_id(ext_cid))
+             .collect::<Vec<_>>();
++        if roots.is_empty() {
++            return ExtractionResult::default();
++        }
+         roots.sort();
+         roots.dedup();
+ 
+@@ -315,7 +317,8 @@ where
+     fn node_candidates(&self, nid: NodeId<U>, cutoff: Cost) -> TopK<Candidate<U>, BEAM> {
+         let cid = self.egraph.node_class(nid);
+         let cost = self.egraph.cost(nid);
+-        if cost > cutoff + EPSILON_ALLOWANCE {
++        let nonneg = self.egraph.all_costs_nonnegative();
++        if nonneg && cost > cutoff + EPSILON_ALLOWANCE {
+             return TopK::new(); // Can't improve on cutoff
+         }
+         let children = self.egraph.children(nid);
+@@ -329,12 +332,14 @@ where
+             return TopK::new();
+         }
+ 
+-        // Generate candidates and add this node
+-        // TODO: Fix cutoff value
+-        let mut candidates =
+-            self.candidates(children, Some(cid), INFINITY /*  cutoff - cost */);
++        let sub_cutoff = if nonneg && cutoff < INFINITY {
++            cutoff - cost
++        } else {
++            INFINITY
++        };
++        let mut candidates = self.candidates(children, Some(cid), sub_cutoff);
+         for candidate in candidates.candidates_mut() {
+-            candidate.insert(cid, nid, cost);
++            candidate.insert(cid, nid, |n| self.egraph.cost(n));
+         }
+         candidates
+     }
+@@ -350,14 +355,17 @@ where
+         cutoff: Cost,
+     ) -> TopK<Candidate<U>, BEAM> {
+         // Make sure all roots have candidates and compute lower bound cost
++        let nonneg = self.egraph.all_costs_nonnegative();
+         let mut lower_bound = Cost::default();
+         for &cid in roots {
+             if self.egraph.memo(cid).read().is_empty() {
+                 return TopK::new(); // No candidates for this root
+             };
+-            lower_bound += self.egraph.min_cost(cid);
++            if nonneg {
++                lower_bound += self.egraph.min_cost(cid);
++            }
+         }
+-        if lower_bound > cutoff + EPSILON_ALLOWANCE {
++        if nonneg && lower_bound > cutoff + EPSILON_ALLOWANCE {
+             return TopK::new(); // Can't improve on cutoff
+         }
+ 
+@@ -391,34 +399,41 @@ where
+             }
+ 
+             // Complete the partial solutions.
++            let targets = &roots[..=i];
+             if !partials.is_empty() {
+-                lower_bound -= self.egraph.min_cost(cid);
+-                //for candidate in root_beam.candidates() {
+                 for candidate in self.egraph.memo(cid).read().candidates() {
+                     if let Some(ban) = ban {
+                         if candidate.contains(ban) {
+-                            // Banned (e.g. this would create a cycle)
+                             continue;
+                         }
+                     }
+                     for partial in &partials {
+-                        if let Some(candidate) =
+-                            partial.merge(candidate, |nid| self.egraph.cost(nid))
+-                        {
+-                            let cutoff = new_candidates
+-                                .cutoff()
+-                                .map_or(INFINITY, |c| c.cost())
+-                                .min(cutoff);
+-                            let lower_bound: Cost = remaining_roots
+-                                .iter()
+-                                .copied()
+-                                .filter(|&cid| !candidate.contains(cid))
+-                                .map(|cid| self.egraph.min_cost(cid))
+-                                .sum();
+-                            if candidate.cost() + lower_bound > cutoff + EPSILON_ALLOWANCE {
+-                                continue;
++                        for merged in partial.merge(
++                            candidate,
++                            targets,
++                            |nid| self.egraph.cost(nid),
++                            |nid| self.egraph.children(nid),
++                        ) {
++                            if nonneg {
++                                let effective_cutoff = if remaining_roots.is_empty() {
++                                    new_candidates
++                                        .cutoff()
++                                        .map_or(INFINITY, |c| c.cost())
++                                        .min(cutoff)
++                                } else {
++                                    cutoff
++                                };
++                                let rem_lb: Cost = remaining_roots
++                                    .iter()
++                                    .copied()
++                                    .filter(|&cid| !merged.contains(cid))
++                                    .map(|cid| self.egraph.min_cost(cid))
++                                    .sum();
++                                if merged.cost() + rem_lb > effective_cutoff + EPSILON_ALLOWANCE {
++                                    continue;
++                                }
+                             }
+-                            new_candidates.consider(candidate);
++                            new_candidates.consider(merged);
+                         }
+                     }
+                 }
+@@ -431,3 +446,57 @@ where
+         candidates
+     }
+ }
++
++#[cfg(test)]
++mod pr48_repair_tests {
++    use super::*;
++
++    #[test]
++    fn closes_todo2_partial_cutoff_and_orphan_gc_d1_d2() {
++        let json = r#"{
++            "nodes": {
++                "H.0":  {"op": "hub",   "children": [],             "eclass": "H",  "cost": 14.0},
++                "C1.0": {"op": "solo1", "children": [],             "eclass": "C1", "cost": 10.0},
++                "C1.1": {"op": "sh1",   "children": ["C2.1"],       "eclass": "C1", "cost": 1.0},
++                "C2.0": {"op": "solo2", "children": [],             "eclass": "C2", "cost": 100.0},
++                "C2.1": {"op": "sh2",   "children": ["H.0"],        "eclass": "C2", "cost": 0.0},
++                "R.0":  {"op": "root",  "children": ["C1.0","C2.0"],"eclass": "R",  "cost": 1.0}
++            },
++            "root_eclasses": ["R"]
++        }"#;
++        let egraph: ExtEGraph = serde_json::from_str(json).unwrap();
++        let ext = BeamExtractor::<2> { parallel: false };
++        let res = ext.extract(&egraph, &egraph.root_eclasses);
++        res.check(&egraph);
++        assert!((res.dag_cost(&egraph, &egraph.root_eclasses).into_inner() - 16.0).abs() < EPSILON_ALLOWANCE);
++    }
++
++    #[test]
++    fn closes_d3_negative_cost_maxsat_lower_bound() {
++        let json = r#"{
++            "nodes": {
++                "N.0": {"op": "neg", "children": [], "eclass": "N", "cost": -50.0},
++                "A.0": {"op": "a0",  "children": [], "eclass": "A", "cost": -10.0},
++                "A.1": {"op": "a1",  "children": ["N.0"], "eclass": "A", "cost": 2.0},
++                "B.0": {"op": "b0",  "children": [], "eclass": "B", "cost": 0.0},
++                "R.0": {"op": "rt",  "children": ["A.0", "B.0"], "eclass": "R", "cost": 0.0}
++            },
++            "root_eclasses": ["R"]
++        }"#;
++        let egraph: ExtEGraph = serde_json::from_str(json).unwrap();
++        let ext = BeamExtractor::<1> { parallel: false };
++        let res = ext.extract(&egraph, &egraph.root_eclasses);
++        res.check(&egraph);
++        assert!((res.dag_cost(&egraph, &egraph.root_eclasses).into_inner() - (-48.0)).abs() < EPSILON_ALLOWANCE);
++    }
++
++    #[test]
++    fn closes_d7_ord_transitivity_and_eq_consistency() {
++        let mut a = Candidate::<u16>::leaf(ClassId(2), NodeId(2), Cost::new(1.000_000).unwrap());
++        let b = Candidate::<u16>::leaf(ClassId(1), NodeId(1), Cost::new(1.000_006).unwrap());
++        let c = Candidate::<u16>::leaf(ClassId(0), NodeId(0), Cost::new(1.000_012).unwrap());
++        assert!(a < b && b < c && a < c);
++        a.insert(ClassId(5), NodeId(5), |_| Cost::new(0.0).unwrap());
++        assert!(a.contains(ClassId(5)));
++    }
++}
+diff --git a/src/extract/mod.rs b/src/extract/mod.rs
+index 3207d0d..d4a7211 100644
+--- a/src/extract/mod.rs
++++ b/src/extract/mod.rs
+@@ -9,9 +9,11 @@ pub mod bottom_up;
+ pub mod faster_bottom_up;
+ pub mod faster_greedy_dag;
+ #[cfg(feature = "ilp-cbc")]
++#[cfg(feature = "ilp-cbc")]
+ pub mod faster_ilp_cbc;
+ pub mod global_greedy_dag;
+ pub mod greedy_dag;
++#[cfg(any(feature = "ilp-cbc", feature = "ilp-highs", feature = "ilp-microlp", feature = "ilp-scip"))]
+ pub mod ilp;
+ #[cfg(feature = "ilp-cbc")]
+ pub mod ilp_cbc;
+diff --git a/src/main.rs b/src/main.rs
+index 01bc23d..7b66d4f 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -13,7 +13,7 @@ use std::io::Write;
+ use std::path::PathBuf;
+ 
+ pub type Cost = NotNan<f64>;
+-pub const INFINITY: Cost = unsafe { NotNan::new_unchecked(std::f64::INFINITY) };
++pub const INFINITY: Cost = unsafe { NotNan::new_unchecked(f64::INFINITY) };
+ 
+ #[derive(PartialEq, Eq)]
+ #[allow(dead_code)]
