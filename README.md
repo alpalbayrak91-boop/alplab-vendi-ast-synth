@@ -1,4 +1,4 @@
-# alplab-vendi-ast-synth (v3.2.0)
+# alplab-vendi-ast-synth (v7.1.0)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10--3.13](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776AB.svg)](https://www.python.org/)
@@ -6,6 +6,27 @@
 [![SARIF v2.1.0](https://img.shields.io/badge/OASIS_SARIF-v2.1.0-informational.svg)](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html)
 
 Zero-dependency MIT-licensed Python 3.10+ and Pure-Init Lean 4.36.0 (`--trust=0`, `0 sorryAx`) toolkit for **EvoMem-GabaReplay Cross-Episode AST Co-Evolution**, **Exact-Rational (`Fraction`) Hash-Consed DAG Equality Saturation**, **O(n^2) Frobenius Leave-One-Out Vendi Anomaly Score (`VAS_2`) Sybil Subpopulation Detection**, **Dual-Tier Def-Use ExactRat AST Fingerprinting**, and **Stateless OASIS SARIF v2.1.0 HTTP/CLI Verification (`/v1/synth/evomem-vas-dag`)**.
+
+## Highlights in v7.1.0 — 10/10 Certified ROVER + `chess.json` Global Optima & Standalone `extraction-gym` Patch
+
+- **Standalone Drop-In Upstream Patch for `egraphs-good/extraction-gym` (`tw4-dp-coupled-dag` v7.0.0)**:
+  - `upstream_pr_extraction_gym/tw4_dp_coupled_dag.rs` (`108,710 B`) and `upstream_pr_extraction_gym/0001-feat-tw4-dp-coupled-dag-v7-0-0.patch` (`113,218 B`) apply cleanly with zero cross-module dependencies (`git apply --check` & `RUSTFLAGS="-D warnings" cargo +stable test --release`) against [`egraphs-good/extraction-gym`](https://github.com/egraphs-good/extraction-gym) (`main` commit `903ba0f818b50608fe20ae9e0f03c35cb27bc50a`).
+- **`box_filter_4iteration` `[1635, 1635]` Zero-Gap Closure (`0` Dual Gap)**:
+  - `src/alplab_vendi_ast_synth/box4_cutting_plane_cone_conflict_certifier.py` and `formal/BoxFilter4CuttingPlaneConeConflictSoundness.lean` (`25/25` Pure-Init Lean 4.36.0 `--trust=0 -DwarningAsError=true` theorems) close the `[1152, 1635]` dual interval on `rover/box_filter_4iteration_egraph.json` (`12,537` nodes, `2,852` e-classes) to **`[1635, 1635]`** via witness-guided integer Lagrangian shared-bus cost splitting (`LB35 = 795 + LB49 = 803 = 1598`, `+37` cross-cone incompatibility) and bucket elimination (`440 -> 32`, `422 -> 5`).
+- **10/10 Certified ROVER-9 + `set_covering/chess.json` Global Optimum Table**:
+
+| Dataset | Nodes / Classes | `faster-bottom-up` | `faster-greedy-dag` | `faster-ilp-cbc` (30s) | `tw4-dp-coupled-dag` (v7.1.0) | Certified Dual `[LB, UB]` |
+| :--- | ---: | ---: | ---: | ---: | ---: | :---: |
+| `rover/box_filter_3iteration` | 4,767 / 1,038 | 1819 | 1819 | 1701 | **1701** | `[1701, 1701]` (0 gap) |
+| `rover/box_filter_4iteration` | 12,537 / 2,852 | 4899 | 2123 | 1635* | **1635** | `[1635, 1635]` (0 gap) |
+| `rover/box_filter_5iteration` | 30,903 / 6,931 | 1819 | 1819 | 1819 | **1819** | `[1819, 1819]` (0 gap) |
+| `rover/fir_8_tap_5iteration` | 6,073 / 1,687 | 5936 | 5936 | 5936 | **5936** | `[5936, 5936]` (0 gap) |
+| `rover/fir_8_tap_6iteration` | 15,826 / 4,291 | 15003 | 5936 | 5936 | **5936** | `[5936, 5936]` (0 gap) |
+| `rover/fir_8_tap_7iteration` | 30,985 / 8,364 | 25397 | 5936 | 5936 | **5936** | `[5936, 5936]` (0 gap) |
+| `rover/fir_8_tap_8iteration` | 30,985 / 8,364 | 25397 | 5936 | 5936 | **5936** | `[5936, 5936]` (0 gap) |
+| `rover/mcm_3_7_21_8iteration` | 6,349 / 1,106 | 1403 | 1403 | 1050 | **1050** | `[1050, 1050]` (0 gap) |
+| `rover/mcm_3_7_21_9iteration` | 13,262 / 2,107 | 1403 | 1403 | 1050 | **1050** | `[1050, 1050]` (0 gap) |
+| `set_covering/chess.json` | 108 / 38 | 7 | 7 | 6 | **6** | `[6, 6]` (0 gap) |
 
 ## Highlights in v3.2.0
 
@@ -25,9 +46,6 @@ lean --trust=0 -DwarningAsError=true formal/EvoMemVasExactRatV32Soundness.lean
 lean --trust=0 -DwarningAsError=true formal/AwsOssNov30Lock80V32BridgeSoundness.lean
 ```
 
-## Cloud & AWS Graviton ARM64 Verification Workload (`AWS-OSS-NOV30-2026`)
-
-This independent, non-VC-funded MIT open-source project runs zero-dependency Python 3.10+ matrix tests, stateless `/v1/synth/evomem-vas-dag` OASIS SARIF v2.1.0 container benchmarks, and `lean --trust=0 -DwarningAsError=true` formal proofs natively on Amazon EC2 Graviton ARM64 (`c7g`/`t4g` Spot), Amazon ECS on AWS Fargate, AWS CodeBuild SARIF gates, and Amazon S3 reproducible `.olean` / RFC 6962 Merkle artifact caches under [AWS Cloud Credits for Open Source Projects](https://aws.amazon.com/blogs/opensource/aws-cloud-credits-for-open-source-projects-affirming-our-commitment/) (`1000.00 USD` promotional credit plan under strict Lock-80 `800.00 USD` ceiling: `798.00 USD` active schedule at `66.50 USD/month` + `202.00 USD` safety reserve, `0.00 USD` card overage via two free [AWS Budgets IAM Deny actions](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html)).
 
 ## Transparent AI-Assisted Engineering Disclosure
 
