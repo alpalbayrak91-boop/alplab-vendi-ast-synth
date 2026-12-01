@@ -1,0 +1,149 @@
+{
+  "ast_counterexample_scan": {
+    "shards": 4,
+    "sound_xor_add_violations": 0,
+    "total_pairs_checked": 2000,
+    "unsound_div_mul_counterexamples_found": 4
+  },
+  "cost_usd_actual_local": "0.0000 USD",
+  "execution_mode": "local",
+  "policy": {
+    "cpu_cores_per_container": 1.0,
+    "max_containers": 32,
+    "memory_mib_per_container": 512,
+    "month_spent_micro_usd": 0,
+    "non_preemptible": false,
+    "region_pinned": false,
+    "sandbox_mode": false,
+    "shared_endpoint": false,
+    "strict_zero_card": true,
+    "timeout_seconds": 60
+  },
+  "ramsey_certifications": {
+    "R3_10_n38_circulant_1_3_5_12_19": {
+      "alpha_lt_10": true,
+      "certified": true,
+      "triangle_free": true
+    },
+    "R3_10_n40_bicirculant_scan": {
+      "n40_witnesses_found": 0,
+      "shards": 4,
+      "total_candidates_tested": 128,
+      "triangle_free_candidates": 51
+    },
+    "R3_9_n35_circulant_1_7_11_16": {
+      "alpha_lt_9": true,
+      "certified": true,
+      "triangle_free": true
+    }
+  },
+  "receipt_sha256": "c6d234427cc79dd6414b72949639d384a6de7fd5d64ecfdcc713fcbde7a023e7",
+  "sat_cube_and_conquer": [
+    {
+      "benchmark": "Schur_S2_n4",
+      "cube_depth": 3,
+      "num_clauses": 8,
+      "num_shards": 8,
+      "num_vars": 4,
+      "policy_guard": {
+        "effective_containers": 8,
+        "monthly_credit_micro_usd": 5000000,
+        "num_shards": 8,
+        "per_shard_est_micro_usd": 15,
+        "projected_batch_micro_usd": 120,
+        "remaining_soft_cap_micro_usd": 4499880,
+        "safe": true
+      },
+      "projected_modal_micro_usd": 1,
+      "sat_shard_count": 2,
+      "status": "SAT",
+      "total_branching_nodes": 0,
+      "witness_verified": true
+    },
+    {
+      "benchmark": "Schur_S2_n5",
+      "cube_depth": 3,
+      "num_clauses": 12,
+      "num_shards": 8,
+      "num_vars": 5,
+      "policy_guard": {
+        "effective_containers": 8,
+        "monthly_credit_micro_usd": 5000000,
+        "num_shards": 8,
+        "per_shard_est_micro_usd": 15,
+        "projected_batch_micro_usd": 120,
+        "remaining_soft_cap_micro_usd": 4499880,
+        "safe": true
+      },
+      "projected_modal_micro_usd": 1,
+      "sat_shard_count": 0,
+      "status": "UNSAT",
+      "total_branching_nodes": 0,
+      "witness_verified": false
+    },
+    {
+      "benchmark": "VdW_W33_n8",
+      "cube_depth": 4,
+      "num_clauses": 24,
+      "num_shards": 16,
+      "num_vars": 8,
+      "policy_guard": {
+        "effective_containers": 16,
+        "monthly_credit_micro_usd": 5000000,
+        "num_shards": 16,
+        "per_shard_est_micro_usd": 15,
+        "projected_batch_micro_usd": 240,
+        "remaining_soft_cap_micro_usd": 4499760,
+        "safe": true
+      },
+      "projected_modal_micro_usd": 1,
+      "sat_shard_count": 4,
+      "status": "SAT",
+      "total_branching_nodes": 2,
+      "witness_verified": true
+    },
+    {
+      "benchmark": "VdW_W33_n9",
+      "cube_depth": 4,
+      "num_clauses": 32,
+      "num_shards": 16,
+      "num_vars": 9,
+      "policy_guard": {
+        "effective_containers": 16,
+        "monthly_credit_micro_usd": 5000000,
+        "num_shards": 16,
+        "per_shard_est_micro_usd": 15,
+        "projected_batch_micro_usd": 240,
+        "remaining_soft_cap_micro_usd": 4499760,
+        "safe": true
+      },
+      "projected_modal_micro_usd": 1,
+      "sat_shard_count": 0,
+      "status": "UNSAT",
+      "total_branching_nodes": 0,
+      "witness_verified": false
+    },
+    {
+      "benchmark": "PHP_5_4",
+      "cube_depth": 3,
+      "num_clauses": 45,
+      "num_shards": 8,
+      "num_vars": 20,
+      "policy_guard": {
+        "effective_containers": 8,
+        "monthly_credit_micro_usd": 5000000,
+        "num_shards": 8,
+        "per_shard_est_micro_usd": 15,
+        "projected_batch_micro_usd": 120,
+        "remaining_soft_cap_micro_usd": 4499880,
+        "safe": true
+      },
+      "projected_modal_micro_usd": 1,
+      "sat_shard_count": 0,
+      "status": "UNSAT",
+      "total_branching_nodes": 23,
+      "witness_verified": false
+    }
+  ],
+  "schema_version": "1.0.0"
+}
