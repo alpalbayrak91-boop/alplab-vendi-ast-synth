@@ -1,0 +1,5 @@
+# Proposed COMMENT & FORMULA addition to existing OEIS sequence A396769
+# (Replaces standalone submission of F_RFC9162(n) = A396769(n) + 1 per OEIS rifo policy)
+
+COMMENT: Also the total length of all n Merkle leaf inclusion proofs PATH(i, D_n) (0 <= i < n) in an n-leaf IETF RFC 9162 Certificate Transparency Merkle tree; moreover, a(n) + 1 equals the cumulative length F_RFC9162(n) = Sum_{m=1..n} len(SUBPROOF(m, D_n, false)) of unreduced consistency subproofs. - _Alp Albayrak_, Dec 01 2026
+FORMULA: a(n) = A006520(n - 1) + A000788(n - 1) for n >= 1 (with A006520(0) = A000788(0) = 0); first difference a(n + 1) - a(n) = A006519(n) + A000120(n). - _Alp Albayrak_, Dec 01 2026

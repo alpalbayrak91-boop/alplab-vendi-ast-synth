@@ -3,29 +3,30 @@
 %T A000000 93,97,102,107,117,121,126,131,138,143,149,155,187,190,194,198,204,208,213,218,
 %U A000000 228,232,237,242,249,254,260,266,284,288,293,298,305,310,316,322,333,338,344,350
 %N A000000 Cumulative number of Merkle audit nodes across all consistency proofs PROOF(m, D_n) for m = 1..n in an n-leaf RFC 9162 Certificate Transparency Merkle tree.
-%C A000000 In RFC 9162 (Certificate Transparency Version 2.0, Section 2.1.4), an n-leaf Merkle tree splits recursively at k = 2^(floor(log_2(n - 1))) for n >= 2 (the unique left-complete maximal balanced binary tree; cf. A396769), and consistency proof PROOF(m, D_n) = SUBPROOF(m, D_n, true) proves that the m-leaf prefix tree is append-only consistent with the n-leaf tree.
-%C A000000 Note that the unreduced helper sum F(n) = sum_{m=1..n} |SUBPROOF(m, D_n, false)| satisfies F(n) = A396769(n) + 1 = A003071(n) + n for all n >= 1, so F(n) is a constant +1 shift of A396769, whereas a(n) = A396769(n) - A029837(n) subtracts the ceil(log_2(n)) complete dyadic prefix subtrees whose root hashes are already known to the verifier.
-%C A000000 At every power-of-two boundary, passing from n = 2^d to n = 2^d + 1 causes a jump a(2^d + 1) - a(2^d) = 2^d because each of the 2^d existing prefix proofs acquires the newly created right-sibling leaf hash.
-%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth">Verification scripts and Lean 4 formal proofs for K_RFC9162</a>.
-%H A000000 Sean Cleary, Mareike Fischer, and Lina Herbst-Kuhn, <a href="https://arxiv.org/abs/2509.04995">Revealing the building blocks of tree balance: fundamental units of the Sackin and Colless Indices</a>, arXiv:2509.04995 [q-bio.PE], 2025-2026.
-%H A000000 Ben Laurie, Adam Langley, Emilia Kasper, Erkki Messeri, and Rob Stradling, <a href="https://www.rfc-editor.org/rfc/rfc9162.html">RFC 9162: Certificate Transparency Version 2.0</a>, IETF, December 2021.
+%C A000000 In IETF RFC 9162 (Certificate Transparency Version 2.0, Section 2.1.4), an n-leaf Merkle tree splits recursively at k = 2^(floor(log_2(n - 1))) for n >= 2 (the echelon tree of A396769), and consistency proof PROOF(m, D_n) = SUBPROOF(m, D_n, true) certifies that the m-leaf prefix tree is append-only consistent with the n-leaf tree.
+%C A000000 Pointwise inclusion-consistency duality: for every 1 <= m < n, len(PROOF(m, D_n)) = len(PATH(m - 1, D_n)) - v_2(m) + 1 - [m is a power of 2], while the rightmost leaf has depth len(PATH(n - 1, D_n)) = A000120(n - 1). Summing over m = 1..n-1 cancels A000120(n - 1) against Legendre's factorial valuation v_2((n - 1)!) = (n - 1) - A000120(n - 1), giving a(n) = A396769(n) - A029837(n).
+%C A000000 The unreduced helper sum F(n) = sum_{m=1..n} len(SUBPROOF(m, D_n, false)) satisfies F(n) = A396769(n) + 1 = A003071(n) + n for all n >= 1, and obeys the Mersenne-dyadic resonance F(2^d - 1) = a(2^d) = d*(2^d - 1) for all d >= 1.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth">Verification scripts, b-file (n = 1..10000), and Lean 4 formal proofs for K_RFC9162</a>.
+%H A000000 Linda Knuver and Mareike Fischer, <a href="https://arxiv.org/abs/2509.04995">Revealing the building blocks of tree balance: fundamental units of the Sackin and Colless Indices</a>, arXiv:2509.04995 [q-bio.PE], 2025-2026.
+%H A000000 Ben Laurie, Eran Messeri, and Rob Stradling, <a href="https://www.rfc-editor.org/rfc/rfc9162.html">RFC 9162: Certificate Transparency Version 2.0</a>, IETF, December 2021.
 %F A000000 a(n) = A396769(n) - A029837(n) = A003071(n) + n - 1 - ceil(log_2(n)).
+%F A000000 a(n) = A006520(n - 1) + A000788(n - 1) - A029837(n) for n >= 1 (with A006520(0) = A000788(0) = 0).
+%F A000000 First difference: a(n + 1) - a(n) = A006519(n) + A000120(n) - [A000120(n) == 1] for n >= 1.
 %F A000000 a(1) = 0; for n >= 2 with k = 2^(floor(log_2(n - 1))), a(n) = a(k) + A396769(n - k) + n - 1.
 %F A000000 a(2^d) = d*(2^d - 1); a(2^d + 1) = d*(2^d - 1) + 2^d.
-%F A000000 If n = sum_{j=0..r-1} 2^(e_j) with e_0 > e_1 > ... > e_{r-1} >= 0, then a(n) = (sum_{j=0..r-1} (e_j + j + [j < r - 1])*2^(e_j)) - e_0 - [r > 1].
-%e A000000 For n = 1: |PROOF(1, D_1)| = 0, so a(1) = 0.
-%e A000000 For n = 3 (split k = 2, r = 1): |PROOF(1, D_3)| = 2, |PROOF(2, D_3)| = 1, |PROOF(3, D_3)| = 0, so a(3) = 2 + 1 + 0 = 3.
+%e A000000 For n = 1: len(PROOF(1, D_1)) = 0, so a(1) = 0.
+%e A000000 For n = 3 (split k = 2, r = 1): len(PROOF(1, D_3)) = 2, len(PROOF(2, D_3)) = 1, len(PROOF(3, D_3)) = 0, so a(3) = 2 + 1 + 0 = 3.
 %e A000000 For n = 4: proof lengths for m = 1..4 are 2, 1, 3, 0 (sum a(4) = 6); for n = 5, adding the 5th leaf appends 1 sibling node to each of m = 1..4, giving lengths 3, 2, 4, 1, 0 (sum a(5) = 10).
 %o A000000 (Python)
 %o A000000 def A_krfc9162(n: int) -> int:
+%o A000000     if n <= 1: return 0
 %o A000000     exps = [i for i in range(n.bit_length() - 1, -1, -1) if (n >> i) & 1]
-%o A000000     r = len(exps)
-%o A000000     sackin = sum((ej + j + (1 if j < r - 1 else 0)) << ej for j, ej in enumerate(exps))
-%o A000000     return sackin - ((n - 1).bit_length() if n > 1 else 0)
+%o A000000     sackin = sum((e + j + 1) << e for j, e in enumerate(exps)) - (n & -n)
+%o A000000     return sackin - (n - 1).bit_length()
 %o A000000 print([A_krfc9162(n) for n in range(1, 61)])
 %o A000000 (PARI)
-%o A000000 a(n) = if(n<=1, 0, my(b=binary(n), L=#b, idx=Vec(select(i->b[i], [1..L])), r=#idx); sum(j=1, r, my(ej=L-idx[j]); (ej + j - 1 + (j < r)) << ej) - logint(n-1, 2) - 1);
-%Y A000000 Cf. A003071, A029837, A396769.
+%o A000000 a(n) = if(n<=1, 0, sum(t=1, n-1, (1<<valuation(t, 2)) + hammingweight(t)) - logint(n-1, 2) - 1);
+%Y A000000 Cf. A000120, A000788, A003071, A006519, A006520, A029837, A396769.
 %K A000000 nonn,easy
 %O A000000 1,3
 %A A000000 _Alp Albayrak_, Dec 01 2026
