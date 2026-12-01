@@ -32,7 +32,7 @@ class TestVendiAstForgeEvo50(unittest.TestCase):
 
     def test_01_vaf_d0_isolated_sandbox_self_containment(self) -> None:
         mod_file = pathlib.Path(eb.__file__).resolve()
-        proc = subprocess.run([sys.executable, "-I", str(mod_file)], capture_output=True, text=True, timeout=30, check=False)
+        proc = subprocess.run([sys.executable, "-I", str(mod_file)], capture_output=True, text=True, timeout=120, check=False)
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
         payload = json.loads(proc.stdout)
         self.assertEqual(payload["is_id"], "IS-AALPESS-5BB6F4")

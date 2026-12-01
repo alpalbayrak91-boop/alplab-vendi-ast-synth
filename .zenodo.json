@@ -1,6 +1,6 @@
 {
-  "title": "alplab-vendi-ast-synth v3.2.0: EvoMem-GabaReplay, Exact-Rational Hash-Consed DAG EqSat, Leave-One-Out VAS_2 Sybil Gate, and Lean 4.36.0 Proofs",
-  "version": "3.2.0",
+  "title": "alplab-vendi-ast-synth v7.3.0: Vendi-Guided AST Co-Evolution, Exact-Rational DAG EqSat, RFC 9162 Legendre Duality, and Lean 4.36.0 Proofs",
+  "version": "7.3.0",
   "license": "MIT",
   "upload_type": "software",
   "creators": [

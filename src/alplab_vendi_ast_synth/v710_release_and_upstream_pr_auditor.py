@@ -78,10 +78,15 @@ def audit_v710_repository_release(repo_root: pathlib.Path) -> Dict[str, Any]:
     rust_text = rust_path.read_text(encoding="utf-8")
     patch_bytes = patch_path.read_bytes()
 
-    if 'version = "7.1.0"' not in pyp_text:
-        raise ValueError("pyproject.toml version is not 7.1.0")
-    if "# alplab-vendi-ast-synth (v7.1.0)" not in readme_text:
-        raise ValueError("README.md header is not v7.1.0")
+    import re as _re
+    _m_pyp = _re.search(r'(?m)^version\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+)"\s*\Z|^version\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+)"', pyp_text)
+    _pyp_ver = (_m_pyp.group(1) or _m_pyp.group(2)) if _m_pyp else ""
+    _m_rm = _re.search(r'(?m)^# alplab-vendi-ast-synth \(v([0-9]+\.[0-9]+\.[0-9]+)\)', readme_text)
+    _rm_ver = _m_rm.group(1) if _m_rm else ""
+    if not _pyp_ver or tuple(int(x) for x in _pyp_ver.split(".")) < (7, 1, 0):
+        raise ValueError(f"pyproject.toml version {_pyp_ver!r} is below 7.1.0")
+    if _rm_ver != _pyp_ver:
+        raise ValueError(f"README.md header v{_rm_ver} does not match pyproject.toml {_pyp_ver}")
     if "AWS-OSS-NOV30-2026" in readme_text:
         raise ValueError("PR discipline violation: grant text AWS-OSS-NOV30-2026 present in README.md")
     if "FasterGreedyDagCoupledPostPassExtractor" in rust_text:
@@ -98,6 +103,7 @@ def audit_v710_repository_release(repo_root: pathlib.Path) -> Dict[str, Any]:
     bench_summary = verify_v710_benchmark_table()
     return {
         "version": "7.1.0",
+        "package_version": _pyp_ver,
         "grant_text_free": True,
         "chr36_count": 0,
         "rust_sha256": hashlib.sha256(rust_path.read_bytes()).hexdigest(),
