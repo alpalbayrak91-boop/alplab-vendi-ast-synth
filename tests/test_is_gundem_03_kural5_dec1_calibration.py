@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Discoverable unit test suite for IS-GUNDEM-03 1 Dec 2026 Kural-5 & Kural-5v2 Calibration."""
 from __future__ import annotations
 

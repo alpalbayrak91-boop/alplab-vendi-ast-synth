@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """KONU-4 Oncu Ar-Ge Vitrin Unified Auditor:
 1. OpenQuantumProblems/23.lean (d=3 Hesse Qutrit SIC-POVM in Z[omega])
 2. ErdosProblems/210.lean (erdos_210.variants.seven : f 7 = 3 Kelly-Moser 7-point configuration)

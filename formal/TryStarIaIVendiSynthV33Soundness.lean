@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # ProofGate PG-OCEMI-TRYSTAR-CTX-01 v2.0 & CreativeDC IaI Vendi AST Synthesis Soundness
 Pure-Init Lean 4.36.0 Verification (`0` incomplete proofs, `0` custom axioms, `0` chr36).

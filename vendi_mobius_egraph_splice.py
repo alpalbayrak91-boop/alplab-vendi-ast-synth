@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 vendi_mobius_egraph_splice.py -- KONU-4-ONCU-ARGE-VITRIN (v1.2.0 Hardened)
 Multivariate Mobius Inclusion-Exclusion Marginal Delta Splice (Op_MobiusMarginalDeltaSplice)

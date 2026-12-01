@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # KONU-4 Erdős #667 Endpoint, Erdős #21 (`|V|=19, n_4=9`) Edge-Spectrum Balance & 5-Ring Vendi AST Gate Soundness
 

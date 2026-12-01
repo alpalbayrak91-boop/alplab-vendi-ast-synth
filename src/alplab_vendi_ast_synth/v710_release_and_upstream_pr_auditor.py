@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """v7.1.0 Release Hygiene & egraphs-good/extraction-gym Upstream PR Auditor.
 
 Verifies:

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """AlpLab v15.54 KONU-4-ONCU-ARGE-VITRIN (AG2_K4_EXT1):
 Canonicalized Ordered-WL-2 + AST Parsimony + Exact O(N) Rank-1 alpha=2.0 Vendi-Pareto Selector
 and Offline alpha=1.0/0.5 Spectral Auditor for Multi-Modal Code Synthesis (Python + PG17 SQL + Lean 4).

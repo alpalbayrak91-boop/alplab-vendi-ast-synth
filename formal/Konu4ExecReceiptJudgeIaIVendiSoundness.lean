@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
 KONU-4 Oncu Ar-Ge Vitrin + IS-GUNDEM-03 Execution-Receipt Judge Calibration & Depth-Sort-Guarded IaI Soundness
 Pure-Init Lean 4.36.0 (--trust=0 -DwarningAsError=true), zero sorryAx, zero ASCII-36.

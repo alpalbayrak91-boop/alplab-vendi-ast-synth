@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """CIFT-01: Vendi-EGraph Entropy-Guided Beam DAG Extractor and Equality Saturation Pruner.
 
 Bridges the zero-intersection literature gap (TAI = 1.000000, N_AB = 0) between:

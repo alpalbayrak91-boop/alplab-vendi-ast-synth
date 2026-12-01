@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Hypercube nonstar spectral bounds and PSV-style step verification helper.
 
 Models induced hypercube subgraph spectral radius bounds for Q_n (n=3..6)

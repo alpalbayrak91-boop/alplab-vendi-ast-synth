@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 import FormalConjecturesForMathlib.Geometry.«2d»
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.FinCases

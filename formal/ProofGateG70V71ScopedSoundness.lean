@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 ProofGate G70 v7.1.0: Per-Declaration Scoped Lean 4.36.0 AST Auditor,
 Char/Guillemet-Safe Lexer, Strict-Bitmask Entailment Graph, and

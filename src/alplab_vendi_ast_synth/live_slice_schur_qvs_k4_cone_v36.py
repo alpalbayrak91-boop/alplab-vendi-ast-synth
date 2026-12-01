@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """KONU-4-ONCU-ARGE-VITRIN Wave-16: Live-Slice AST Canonicalizer, IEEE-754 Polarity Kernel,
 Active-Support Quadratic Schur-Hadamard qVS, and Pure-AST 6-Ring Supermodular Gate.
 

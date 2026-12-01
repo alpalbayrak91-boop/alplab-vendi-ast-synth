@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Pre-PR Hygiene, Lean --trust=0 Compiler Check, and Full-Repo Test Suite Runner
 for KONU-4 Wave-16 (`feat/KOMUTAN-DALGA-20261130-16-fsporkulubu9`).
 """

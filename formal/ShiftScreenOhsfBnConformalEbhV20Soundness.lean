@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
   ShiftScreenOhsfBnConformalEbhV20Soundness.lean
   Work Item : IS-K4-SHIFTSCREEN-OHSF-BN-VENDI-V20-20261129

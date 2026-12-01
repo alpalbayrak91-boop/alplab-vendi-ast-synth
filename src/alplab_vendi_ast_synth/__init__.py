@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v3.2.0: EvoMem-GabaReplay Cross-Episode AST Co-Evolution,
 Exact-Rational Hash-Consed DAG EqSat, Leave-One-Out VAS_2 Sybil Gate,
 OASIS SARIF v2.1.0 Cloud Run Microservice, and Pure-Init Lean 4.36.0 Soundness Proofs.

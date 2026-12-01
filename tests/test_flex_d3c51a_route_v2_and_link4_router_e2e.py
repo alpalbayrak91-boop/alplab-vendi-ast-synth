@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Unit and end-to-end Worker verification for FLEX-202611301640-D3C51A (Wave 2).
 
 Verifies:

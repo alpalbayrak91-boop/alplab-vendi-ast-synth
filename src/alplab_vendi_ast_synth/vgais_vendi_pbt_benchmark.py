@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """AlpLab v15.46 KONU-4-ONCU-ARGE-VITRIN: VGAIS Vendi-Guided AST Incumbent-Splicing + SQL-3VL 4095-Mask Audit + 20K PBT Benchmark.
 
 Solves FLEX-202611191253-DB9753 and FLEX-202611191253-55067F.

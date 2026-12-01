@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Unit and differential tests for EYLEM-12641-11301750 (unfold_pct25_once & hasTraversalToken).
 
 Verifies tools/cf_konu9_link4_zero_regex_path_guard.js catches double-percent-encoded

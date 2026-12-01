@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 Comprehensive Unit & Deterministic 1500-PBT Test Suite for
 KONU-4 / IS-K4-MOBIUS-4D-COLDCHAIN-ALPESS-20261129

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Re-Entrant Spectral Braess + CreativeDC + Vendi AST Synthesis Operator.
 
 Zero-dependency reference implementation for KONU-4-ONCU-ARGE-VITRIN uniting:

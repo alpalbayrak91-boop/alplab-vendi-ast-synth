@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """RFC 9162 Pointwise Inclusion-Consistency Legendre Duality, Streaming Ruler-Popcount
 Law, n=1..16384 Verification, OEIS Citation Fix & b-File Generator (v7.3.0).
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Atomic Headless agy -p 420s Supervisor & AST Guard Vendi Smoke Gate (KONU-4 / IS-AWEBGEM-AFE1BE).
 
 Resolves:

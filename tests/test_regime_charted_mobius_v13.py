@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit & 1000-trial PBT suite for KONU-4 v1.3.0 Regime-Charted Mobius AST Splicer."""
 from __future__ import annotations
 

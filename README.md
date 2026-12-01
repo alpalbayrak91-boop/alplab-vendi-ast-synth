@@ -47,9 +47,14 @@ lean --trust=0 -DwarningAsError=true formal/AwsOssNov30Lock80V32BridgeSoundness.
 ```
 
 
-## Transparent AI-Assisted Engineering Disclosure
+## Generative AI Transparency & Formal Verification Scope (NLnet Policy v2.0)
 
-Developed with AI-assisted synthesis and verification workflows under human architectural direction and review by Mehmet Alp Albayrak ([ORCID 0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477)), aligned with [NLnet Foundation Generative AI Policy v2.0](https://nlnet.nl/foundation/policies/generativeAI/). Every theorem and gate is deterministically verified by Python unit/property tests and the Lean 4.36.0 (`--trust=0`, `0 sorryAx`) kernel.
+In alignment with the [NLnet Foundation Generative AI Policy v2.0](https://nlnet.nl/foundation/policies/generativeAI/) (effective October 20, 2026), `alplab-vendi-ast-synth` discloses its historical and ongoing use of Generative AI (GenAI) and clearly separates probabilistic AI assistance from deterministic synthesis and machine-checked proofs:
+
+- **Historical AI-Assisted Contributions (Pre-Audit Codebase):** Portions of the existing repository (Python synthesis modules, unit/property tests, and documentation) were developed with LLM-assisted workflows under human architectural direction, review, and integration by Mehmet Alp Albayrak ([ORCID 0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477)).
+- **Ongoing Contributor Stance (Read-Only GenAI & Provenance):** New artefacts (source code, specifications, proofs, and documentation) remain under human responsibility for correctness, clarity, and reproducibility. Any read-only GenAI assistance (such as review or defect triage) is transparently disclosed in commit logs and pull requests per [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Deterministic Automation & Formal Proof Scope:** Consistent with the "Scope of this policy" section of NLnet GenAI Policy v2.0, all core algorithms in this repository are **deterministic, zero-dependency, and reproducible**: exact-rational (`fractions.Fraction`) hash-consed DAG equality saturation, Vendi diversity pruning, OASIS SARIF v2.1.0 verification, and Pure-Init Lean 4.36.0 (`--trust=0 -DwarningAsError=true`) machine-checked proofs in `formal/`.
+- **OSI License & Accessibility Hygiene:** All source files carry `SPDX-License-Identifier: MIT` matching the root [LICENSE](LICENSE), and static HTML documentation (whenever present under `docs/` or repository paths) is verified against WCAG 2.1 AA checks in `tests/test_nlnet_genai20_license_wcag_audit.py`.
 
 ## ShiftScreen-OHSF-BN-Vendi v2.0.0 (Delayed-Label OHSF & Exact-Rational B/n Phase Gate)
 

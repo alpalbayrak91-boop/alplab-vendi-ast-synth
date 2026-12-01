@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for KONU-4 OQP23 Hesse SIC-POVM, Erdos #210 f(7)=3, Erdos #21 |V|=15..20, and Extraction-Gym v7.1.0 auditor."""
 from __future__ import annotations
 

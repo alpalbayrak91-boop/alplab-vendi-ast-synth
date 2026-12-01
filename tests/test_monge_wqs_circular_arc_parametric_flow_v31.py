@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit & property-based test suite for Monge-WQS-MultiCover-Flow v3.1 + KONU-4 AST-Vendi Showcase."""
 
 from __future__ import annotations

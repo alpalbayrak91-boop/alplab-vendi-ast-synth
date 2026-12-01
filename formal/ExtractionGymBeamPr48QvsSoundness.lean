@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # ExtractionGymBeamPr48QvsSoundness (KONU-4-ONCU-ARGE-VITRIN)
 

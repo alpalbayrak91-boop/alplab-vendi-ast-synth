@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # AWS-OSS-NOV30-2026 & EvoMem-VAS v3.2.0 Release Bridge Soundness (Pure-Init Lean 4.36.0)
 Work Item : IS-K4-GITHUB-PUBLISH-V32

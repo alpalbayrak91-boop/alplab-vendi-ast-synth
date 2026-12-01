@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.FinCases

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Reproducible Countermodel Audit Metrics (RCAM-6) & v2.5 Vacuity Closure for Lean 4.36.0.
 
 Builds on AlpLab findings V15-TUR-20261128163352-49FF9F,

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 import Mathlib.NumberTheory.Fermat
 import Mathlib.NumberTheory.LucasPrimality
 import Mathlib.Data.Nat.Log

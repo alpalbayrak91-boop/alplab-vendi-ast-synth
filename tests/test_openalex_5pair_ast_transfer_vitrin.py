@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for KONU-4 & IS-GUNDEM-08 OpenAlex 5-Pair AST Transfer Vitrin.
 
 Cost: 0.0000 USD | ASCII-36 count: 0.

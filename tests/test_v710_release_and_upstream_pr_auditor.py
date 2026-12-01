@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for v7.1.0 release hygiene and extraction-gym upstream PR auditor."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for KONU-4 Re-Entrant Spectral Braess + CreativeDC + Vendi AST Operator."""
 from __future__ import annotations
 

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
 Copyright 2025 The Formal Conjectures Authors (problem statement, Apache-2.0).
 Proof adapted from "Unit distances in convex polygons" (2026, CC BY 4.0) by

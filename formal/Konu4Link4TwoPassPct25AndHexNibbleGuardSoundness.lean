@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # KONU-4 & EYLEM-12641: Zero-Regex Two-Pass `%25` + Split-Nibble RFC 3986 Traversal Guard Soundness
 Pure-Init Lean 4.36.0 formalization (`--trust=0 -DwarningAsError=true`).

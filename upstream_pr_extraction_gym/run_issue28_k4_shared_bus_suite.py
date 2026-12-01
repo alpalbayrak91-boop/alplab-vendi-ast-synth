@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Reproducible Rust build, cargo test, and multi-suite benchmark runner for Issue #28/#36/#49 and RootConeK4SharedBusDag."""
 from __future__ import annotations
 

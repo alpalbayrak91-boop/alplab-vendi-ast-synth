@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Hermetic pytest suite for vitrin/k4_exec_receipt_judge_iai_vendi.py (passes both -m pytest and bare pytest)."""
 
 from __future__ import annotations

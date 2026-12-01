@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # Extraction-Gym Upstream Rust PR Kit: Coupled Post-Pass & QVS Orphan-GC Beam Soundness
 Package: SAAT-fsporkulubu9-202611300520

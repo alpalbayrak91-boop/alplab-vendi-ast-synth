@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # KONU-12: Ihara-Hashimoto Non-Backtracking Cycle-Energy & Bipartite Sybil Soundness
 

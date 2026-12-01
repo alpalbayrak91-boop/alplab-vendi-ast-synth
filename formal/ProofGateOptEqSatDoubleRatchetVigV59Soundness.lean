@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 -- ProofGateOptEqSatDoubleRatchetVigV59Soundness.lean
 -- Pure-Init Lean 4.36.0 Formal Soundness Suite (0 imports, 0 sorryAx, 22/22 #print axioms)
 -- KONU-4-ONCU-ARGE-VITRIN | Work Item: IS-AFSPORK-5D0B3B

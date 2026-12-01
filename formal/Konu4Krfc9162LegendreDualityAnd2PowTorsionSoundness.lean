@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
 Copyright (c) 2026 Alp Albayrak. All rights reserved.
 Apache-2.0 license.

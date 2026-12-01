@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 -- SPDX-FileCopyrightText: 2026 AlpLab Research
 -- SPDX-License-Identifier: Apache-2.0
 -- ROVER k>=4 Shared-Bus CSE Extraction & Treewidth-1 Bag-DP Soundness

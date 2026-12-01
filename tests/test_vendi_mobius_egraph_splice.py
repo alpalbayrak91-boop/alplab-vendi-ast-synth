@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 test_vendi_mobius_egraph_splice.py -- Comprehensive pytest suite (18 tests) for
 Op_MobiusMarginalDeltaSplice, soundness-guarded egg-style E-Graph equality

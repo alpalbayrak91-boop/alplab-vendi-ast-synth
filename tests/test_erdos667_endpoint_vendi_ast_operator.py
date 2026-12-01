@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for Erdos #667 Endpoint Clique Extractor & Vendi AST-Operator Portfolio."""
 
 from __future__ import annotations

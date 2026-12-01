@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """AlpLab v15 KONU-4-ONCU-ARGE-VITRIN: alplab-vendi-ast-synth v3.6.0.
 
 Implements:

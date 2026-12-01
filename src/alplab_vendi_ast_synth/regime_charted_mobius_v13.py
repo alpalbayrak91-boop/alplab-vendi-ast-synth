@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """KONU-4 v1.3.0: Multi-Anchor Regime-Charted Mobius AST Splicer & Cross-Basin Locally-Scaled Vendi Selector.
 
 Work Item : IS-K4-REGIME-CHART-MOBIUS-SPLICE-V13-20261129

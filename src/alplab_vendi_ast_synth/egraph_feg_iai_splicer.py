@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 AlpLab Bulut v15.86 — alplab-vendi-ast-synth v0.4.0
 EGraphFegIaISplicerV2 + Operator #40 (Clamp-Free Exact-Ceiling Single-Floor m=1, D=75).

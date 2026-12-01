@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 IS-GUNDEM-03 & KIMI-AA257E2BF9 (2026-12-01 Tam Gun Kalibrasyonu — KONU-4-ONCU-ARGE-VITRIN):
 Hakem-Odul Kalibrasyonu (Dalga-1 30 Kayit + Dalga-2 30 Kayit = 60 Kayit),

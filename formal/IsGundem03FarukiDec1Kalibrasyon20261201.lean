@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
   IS-GUNDEM-03 & KIMI-AA257E2BF9 (2026-12-01 Tam Gun Kalibrasyonu):
   30 + 30 = 60 Bulgu (Dalga-1 + Dalga-2, 15 ADAY + 15 ZAYIF her dalgada)

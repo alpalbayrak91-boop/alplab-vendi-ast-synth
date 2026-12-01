@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for CIFT-01 Vendi-EGraph Beam Extractor and Equality Saturation Pruner."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
   MobiusMarginalDeltaSpliceSoundness.lean
   KONU-4-ONCU-ARGE-VITRIN / KOMUTAN-KURTAR-9c24f3741f (FLEX-202611291406-42374E v1.2.0)

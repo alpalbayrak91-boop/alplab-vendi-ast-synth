@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
 

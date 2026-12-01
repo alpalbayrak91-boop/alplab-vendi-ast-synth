@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
   Konu4AgyHeadlessGuardSoundness.lean
   Pure-Init Lean 4.36.0 soundness proofs for:

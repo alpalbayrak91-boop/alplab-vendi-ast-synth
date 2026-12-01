@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // KONU-9 7-SKU Lemon Squeezy 410 BLOCKED_SUNSET + Hardened Dual-MoR v2.0 Cloudflare Worker Route
 // Hardened in FLEX-202611301640-D3C51A (Wave 2): Closes double-encoded (/%252e%252e/), split-nibble
 // (/%25%32%65%25%32%65/), encoded-slash (%2f/%252f), encoded-control (%00/%2500), malformed-percent,

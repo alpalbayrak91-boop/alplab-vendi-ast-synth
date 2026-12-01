@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
   OpenAlexFivePairAstTransferSoundness.lean
   KONU-4-ONCU-ARGE-VITRIN & IS-GUNDEM-08 Formal Soundness Certificates

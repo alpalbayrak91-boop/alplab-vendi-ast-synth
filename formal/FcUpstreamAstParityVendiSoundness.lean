@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # FcUpstreamAstParityVendiSoundness (Pure-Init Core Lean 4, --trust=0)
 

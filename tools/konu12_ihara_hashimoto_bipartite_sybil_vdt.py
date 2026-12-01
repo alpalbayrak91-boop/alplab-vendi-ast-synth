@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 KONU-12-NE-YAPABILIRIZ: Ihara-Hashimoto Non-Backtracking Cycle-Energy & Bipartite
 Sybil Detector (IHNB-VDT v1.0) + Pure-AST 6-Ring Gate + SARIF v2.1.0 Bridge.

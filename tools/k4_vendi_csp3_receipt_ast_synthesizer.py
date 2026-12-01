@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """KONU-4-ONCU-ARGE-VITRIN x EYLEM-21845-11301750
 Module: tools/k4_vendi_csp3_receipt_ast_synthesizer.py
 

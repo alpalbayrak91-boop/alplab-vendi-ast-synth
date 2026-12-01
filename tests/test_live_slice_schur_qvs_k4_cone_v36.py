@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit and property-based tests for KONU-4 Wave-16 Live-Slice, Polarity Kernel,
 Active-Support Schur-Hadamard qVS, 6-Ring Pure-AST Gate, and Extraction-Gym Issue #28/#36 Kit.
 """
