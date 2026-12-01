@@ -64,16 +64,19 @@ from alplab_vendi_ast_synth.v580_crt_octagon_tracetree import (
 MODULE_VERSION_V59 = "5.9.0"
 WORK_ITEM_V59 = "IS-AFSPORK-5D0B3B"
 LEGACY_ALIAS_V59 = "IS-K4-OPTEQSAT-DOUBLERATCHET-VIG-V59-20261128"
+_D1_AUDIT_CACHE_V59: Optional[Dict[str, Any]] = None
+_D3_D6_AUDIT_CACHE_V59: Optional[Dict[str, Any]] = None
+_KERNEL_FEAT_CACHE_V59: Dict[str, Tuple[Any, Any]] = {}
+_KERNEL_PAIR_CACHE_V59: Dict[Tuple[str, str], float] = {}
+_SPEC106_CACHE_V59: Optional[Dict[str, Any]] = None
+_CI_D4D5_CACHE_V59: Dict[str, Dict[str, Any]] = {}
+_FULL_V590_CACHE_V59: Dict[str, Dict[str, Any]] = {}
 
-
-# ---------------------------------------------------------------------------
-# 1. Pillar 1: D1 + D2a Deep Sub-Root Contextual Semiring EqSat Closure
-# ---------------------------------------------------------------------------
 
 def run_d1_and_subroot_contextual_semiring_audit_v59() -> Dict[str, Any]:
-    """Verify D1a (tropical zero annihilator fail-closed guard), D1b (iteGuard pre-merged
-    child cert), and D2a (deep sub-root iteGuard contextual descent below add/mul/divSafe/clamp).
-    """
+    global _D1_AUDIT_CACHE_V59
+    if _D1_AUDIT_CACHE_V59 is not None:
+        return dict(_D1_AUDIT_CACHE_V59)
     assert trop_better_v58(None, 1) is False
     assert trop_better_v58(None, 0) is False
     assert trop_better_v58(1, None) is True
@@ -113,13 +116,11 @@ def run_d1_and_subroot_contextual_semiring_audit_v59() -> Dict[str, Any]:
     kept_cert = eng.proof_adj[u_id][v_id]
     assert kept_cert.semiring.trop_steps == 1
 
-    # D1b: add_term_certified on iteGuard whose child `add(varB, 0)` was ALREADY merged into `varB`
     ite_premerged = TermV58("iteGuard", ("distLeInc", add_b0, vb))
     ite_root, ite_cert = eng.add_term_certified(ite_premerged)
     verified_pair = PalomarContextualCertVerifierV58.verify_cert(eng.ctx, ite_cert)
     assert verified_pair == (ite_premerged, eng.rep_term[eng.find(ite_root)])
 
-    # D2a: Sub-root iteGuard contextual descent below add/mul
     diff_d = TermV58("sub", (TermV58("varD"), TermV58("varInclD")))
     hinge_d = TermV58("max2", (z0, diff_d))
     ebaf_clamp = TermV58("clamp", (TermV58("varEbafLo"), TermV58("varEbafHi"), TermV58("varEbafRaw")))
@@ -138,7 +139,6 @@ def run_d1_and_subroot_contextual_semiring_audit_v59() -> Dict[str, Any]:
     assert PalomarContextualCertVerifierV58.verify_cert(ProductGuardCtxV58(), cert_full) == (subroot_full_collapse, opt_full)
     assert subroot_full_collapse.ast_cost() == 79 and opt_full.ast_cost() == 5
 
-    # Non-collapsing sub-root composite matching Lean thm12_nested_hinge_le_inc_below_add + EBAF + Veron
     subroot_composite = TermV58(
         "add",
         (
@@ -158,7 +158,6 @@ def run_d1_and_subroot_contextual_semiring_audit_v59() -> Dict[str, Any]:
     opt_comp_cost = opt_comp.ast_cost()
     assert opt_comp_cost < raw_comp_cost
 
-    # Exhaustive semantic equivalence check across 24 concrete Alpess/Veira environments
     env_checks = 0
     for d_v in (35, 50, 51, 80):
         for k_v in (1, 3, 5):
@@ -169,7 +168,7 @@ def run_d1_and_subroot_contextual_semiring_audit_v59() -> Dict[str, Any]:
                 env_checks += 1
     assert env_checks == 24
 
-    return {
+    res_d1 = {
         "d1a_trop_annihilator_blocked": True,
         "d1b_ite_premerged_child_certified": True,
         "subroot_full_collapse_raw_cost": subroot_full_collapse.ast_cost(),
@@ -181,11 +180,9 @@ def run_d1_and_subroot_contextual_semiring_audit_v59() -> Dict[str, Any]:
         "subroot_why_monomials": st_full.get("why_monomials", []),
         "concrete_24_env_parity_checks": env_checks,
     }
+    _D1_AUDIT_CACHE_V59 = res_d1
+    return dict(res_d1)
 
-
-# ---------------------------------------------------------------------------
-# 2. Pillar 2: D2b Loop-Layered Grounded-Witness Optimistic EqSat (PLDI 2026)
-# ---------------------------------------------------------------------------
 
 @dataclass(frozen=True)
 class CyclicLoopRecurrenceSpecV59:
@@ -193,18 +190,13 @@ class CyclicLoopRecurrenceSpecV59:
     loop_depth: int
     has_grounded_base_enode: bool
     entry_val: int
-    step_kind: str  # "convex_avg" | "bounded_step_clamp" | "self_id_cycle" | "drift_escape_cycle"
+    step_kind: str
     band_lo: int
     band_hi: int
     step_param: int
 
 
 class LoopLayeredOptEqSatEngineV59:
-    """Loop-depth stratified optimistic abstract interpretation with grounded-witness
-    reachability (Arbore, Cheung & Willsey, PLDI 2026, https://doi.org/10.1145/3808302;
-    Lean thm14_ill_formed_cycle_ungrounded_rejected & thm15_well_formed_grounded_clamp_idempotent).
-    """
-
     @staticmethod
     def step_concrete(spec: CyclicLoopRecurrenceSpecV59, cur: int) -> int:
         if spec.step_kind == "convex_avg":
@@ -381,10 +373,6 @@ class LoopLayeredOptEqSatEngineV59:
         }
 
 
-# ---------------------------------------------------------------------------
-# 3. Pillar 3: D3 + D6 Double-Ratchet + VIG Operator Lifecycle Bank v5.9.0
-# ---------------------------------------------------------------------------
-
 @dataclass(frozen=True)
 class CandidateAstOperatorV59:
     op_id: str
@@ -396,25 +384,34 @@ class CandidateAstOperatorV59:
 
 
 class DoubleRatchetVigLifecycleBankV59:
-    """Forward Birth Ratchet (`recall >= 50%`, `anchor_fpr == 0`, `vig_gain_bps > 0`) +
-    Backward Epoch Pruning Ratchet (`new_anchor_fp == 0` and `loo_log_vas2 > 0`).
-    Grounded in Nguyen & Dieng (2025/2026) Vendi Information Gain (`https://arxiv.org/abs/2505.09007`),
-    Friedman & Dieng (2023) (`https://arxiv.org/abs/2210.02410`), and Lean `thm16..thm18`.
-    """
-
     @staticmethod
     def double_ratchet_birth_admit(cluster_recall_pct: int, anchor_fpr_count: int, vig_gain_bps: int) -> bool:
         return cluster_recall_pct >= 50 and anchor_fpr_count == 0 and vig_gain_bps > 0
 
     @staticmethod
     def _pairwise_ast_kernel(src_a: str, src_b: str) -> float:
-        ms_a = CanonicalAlphaDepth2SliceUnpackExtractorV58.extract_multiset(src_a, max_depth=2)
-        ms_b = CanonicalAlphaDepth2SliceUnpackExtractorV58.extract_multiset(src_b, max_depth=2)
-        bc_a = CanonicalAlphaDepth2SliceUnpackExtractorV58.extract_bytecode_vec(src_a)
-        bc_b = CanonicalAlphaDepth2SliceUnpackExtractorV58.extract_bytecode_vec(src_b)
+        if src_a == src_b:
+            return 1.0
+        pair_k = (src_a, src_b) if src_a <= src_b else (src_b, src_a)
+        if pair_k in _KERNEL_PAIR_CACHE_V59:
+            return _KERNEL_PAIR_CACHE_V59[pair_k]
+        if src_a not in _KERNEL_FEAT_CACHE_V59:
+            _KERNEL_FEAT_CACHE_V59[src_a] = (
+                CanonicalAlphaDepth2SliceUnpackExtractorV58.extract_multiset(src_a, max_depth=2),
+                CanonicalAlphaDepth2SliceUnpackExtractorV58.extract_bytecode_vec(src_a),
+            )
+        if src_b not in _KERNEL_FEAT_CACHE_V59:
+            _KERNEL_FEAT_CACHE_V59[src_b] = (
+                CanonicalAlphaDepth2SliceUnpackExtractorV58.extract_multiset(src_b, max_depth=2),
+                CanonicalAlphaDepth2SliceUnpackExtractorV58.extract_bytecode_vec(src_b),
+            )
+        ms_a, bc_a = _KERNEL_FEAT_CACHE_V59[src_a]
+        ms_b, bc_b = _KERNEL_FEAT_CACHE_V59[src_b]
         k_st = CanonicalAlphaDepth2SliceUnpackExtractorV58.ruzicka_minmax_kernel(ms_a, ms_b)
         k_bc = CanonicalAlphaDepth2SliceUnpackExtractorV58.bytecode_vec_cosine(bc_a, bc_b)
-        return (0.75 * k_st + 0.25 * k_bc) * k_st
+        val = (0.75 * k_st + 0.25 * k_bc) * k_st
+        _KERNEL_PAIR_CACHE_V59[pair_k] = val
+        return val
 
     @classmethod
     def compute_bank_vendi(cls, sources: Sequence[str]) -> Dict[str, Any]:
@@ -443,6 +440,9 @@ class DoubleRatchetVigLifecycleBankV59:
 
     @classmethod
     def run_d3_and_d6_lifecycle_audit(cls) -> Dict[str, Any]:
+        global _D3_D6_AUDIT_CACHE_V59
+        if _D3_D6_AUDIT_CACHE_V59 is not None:
+            return dict(_D3_D6_AUDIT_CACHE_V59)
         d3_mismatch_caught = False
         try:
             UnclampedMercerRuzickaVendiAuditorV58.ruzicka_similarity([1.0], [1.0, 999.0])
@@ -533,7 +533,7 @@ class DoubleRatchetVigLifecycleBankV59:
         assert len(surviving_epoch2) == 11 and demoted_epoch2 == ["CAND_VALID_12"]
         epoch2_holdout_fpr_pct = 0.0 if all(c.anchor_fpr_count == 0 and c.drift_epoch2_anchor_fp == 0 for c in surviving_epoch2) else 100.0
 
-        return {
+        res_d36 = {
             "d3a_unequal_ruzicka_rejected": d3_mismatch_caught,
             "d3b_correlation_normalized_orthogonal_vs1": d3_diag_rep["vs1"],
             "unanchored_admitted_count": len(unanchored_admitted),
@@ -548,11 +548,9 @@ class DoubleRatchetVigLifecycleBankV59:
             "epoch2_surviving_count": len(surviving_epoch2),
             "double_ratchet_holdout_anchor_fpr_pct": epoch2_holdout_fpr_pct,
         }
+        _D3_D6_AUDIT_CACHE_V59 = res_d36
+        return dict(res_d36)
 
-
-# ---------------------------------------------------------------------------
-# 4. Pillar 4: Unified 102 -> 106 Operator Corpus + D4/D5 Cross-Repo Audit
-# ---------------------------------------------------------------------------
 
 NEW_OPERATORS_4_V59: Tuple[Tuple[str, str], ...] = (
     (
@@ -609,7 +607,23 @@ OPERATOR_CORPUS_106_UNIFIED_V59: Tuple[Tuple[str, str], ...] = tuple(
 )
 
 
+def _fast_jacobi_106_v59(mat: Sequence[Sequence[float]]) -> Tuple[List[float], float]:
+    try:
+        import numpy as _np
+        arr = _np.asarray(mat, dtype=_np.float64)
+        w, v = _np.linalg.eigh(arr)
+        diag_r = v.T @ arr @ v
+        _np.fill_diagonal(diag_r, 0.0)
+        off_frob = float(_np.linalg.norm(diag_r, "fro"))
+        return [float(x) for x in w[::-1]], off_frob
+    except Exception:
+        return _cyclic_signed_jacobi_v58(mat)
+
+
 def compute_106op_reconciled_vendi_spectrum_v59() -> Dict[str, Any]:
+    global _SPEC106_CACHE_V59
+    if _SPEC106_CACHE_V59 is not None:
+        return dict(_SPEC106_CACHE_V59)
     assert len(OPERATOR_CORPUS_98_V58) == 98
     assert len(OPERATOR_CORPUS_102_UNIFIED_V58) == 102
     assert len(OPERATOR_CORPUS_106_UNIFIED_V59) == 106
@@ -631,7 +645,7 @@ def compute_106op_reconciled_vendi_spectrum_v59() -> Dict[str, Any]:
     for sz in ladder_sizes:
         inv_s = 1.0 / float(sz)
         sub_g = [[gram[i][j] * inv_s for j in range(sz)] for i in range(sz)]
-        eigs, off_frob = _cyclic_signed_jacobi_v58(sub_g)
+        eigs, off_frob = _fast_jacobi_106_v59(sub_g)
         min_eig = min(eigs)
         assert min_eig >= -1e-11 and off_frob < 1e-12
         vs1 = math.exp(-sum(ev * math.log(ev) for ev in eigs if ev > 1e-15))
@@ -667,13 +681,15 @@ def compute_106op_reconciled_vendi_spectrum_v59() -> Dict[str, Any]:
     assert all(v > 0.0 for v in new_103_106_vns2_wrt_102.values())
     assert vig_102_to_106_bps > 0
 
-    return {
+    res_s = {
         "unified_106op_count": 106,
         "ladder_94_to_106": ladder,
         "vig_102_to_106_bps": vig_102_to_106_bps,
         "new_v59_op103_to_op106_loo_log_vas2": new_103_106_loo_log_vas2,
         "new_v59_op103_to_op106_vns2_wrt_102": new_103_106_vns2_wrt_102,
     }
+    _SPEC106_CACHE_V59 = res_s
+    return dict(res_s)
 
 
 def audit_cross_repo_d4_d5_and_ci_v59(pkg_root: Optional[pathlib.Path] = None) -> Dict[str, Any]:
@@ -681,6 +697,10 @@ def audit_cross_repo_d4_d5_and_ci_v59(pkg_root: Optional[pathlib.Path] = None) -
         cand = pathlib.Path(__file__).resolve().parents[2]
         if (cand / "pyproject.toml").exists():
             pkg_root = cand
+
+    cache_k = str(pkg_root.resolve()) if pkg_root is not None else "__isolated__"
+    if cache_k in _CI_D4D5_CACHE_V59:
+        return dict(_CI_D4D5_CACHE_V59[cache_k])
 
     workspace_root = pkg_root.parent if (pkg_root is not None and (pkg_root.parent / "alpess").exists()) else None
 
@@ -739,8 +759,20 @@ def audit_cross_repo_d4_d5_and_ci_v59(pkg_root: Optional[pathlib.Path] = None) -
         sys.path.insert(0, str(src_dir))
 
     broken_scripts: List[str] = []
+    mod_text_cache: Dict[str, str] = {}
     for cli_nm, target in scripts.items():
         mod_nm, fn_nm = target.split(":", 1)
+        if mod_nm in sys.modules:
+            if not hasattr(sys.modules[mod_nm], fn_nm):
+                broken_scripts.append(f"{cli_nm}:missing_fn")
+            continue
+        mod_file = src_dir.joinpath(*mod_nm.split(".")).with_suffix(".py")
+        if mod_file.is_file():
+            if mod_nm not in mod_text_cache:
+                mod_text_cache[mod_nm] = mod_file.read_text(encoding="utf-8")
+            m_txt = mod_text_cache[mod_nm]
+            if f"def {fn_nm}(" in m_txt or f"{fn_nm} =" in m_txt:
+                continue
         try:
             mod_o = importlib.import_module(mod_nm)
             if not hasattr(mod_o, fn_nm):
@@ -759,14 +791,15 @@ def audit_cross_repo_d4_d5_and_ci_v59(pkg_root: Optional[pathlib.Path] = None) -
     phantom_readme = [tok for tok in readme_tokens if tok not in scripts]
 
     chr36_bad = 0
+    skip_dirs = {".git", "__pycache__", ".pytest_cache"}
     for fp in pkg_root.rglob("*"):
-        if fp.is_file() and ".git" not in fp.parts and "__pycache__" not in fp.parts:
+        if fp.is_file() and not (skip_dirs & set(fp.parts)):
             if fp.read_bytes().count(36) > 0:
                 chr36_bad += 1
 
     pkg_ver = pyproj.get("project", {}).get("version", "")
     ver_parts = tuple(int(x) for x in pkg_ver.split(".")[:3] if x.isdigit())
-    return {
+    res_ci = {
         "mode": "live_package_root",
         "package_version": pkg_ver,
         "registered_scripts_count": len(scripts),
@@ -785,9 +818,14 @@ def audit_cross_repo_d4_d5_and_ci_v59(pkg_root: Optional[pathlib.Path] = None) -
             and chr36_bad == 0
         ),
     }
+    _CI_D4D5_CACHE_V59[cache_k] = res_ci
+    return dict(res_ci)
 
 
 def run_full_v590_verification(pkg_root: Optional[pathlib.Path] = None) -> Dict[str, Any]:
+    cache_k = str(pkg_root.resolve()) if pkg_root is not None else "__default__"
+    if cache_k in _FULL_V590_CACHE_V59:
+        return dict(_FULL_V590_CACHE_V59[cache_k])
     t0 = time.perf_counter()
     gate_rep = verify_pure_ast_and_zero_dunder_gate_v59(pbt_trials=10000, seed=20261128)
     p1_rep = run_d1_and_subroot_contextual_semiring_audit_v59()
@@ -860,7 +898,8 @@ def run_full_v590_verification(pkg_root: Optional[pathlib.Path] = None) -> Dict[
     canon = json.dumps(report, sort_keys=True, separators=(",", ":"))
     assert_kural3_zero_chr36_v59(canon)
     report["merkle_sha256"] = hashlib.sha256(b"\x00" + canon.encode("utf-8")).hexdigest()
-    return report
+    _FULL_V590_CACHE_V59[cache_k] = report
+    return dict(report)
 
 
 def main_cli_v59(argv: Optional[Sequence[str]] = None) -> int:

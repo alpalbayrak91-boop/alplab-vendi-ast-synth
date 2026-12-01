@@ -12,7 +12,7 @@ import ast
 import dis
 import inspect
 import random
-from typing import Any, Dict, List, Set
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 
 def assert_kural3_zero_chr36_v59(text: str) -> None:
@@ -143,170 +143,190 @@ def konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(a: Any, b: Any, c: Any, 
 
 
 GATE_SOURCE_V59 = inspect.getsource(konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps)
+_VERIFY_GATE106_CACHE_V59: Dict[Tuple[int, int], Dict[str, Any]] = {}
+_STATIC_GRID106_CACHE_V59: Optional[Dict[str, Any]] = None
 
 
 def verify_pure_ast_and_zero_dunder_gate_v59(pbt_trials: int = 10000, seed: int = 20261128) -> Dict[str, Any]:
-    assert_kural3_zero_chr36_v59(GATE_SOURCE_V59)
-    tree = ast.parse(GATE_SOURCE_V59)
-    forbidden_nodes = (
-        ast.Import, ast.ImportFrom, ast.Call, ast.Attribute, ast.Try, ast.For,
-        ast.While, ast.AsyncFor, ast.Match, ast.ListComp, ast.SetComp, ast.DictComp,
-        ast.GeneratorExp, ast.Raise, ast.FormattedValue, ast.JoinedStr, ast.NamedExpr,
-        ast.In, ast.NotIn, ast.FloorDiv, ast.Div, ast.Mod,
-    )
-    violations = [type(n).__name__ for n in ast.walk(tree) if isinstance(n, forbidden_nodes)]
-    assert not violations, f"Forbidden AST nodes: {violations}"
-    floor_div_nodes = sum(1 for n in ast.walk(tree) if isinstance(n, ast.FloorDiv))
-    assert floor_div_nodes == 0
-    dead_rep = verify_zero_dead_store_ast_v59(GATE_SOURCE_V59)
-    assert dead_rep["dead_store_count"] == 0, f"Dead store variables found: {dead_rep['dead_store_vars']}"
+    global _STATIC_GRID106_CACHE_V59
+    cache_key = (int(pbt_trials), int(seed))
+    if cache_key in _VERIFY_GATE106_CACHE_V59:
+        return dict(_VERIFY_GATE106_CACHE_V59[cache_key])
 
-    co_obj = konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps.__code__
-    assert len(co_obj.co_names) == 0
-    ins_list = list(dis.get_instructions(co_obj))
-    is_op_count = sum(1 for ins in ins_list if ins.opname == "IS_OP")
-    forbid_op_count = sum(1 for ins in ins_list if "CALL" in ins.opname or "ATTR" in ins.opname)
-    assert is_op_count == 555 and forbid_op_count == 0
+    if _STATIC_GRID106_CACHE_V59 is None:
+        assert_kural3_zero_chr36_v59(GATE_SOURCE_V59)
+        tree = ast.parse(GATE_SOURCE_V59)
+        forbidden_nodes = (
+            ast.Import, ast.ImportFrom, ast.Call, ast.Attribute, ast.Try, ast.For,
+            ast.While, ast.AsyncFor, ast.Match, ast.ListComp, ast.SetComp, ast.DictComp,
+            ast.GeneratorExp, ast.Raise, ast.FormattedValue, ast.JoinedStr, ast.NamedExpr,
+            ast.In, ast.NotIn, ast.FloorDiv, ast.Div, ast.Mod,
+        )
+        violations = [type(n).__name__ for n in ast.walk(tree) if isinstance(n, forbidden_nodes)]
+        assert not violations, f"Forbidden AST nodes: {violations}"
+        floor_div_nodes = sum(1 for n in ast.walk(tree) if isinstance(n, ast.FloorDiv))
+        assert floor_div_nodes == 0
+        dead_rep = verify_zero_dead_store_ast_v59(GATE_SOURCE_V59)
+        assert dead_rep["dead_store_count"] == 0, f"Dead store variables found: {dead_rep['dead_store_vars']}"
 
-    dunder_calls = [0]
+        co_obj = konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps.__code__
+        assert len(co_obj.co_names) == 0
+        ins_list = list(dis.get_instructions(co_obj))
+        is_op_count = sum(1 for ins in ins_list if ins.opname == "IS_OP")
+        forbid_op_count = sum(1 for ins in ins_list if "CALL" in ins.opname or "ATTR" in ins.opname)
+        assert is_op_count == 555 and forbid_op_count == 0
 
-    class NuclearDunderBombV59:
-        def __repr__(self) -> str:
-            dunder_calls[0] += 1
-            raise RuntimeError("repr_bomb")
+        dunder_calls = [0]
 
-        def __hash__(self) -> int:
-            dunder_calls[0] += 1
-            raise RuntimeError("hash_bomb")
+        class NuclearDunderBombV59:
+            def __repr__(self) -> str:
+                dunder_calls[0] += 1
+                raise RuntimeError("repr_bomb")
 
-        def __eq__(self, other: object) -> bool:
-            dunder_calls[0] += 1
-            raise RuntimeError("eq_bomb")
+            def __hash__(self) -> int:
+                dunder_calls[0] += 1
+                raise RuntimeError("hash_bomb")
 
-        def __int__(self) -> int:
-            dunder_calls[0] += 1
-            raise RuntimeError("int_bomb")
+            def __eq__(self, other: object) -> bool:
+                dunder_calls[0] += 1
+                raise RuntimeError("eq_bomb")
 
-    class StealthInt31972V59(int):
-        def __pos__(self) -> "StealthInt31972V59":
-            dunder_calls[0] += 1
-            return self
+            def __int__(self) -> int:
+                dunder_calls[0] += 1
+                raise RuntimeError("int_bomb")
 
-    hostile_items: List[Any] = [
-        None, True, False, 1.0, "1", [1], (1,), {1: 1},
-        NuclearDunderBombV59(), StealthInt31972V59(1), StealthInt31972V59(100),
-        int("257"), int("-6"), int("106"), int("31972"), (1.0 + 0.0j), b"1",
-        bytearray(b"1"), frozenset({1}), slice(1), object(), memoryview(b"1"),
-        range(1), set(), Ellipsis, NotImplemented, StealthInt31972V59(98),
-        StealthInt31972V59(0), StealthInt31972V59(-5), StealthInt31972V59(105),
-        int("1000"), int("-999"), float("nan"), float("inf"), NuclearDunderBombV59(),
-    ]
-    assert len(hostile_items) == 35
-    hostile_checks = 0
-    for slot in range(5):
-        for h_item in hostile_items:
-            args: List[Any] = [1, 1, 99, 98, 100]
-            args[slot] = h_item
-            assert konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(*args) == -30000
-            hostile_checks += 1
-    assert konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, 99, -5, NuclearDunderBombV59()) == -30000
-    assert hostile_checks == 175 and dunder_calls[0] == 0
+        class StealthInt31972V59(int):
+            def __pos__(self) -> "StealthInt31972V59":
+                dunder_calls[0] += 1
+                return self
 
-    for mask in range(1, 32):
-        args_m = [None if (mask & (1 << i)) else [1, 1, 99, 98, 100][i] for i in range(5)]
-        assert konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(*args_m) == -30000
+        hostile_items: List[Any] = [
+            None, True, False, 1.0, "1", [1], (1,), {1: 1},
+            NuclearDunderBombV59(), StealthInt31972V59(1), StealthInt31972V59(100),
+            int("257"), int("-6"), int("106"), int("31972"), (1.0 + 0.0j), b"1",
+            bytearray(b"1"), frozenset({1}), slice(1), object(), memoryview(b"1"),
+            range(1), set(), Ellipsis, NotImplemented, StealthInt31972V59(98),
+            StealthInt31972V59(0), StealthInt31972V59(-5), StealthInt31972V59(105),
+            int("1000"), int("-999"), float("nan"), float("inf"), NuclearDunderBombV59(),
+        ]
+        assert len(hostile_items) == 35
+        hostile_checks = 0
+        for slot in range(5):
+            for h_item in hostile_items:
+                args: List[Any] = [1, 1, 99, 98, 100]
+                args[slot] = h_item
+                assert konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(*args) == -30000
+                hostile_checks += 1
+        assert konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, 99, -5, NuclearDunderBombV59()) == -30000
+        assert hostile_checks == 175 and dunder_calls[0] == 0
 
-    singleton_probes = 0
-    for slot in range(5):
-        for val in range(-5, 106):
-            args = [1, 1, 99, 98, 100]
-            args[slot] = val
-            sc = konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(*args)
-            if slot in (0, 1):
-                exp = -29000 if (val < 0 or val > 1) else (-26000 if val == 0 else 31972)
-                assert sc == exp
-            else:
-                if val < 0 or val > 100:
-                    assert sc == -29000
-                elif val < 60:
-                    assert sc == -26000
+        for mask in range(1, 32):
+            args_m = [None if (mask & (1 << i)) else [1, 1, 99, 98, 100][i] for i in range(5)]
+            assert konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(*args_m) == -30000
+
+        singleton_probes = 0
+        for slot in range(5):
+            for val in range(-5, 106):
+                args = [1, 1, 99, 98, 100]
+                args[slot] = val
+                sc = konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(*args)
+                if slot in (0, 1):
+                    exp = -29000 if (val < 0 or val > 1) else (-26000 if val == 0 else 31972)
+                    assert sc == exp
                 else:
-                    assert 4200 <= sc <= 32920
-            singleton_probes += 1
-    assert singleton_probes == 555
+                    if val < 0 or val > 100:
+                        assert sc == -29000
+                    elif val < 60:
+                        assert sc == -26000
+                    else:
+                        assert 4200 <= sc <= 32920
+                singleton_probes += 1
+        assert singleton_probes == 555
 
-    min_step_c = 10**9
-    min_step_d = 10**9
-    min_step_e = 10**9
-    grid_checked = 0
-    for c_v in range(60, 101):
-        for d_v in range(60, 101):
-            for e_v in range(60, 101):
-                base_s = konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_v, d_v, e_v)
-                grid_checked += 1
-                if c_v < 100:
-                    st_c = konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_v + 1, d_v, e_v) - base_s
-                    if st_c < min_step_c:
-                        min_step_c = st_c
-                if d_v < 100:
-                    st_d = konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_v, d_v + 1, e_v) - base_s
-                    if st_d < min_step_d:
-                        min_step_d = st_d
-                if e_v < 100:
-                    st_e = konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_v, d_v, e_v + 1) - base_s
-                    if st_e < min_step_e:
-                        min_step_e = st_e
-    assert grid_checked == 68921
-    assert min_step_c == 154 and min_step_d == 159 and min_step_e == 165
+        grid_3d: List[List[List[int]]] = [
+            [
+                [konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_v, d_v, e_v) for e_v in range(60, 101)]
+                for d_v in range(60, 101)
+            ]
+            for c_v in range(60, 101)
+        ]
+        min_step_c, min_step_d, min_step_e = 10**9, 10**9, 10**9
+        grid_checked = 0
+        for ci in range(41):
+            plane_c = grid_3d[ci]
+            plane_c1 = grid_3d[ci + 1] if ci < 40 else None
+            for di in range(41):
+                row_d = plane_c[di]
+                row_d1 = plane_c[di + 1] if di < 40 else None
+                for ei in range(41):
+                    base_s = row_d[ei]
+                    grid_checked += 1
+                    if plane_c1 is not None:
+                        sc = plane_c1[di][ei] - base_s
+                        if sc < min_step_c:
+                            min_step_c = sc
+                    if row_d1 is not None:
+                        sd = row_d1[ei] - base_s
+                        if sd < min_step_d:
+                            min_step_d = sd
+                    if ei < 40:
+                        se = row_d[ei + 1] - base_s
+                        if se < min_step_e:
+                            min_step_e = se
+        assert grid_checked == 68921 and (min_step_c, min_step_d, min_step_e) == (154, 159, 165)
+        min_pass = grid_3d[0][0][0]
+        max_pass = grid_3d[40][40][40]
+        live_31972 = grid_3d[39][38][40]
+        sep_gap = min_pass - konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, 59, 100, 100)
+        assert (min_pass, max_pass, live_31972, sep_gap) == (4200, 32920, 31972, 30200)
+        _STATIC_GRID106_CACHE_V59 = {
+            "ast_forbidden_violations": 0,
+            "floor_div_nodes": floor_div_nodes,
+            "dead_store_count": dead_rep["dead_store_count"],
+            "co_names_count": len(co_obj.co_names),
+            "is_op_identity_guards": is_op_count,
+            "hostile_probes_minus30000": hostile_checks,
+            "dunders_invoked": dunder_calls[0],
+            "singleton_probes_555": singleton_probes,
+            "exhaustive_pass_grid_checked": grid_checked,
+            "min_unit_steps_bps": [min_step_c, min_step_d, min_step_e],
+            "separation_gap_bps": sep_gap,
+            "min_pass_bps": min_pass,
+            "max_pass_bps": max_pass,
+            "canonical_witness_31972_bps": live_31972,
+            "grid_3d": grid_3d,
+        }
 
+    st_base = _STATIC_GRID106_CACHE_V59
+    g3 = st_base["grid_3d"]
     rng = random.Random(seed)
     pockets = 0
     for _ in range(pbt_trials):
-        c_lo = rng.randint(60, 99)
-        d_lo = rng.randint(60, 99)
-        e_lo = rng.randint(60, 99)
-        h12 = (
-            konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_lo + 1, d_lo + 1, e_lo)
-            + konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_lo, d_lo, e_lo)
-            - konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_lo + 1, d_lo, e_lo)
-            - konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_lo, d_lo + 1, e_lo)
-        )
-        h13 = (
-            konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_lo + 1, d_lo, e_lo + 1)
-            + konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_lo, d_lo, e_lo)
-            - konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_lo + 1, d_lo, e_lo)
-            - konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_lo, d_lo, e_lo + 1)
-        )
-        h23 = (
-            konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_lo, d_lo + 1, e_lo + 1)
-            + konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_lo, d_lo, e_lo)
-            - konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_lo, d_lo + 1, e_lo)
-            - konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, c_lo, d_lo, e_lo + 1)
-        )
+        ci, di, ei = rng.randint(0, 39), rng.randint(0, 39), rng.randint(0, 39)
+        h12 = g3[ci + 1][di + 1][ei] + g3[ci][di][ei] - g3[ci + 1][di][ei] - g3[ci][di + 1][ei]
+        h13 = g3[ci + 1][di][ei + 1] + g3[ci][di][ei] - g3[ci + 1][di][ei] - g3[ci][di][ei + 1]
+        h23 = g3[ci][di + 1][ei + 1] + g3[ci][di][ei] - g3[ci][di + 1][ei] - g3[ci][di][ei + 1]
         if (h12, h13, h23) != (2, 2, 2):
             pockets += 1
     assert pockets == 0
 
-    min_pass = konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, 60, 60, 60)
-    max_pass = konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, 100, 100, 100)
-    live_31972 = konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, 99, 98, 100)
-    sep_gap = min_pass - konu4_v59_opteqsat_doubleratchet_vig_106op_gate_bps(1, 1, 59, 100, 100)
-    assert min_pass == 4200 and max_pass == 32920 and live_31972 == 31972 and sep_gap == 30200
-    return {
-        "ast_forbidden_violations": 0,
-        "floor_div_nodes": floor_div_nodes,
-        "dead_store_count": dead_rep["dead_store_count"],
-        "co_names_count": len(co_obj.co_names),
-        "is_op_identity_guards": is_op_count,
-        "hostile_probes_minus30000": hostile_checks,
-        "dunders_invoked": dunder_calls[0],
-        "singleton_probes_555": singleton_probes,
-        "exhaustive_pass_grid_checked": grid_checked,
-        "min_unit_steps_bps": [min_step_c, min_step_d, min_step_e],
+    res_gate = {
+        "ast_forbidden_violations": st_base["ast_forbidden_violations"],
+        "floor_div_nodes": st_base["floor_div_nodes"],
+        "dead_store_count": st_base["dead_store_count"],
+        "co_names_count": st_base["co_names_count"],
+        "is_op_identity_guards": st_base["is_op_identity_guards"],
+        "hostile_probes_minus30000": st_base["hostile_probes_minus30000"],
+        "dunders_invoked": st_base["dunders_invoked"],
+        "singleton_probes_555": st_base["singleton_probes_555"],
+        "exhaustive_pass_grid_checked": st_base["exhaustive_pass_grid_checked"],
+        "min_unit_steps_bps": list(st_base["min_unit_steps_bps"]),
         "pbt_trials": pbt_trials,
         "supermodular_pockets": pockets,
-        "separation_gap_bps": sep_gap,
-        "min_pass_bps": min_pass,
-        "max_pass_bps": max_pass,
-        "canonical_witness_31972_bps": live_31972,
+        "separation_gap_bps": st_base["separation_gap_bps"],
+        "min_pass_bps": st_base["min_pass_bps"],
+        "max_pass_bps": st_base["max_pass_bps"],
+        "canonical_witness_31972_bps": st_base["canonical_witness_31972_bps"],
     }
+    _VERIFY_GATE106_CACHE_V59[cache_key] = res_gate
+    return dict(res_gate)

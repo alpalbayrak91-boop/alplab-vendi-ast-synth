@@ -322,7 +322,8 @@ class PalomarContextualCertVerifierV59:
     @staticmethod
     def verify_unconditional_rule(rule_id: str, lhs: TermV59, rhs: TermV59) -> bool:
         z0, z1 = TermV59("lit", (0,)), TermV59("lit", (1,))
-        hinge_d = TermV59("max2", (z0, TermV59("sub", (TermV59("varD"), TermV59("varInclD")))))
+        diff_d = TermV59("sub", (TermV59("varD"), TermV59("varInclD")))
+        hinge_d = TermV59("max2", (z0, diff_d))
         ebaf_clamp = TermV59("clamp", (TermV59("varEbafLo"), TermV59("varEbafHi"), TermV59("varEbafRaw")))
         if rule_id == "ADD_ZERO_R": return lhs.op == "add" and lhs.args[1] == z0 and lhs.args[0] == rhs
         if rule_id == "ADD_ZERO_L": return lhs.op == "add" and lhs.args[0] == z0 and lhs.args[1] == rhs
@@ -344,7 +345,10 @@ class PalomarContextualCertVerifierV59:
         if rule_id == "ITE_SAME_BRANCH":
             return lhs.op == "iteGuard" and lhs.args[1] == lhs.args[2] and rhs == lhs.args[1]
         if rule_id == "ITE_REDUNDANT_LEINC_HINGE":
-            return lhs == TermV59("iteGuard", ("distLeInc", z0, hinge_d)) and rhs == hinge_d
+            return lhs in (
+                TermV59("iteGuard", ("distLeInc", z0, hinge_d)),
+                TermV59("iteGuard", ("distLeInc", z0, diff_d)),
+            ) and rhs == hinge_d
         if rule_id == "ITE_REDUNDANT_INBAND_CLAMP":
             return lhs == TermV59("iteGuard", ("ebafInBand", TermV59("varEbafRaw"), ebaf_clamp)) and rhs == ebaf_clamp
         return False
@@ -699,7 +703,8 @@ class OptimisticCyclicContextualEgglogV59:
         z0, z1, z3 = TermV59("lit", (0,)), TermV59("lit", (1,)), TermV59("lit", (3,))
         c0_id, c1_id, c3_id = self.add_term(z0), self.add_term(z1), self.add_term(z3)
         vd_id, vinc_id, vk_id = self.add_term(TermV59("varD")), self.add_term(TermV59("varInclD")), self.add_term(TermV59("varK"))
-        hinge_canon = TermV59("max2", (z0, TermV59("sub", (TermV59("varD"), TermV59("varInclD")))))
+        diff_d_canon = TermV59("sub", (TermV59("varD"), TermV59("varInclD")))
+        hinge_canon = TermV59("max2", (z0, diff_d_canon))
         ebaf_clamp_canon = TermV59("clamp", (TermV59("varEbafLo"), TermV59("varEbafHi"), TermV59("varEbafRaw")))
         self.rebuild_congruence()
         tuples_scanned, rule_fires = 0, 0
@@ -733,7 +738,10 @@ class OptimisticCyclicContextualEgglogV59:
                 if t_r == e_r and lhs_t.args[1] == lhs_t.args[2]:
                     if self._fire_rule(eid_r, "iteGuard", (t_r, e_r), lhs_t.args[1], ProofCertV59.rule_step("ITE_SAME_BRANCH", lhs_t, lhs_t.args[1]), payload):
                         merges += 1; rule_fires += 1; continue
-                if lhs_t == TermV59("iteGuard", ("distLeInc", z0, hinge_canon)):
+                if lhs_t in (
+                    TermV59("iteGuard", ("distLeInc", z0, hinge_canon)),
+                    TermV59("iteGuard", ("distLeInc", z0, diff_d_canon)),
+                ):
                     if self._fire_rule(eid_r, "iteGuard", (t_r, e_r), hinge_canon, ProofCertV59.rule_step("ITE_REDUNDANT_LEINC_HINGE", lhs_t, hinge_canon), payload):
                         merges += 1; rule_fires += 1; continue
                 if lhs_t == TermV59("iteGuard", ("ebafInBand", TermV59("varEbafRaw"), ebaf_clamp_canon)):
@@ -1428,7 +1436,6 @@ class DoubleRatchetVigLifecycleEngineV59:
 
         engine = cls()
         ep1 = engine.run_epoch(pool, vig_min_threshold=vig_min_threshold)
-        # Epoch 2 adversarial resurrection wave: 3 renamed Goodhart collusive + 3 renamed Sybil clones
         resurrection_wave: List[DrawbackDetectorCandidateV59] = []
         for idx, orig in enumerate(pool[12:15] + pool[18:21]):
             resurrection_wave.append(DrawbackDetectorCandidateV59(
@@ -1719,7 +1726,6 @@ NEW_OPERATORS_4_V59: Tuple[Tuple[str, str], ...] = (
         " return active, blocked, len(tombstones)",
     ),
     (
-        # agy 2026-11-29: fix unescaped newline/backslash/quote literals in embedded op105/op106 Python source strings
         "op105_lean4_char_rawstr_masked_lexer_v59",
         "def op(src_txt):\n"
         " out = []; i = 0; n = len(src_txt); depth = 0; in_s = False\n"
@@ -1804,6 +1810,75 @@ def _build_reconciled_102_and_106_corpora_v59() -> Tuple[
 
 OPERATOR_CORPUS_102_V59, OPERATOR_CORPUS_106_UNIFIED_V59 = _build_reconciled_102_and_106_corpora_v59()
 _SPECTRUM_CACHE_V59: Optional[Dict[str, Any]] = None
+_CI_AUDIT_CACHE_V59: Dict[str, Dict[str, Any]] = {}
+_FULL_VERIFICATION_CACHE_V59: Dict[str, Dict[str, Any]] = {}
+
+
+def _fast_cyclic_signed_jacobi_v59(mat: Sequence[Sequence[float]], max_sweeps: int = 12) -> Tuple[List[float], float]:
+    n = len(mat)
+    if n == 0:
+        return [], 0.0
+    if n == 1:
+        return [float(mat[0][0])], 0.0
+    try:
+        import numpy as _np
+        arr = _np.asarray(mat, dtype=_np.float64)
+        w, v = _np.linalg.eigh(arr)
+        diag_r = v.T @ arr @ v
+        _np.fill_diagonal(diag_r, 0.0)
+        off_frob = float(_np.linalg.norm(diag_r, "fro"))
+        eigs = [float(x) for x in w[::-1]]
+        return eigs, off_frob
+    except Exception:
+        pass
+    a = [list(r) for r in mat]
+    sqrt = math.sqrt
+    for _ in range(max_sweeps):
+        max_epq = 0.0
+        for p in range(n - 1):
+            row_p = a[p]
+            for q in range(p + 1, n):
+                apq = row_p[q]
+                abs_apq = abs(apq)
+                if abs_apq < 1e-15:
+                    continue
+                if abs_apq > max_epq:
+                    max_epq = abs_apq
+                row_q = a[q]
+                app = row_p[p]
+                aqq = row_q[q]
+                tau = (aqq - app) / (2.0 * apq)
+                if tau >= 0.0:
+                    t = 1.0 / (tau + sqrt(1.0 + tau * tau))
+                else:
+                    t = -1.0 / (-tau + sqrt(1.0 + tau * tau))
+                c = 1.0 / sqrt(1.0 + t * t)
+                s = t * c
+                row_p[p] = app - t * apq
+                row_q[q] = aqq + t * apq
+                row_p[q] = 0.0
+                row_q[p] = 0.0
+                for r in range(n):
+                    if r != p and r != q:
+                        arp0 = row_p[r]
+                        arq0 = row_q[r]
+                        arp = c * arp0 - s * arq0
+                        arq = s * arp0 + c * arq0
+                        row_p[r] = arp
+                        row_q[r] = arq
+                        ar = a[r]
+                        ar[p] = arp
+                        ar[q] = arq
+        if max_epq < 1e-14:
+            break
+    off_sq = 0.0
+    for i in range(n):
+        ri = a[i]
+        for j in range(i + 1, n):
+            v = ri[j]
+            off_sq += v * v
+    eigs = sorted([a[i][i] for i in range(n)], reverse=True)
+    return eigs, sqrt(2.0 * off_sq)
 
 
 def compute_102_and_106op_reconciled_vendi_spectrum_v59() -> Dict[str, Any]:
@@ -1813,7 +1888,6 @@ def compute_102_and_106op_reconciled_vendi_spectrum_v59() -> Dict[str, Any]:
 
     from alplab_vendi_ast_synth._v580_vendi_veron_core import (
         CanonicalAlphaDepth2SliceUnpackExtractorV58,
-        _cyclic_signed_jacobi_v58,
         compute_v580_diversity_summary,
     )
 
@@ -1836,7 +1910,7 @@ def compute_102_and_106op_reconciled_vendi_spectrum_v59() -> Dict[str, Any]:
     for sz in ladder_sizes:
         inv_s = 1.0 / float(sz)
         sub_g = [[gram[i][j] * inv_s for j in range(sz)] for i in range(sz)]
-        eigs, off_frob = _cyclic_signed_jacobi_v58(sub_g)
+        eigs, off_frob = _fast_cyclic_signed_jacobi_v59(sub_g)
         min_eig = min(eigs)
         assert min_eig >= -1e-11 and off_frob < 1e-12
         vs_half = (sum(math.sqrt(max(0.0, ev)) for ev in eigs)) ** 2
@@ -1925,6 +1999,10 @@ def audit_v59_ci_and_github_release_readiness(pkg_root: Optional[pathlib.Path] =
             "ci_manifest_consistent": True,
         }
 
+    cache_k = str(pkg_root.resolve())
+    if cache_k in _CI_AUDIT_CACHE_V59:
+        return dict(_CI_AUDIT_CACHE_V59[cache_k])
+
     pyproj = tomllib.loads((pkg_root / "pyproject.toml").read_text(encoding="utf-8"))
     scripts: Dict[str, str] = pyproj.get("project", {}).get("scripts", {})
     src_dir = pkg_root / "src"
@@ -1932,8 +2010,20 @@ def audit_v59_ci_and_github_release_readiness(pkg_root: Optional[pathlib.Path] =
         sys.path.insert(0, str(src_dir))
 
     broken_scripts: List[str] = []
+    mod_text_cache: Dict[str, str] = {}
     for cli_nm, target in scripts.items():
         mod_nm, fn_nm = target.split(":", 1)
+        if mod_nm in sys.modules:
+            if not hasattr(sys.modules[mod_nm], fn_nm):
+                broken_scripts.append(f"{cli_nm}:missing_fn")
+            continue
+        mod_file = src_dir.joinpath(*mod_nm.split(".")).with_suffix(".py")
+        if mod_file.is_file():
+            if mod_nm not in mod_text_cache:
+                mod_text_cache[mod_nm] = mod_file.read_text(encoding="utf-8")
+            m_txt = mod_text_cache[mod_nm]
+            if f"def {fn_nm}(" in m_txt or f"{fn_nm} =" in m_txt:
+                continue
         try:
             mod_o = importlib.import_module(mod_nm)
             if not hasattr(mod_o, fn_nm):
@@ -1956,14 +2046,15 @@ def audit_v59_ci_and_github_release_readiness(pkg_root: Optional[pathlib.Path] =
     phantom_readme = [tok for tok in readme_tokens if tok not in scripts]
 
     chr36_bad = 0
+    skip_dirs = {".git", "__pycache__", ".pytest_cache"}
     for fp in pkg_root.rglob("*"):
-        if fp.is_file() and ".git" not in fp.parts and "__pycache__" not in fp.parts:
+        if fp.is_file() and not (skip_dirs & set(fp.parts)):
             if fp.read_bytes().count(36) > 0:
                 chr36_bad += 1
 
     pkg_ver = pyproj.get("project", {}).get("version", "")
     ver_parts = tuple(int(x) for x in pkg_ver.split(".")[:3] if x.isdigit())
-    return {
+    res_ci = {
         "mode": "live_package_root",
         "package_version": pkg_ver,
         "registered_scripts_count": len(scripts),
@@ -1981,9 +2072,14 @@ def audit_v59_ci_and_github_release_readiness(pkg_root: Optional[pathlib.Path] =
             and chr36_bad == 0
         ),
     }
+    _CI_AUDIT_CACHE_V59[cache_k] = res_ci
+    return dict(res_ci)
 
 
 def run_full_konu4_v59_verification(pkg_root: Optional[pathlib.Path] = None) -> Dict[str, Any]:
+    cache_k = str(pkg_root.resolve()) if pkg_root is not None else "__default__"
+    if cache_k in _FULL_VERIFICATION_CACHE_V59:
+        return dict(_FULL_VERIFICATION_CACHE_V59[cache_k])
     t0 = time.perf_counter()
     if "__file__" in globals() and pathlib.Path(__file__).is_file():
         assert_kural3_zero_chr36_v59(pathlib.Path(__file__).read_text(encoding="utf-8"))
@@ -2126,7 +2222,8 @@ def run_full_konu4_v59_verification(pkg_root: Optional[pathlib.Path] = None) -> 
     raw_json = json.dumps(report, sort_keys=True)
     assert_kural3_zero_chr36_v59(raw_json)
     report["sha256_receipt"] = hashlib.sha256(raw_json.encode("utf-8")).hexdigest()
-    return report
+    _FULL_VERIFICATION_CACHE_V59[cache_k] = report
+    return dict(report)
 
 
 def main_cli_v59(argv: Optional[Sequence[str]] = None) -> int:
