@@ -18,7 +18,7 @@ Onceki denemelerde (`alplab_uygulama_takip_matrisi` icindeki `d1b9ecdad08211aa`,
 
 ## 2. Lean 4.36.0 (`--trust=0 -DwarningAsError=true`) Iskeletleri ve Teorem Dagilimi
 
-Uc dosya da dis kutuphane bagimliligi olmadan (`Pure-Init`) `lean --trust=0 -DwarningAsError=true` ile `exit_code=0` olarak derlenmis ve `#print axioms` ciktilari `artifacts/lean_compile.log` dosyasina kaydedilmistir. Toplam **24 evrensel/cebirsel teorem (`0 decide`, `0 sorry`)**, **9 acik etiketli sonlu tanik kontrolu (`[FINITE_DECIDE]`)** ve **10 acik `sorry` kaydi** bulunmaktadir:
+Uc dosya da dis kutuphane bagimliligi olmadan (`Pure-Init`) `lean --trust=0 -DwarningAsError=true` ile `exit_code=0` olarak derlenmis ve `#print axioms` ciktilari `artifacts/lean_compile.log` dosyasina kaydedilmistir. Toplam **25 evrensel/cebirsel teorem (`0 decide`, `0 sorry`)**, **9 acik etiketli sonlu tanik kontrolu (`[FINITE_DECIDE]`)** ve **10 acik `sorry` kaydi** bulunmaktadir:
 
 | Lean 4 Dosyasi | Derleme Durumu | Boyut (Bayt) | SHA-256 | Evrensel (`0 decide`) | Sonlu (`[FINITE_DECIDE]`) | `sorry` Sayisi |
 |---|---|---:|---|---:|---:|---:|
@@ -48,7 +48,7 @@ Tum dosyalar hem `konu4_strat_cffb6ab18b/` hem de `github/alplab-vendi-ast-synth
 | Goreli Dosya Yolu | Boyut (Bayt) | SHA-256 | Dogrulama Kapsami |
 |---|---:|---|---|
 | `artifacts/lean_compile.log` | 1833 | `f5a01dede004c6faf383b13be4707276e7d6ba148333b08fc998c1f0c4b3cf5e` | `lean --trust=0 -DwarningAsError=true` derleme ciktilari (`exit_code=0`) ve `#print axioms` dokumu |
-| `artifacts/unittest.log` | 1003 | `4f6d3f24c125243e34fd931b2081d059afd73aa1d6d889c4bfa9179027d80e30` | `python3 -m unittest discover` ciktisi (`5/5 OK`, `EXIT_CODE=0`) |
+| `artifacts/unittest.log` | 991 | `a88309992f1cd91c749002bdacddcc21bedb6a928147c9d693985ab82d1a66c8` | `python3 -m unittest discover` ciktisi (`5/5 OK`, `EXIT_CODE=0`) |
 | `artifacts/evidence_gate_report.json` | 8607 | `5443300558f963e7af65c0ea65a88cb5f2216e53287709a12086cc9e17660137` | `strat_cffb6ab18b_evidence_gate.py` tam JSON denetim ciktisi (`all_gate_checks_passed=true`) |
 | `zarankiewicz/witness_24x24_3plane.txt` | 600 | `9ee2b1b60c383f19d30e1a54feb019ee694b2b8c0bf57189846cd762c198450d` | `C_3 x Q_8` 3-duzlemli `24x24` `K_{3,3}`-serbest tanik matrisi (`240` bir, `[[24,40,16],[16,24,40],[40,16,24]]`) |
 | `zarankiewicz/witness_23x24_3plane.txt` | 575 | `3a6be9ad3ec7582e0ca494330fe9d2d040fe414c4d255848fec1eba4e19fa7f8` | `C_3 x Q_8` 3-duzlemli `23x24` `K_{3,3}`-serbest tanik matrisi (`230` bir, `[[24,40,16],[16,24,40],[35,14,21]]`) |
@@ -58,7 +58,7 @@ Tum dosyalar hem `konu4_strat_cffb6ab18b/` hem de `github/alplab-vendi-ast-synth
 | `artifacts/erdos272_cpsat_n3_to_n8.json` | 2479 | `853a07f94af05ab65a1b55fadc136defbb32b3f61503ea678297a39b4ff30481` | OR-Tools CP-SAT `OPTIMAL` cozumleri (`t(3..7) = [4,7,12,17,23]`, `t_ns(3..7) = [4,7,11,16,22]`) ve `N=8` (`30` kume) yildizli tanik |
 | `artifacts/erdos_gyarfas64_g8538_farkas_audit.json` | 1235 | `2877cd5f74a3e85320b19e128e61a8598eae745423257f41844528a857d2fd6d` | `G_8538` (`249 H_7 + 453 H_15`, `84,708` cevrimde `min_lift=65, viol=0`) ve saf tamsayi Farkas sertifikalari (`B_702 >= 7,986`, `S(31) >= 8,060`) |
 | `tools/strat_cffb6ab18b_evidence_gate.py` | 15920 | `f71ac28881ff7bcc1b3c0c561fc26c59cee19e2c0940b54f4dd4e6bbc61ae1e1` | Sifir ucuncu-taraf bagimlilikli denetim kapisi (`24` evrensel, `9` `[FINITE_DECIDE]`, `10` `sorry`) |
-| `tests/test_strat_cffb6ab18b_evidence_gate.py` | 4389 | `6fff0ca1179eca1efb8e347d6e3f5c731ae0a445c8682f79a031367c750e23b1` | `5/5` birim testi paketi (`undisclosed decide` yakalama testi dahil) |
+| `tests/test_strat_cffb6ab18b_evidence_gate.py` | 4389 | `3d3ff4350f06293ac9a81efd5d1b9bf625771ebd574e2c61edffe23a0bb0072c` | `5/5` birim testi paketi (`undisclosed decide` yakalama testi dahil) |
 
 ## 4. Zorunlu Denetim ve Devir Basliklari
 

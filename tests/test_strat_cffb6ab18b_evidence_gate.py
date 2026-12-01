@@ -37,7 +37,7 @@ class TestStratCffb6ab18bEvidenceGate(unittest.TestCase):
         total_universal = sum(len(s['universal_theorems']) for s in report['lean_skeletons'])
         total_decide = sum(len(s['finite_decide_theorems']) for s in report['lean_skeletons'])
         total_sorry = sum(len(s['sorry_inventory']) for s in report['lean_skeletons'])
-        self.assertEqual(total_universal, 24)
+        self.assertEqual(total_universal, 25)
         self.assertEqual(total_decide, 9)
         self.assertEqual(total_sorry, 10)
         for s in report['lean_skeletons']:
