@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "connection_helper": "tools.alplab_agy_tetikleyici.pg_baglan()",
+  "checked_at_utc": "2026-12-01T21:51:57.990441+00:00",
+  "duration_sec": 2.6532,
+  "database": "alplab",
+  "db_user": "alplab",
+  "server_ip": "172.18.0.2",
+  "server_port": 5432,
+  "server_version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "db_now_utc": "2026-12-01 21:51:55.360708+00",
+  "agy_cmd_row": {
+    "komut_id": "AGY-CMD-25B17F5095",
+    "durum": "TAMAMLANDI",
+    "kaynak": "fsporkulubu9@gmail.com",
+    "kullanilan_yuva": "tier2:claude-subscription:claude-opus-5-5",
+    "prompt_sha256": "1c012ea5e2c376602b0d8aabf47c5b6ce73779777403fdb1f750e6d6c0d25f17",
+    "created_at": "2026-12-01 16:09:35.692688+00",
+    "started_at": "2026-12-01 16:09:51.246426+00",
+    "completed_at": "2026-12-01 16:18:03.178239+00",
+    "notion_url": "https://app.notion.com/p/429ce2543cc5817b8694f3d36455dd69?pvs=204"
+  },
+  "ordu_task_row": {
+    "id": "fc25955f-288c-42c9-b1b7-745b18125830",
+    "paket_kodu": "KIMI-96CA4AB070",
+    "durum": "KONTROL_GEREKLI",
+    "baslik": "AGY-CMD-25B17F5095 tek-atım komutunu kanıtlı biçimde kapat",
+    "atanan_hesap": "mahmutmaho3169@gmail.com",
+    "started_at": "2026-12-01 21:10:37.293116+00"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "erdos_21_95992941_full": {
+    "exit_code": 1,
+    "verdict": {
+      "hukum": "KALDI",
+      "sinif": "YASAK",
+      "durum": "SORRY_VEYA_YASAKLI_TAKTIK",
+      "router_state": "HARD_HAZARD",
+      "cikis_kodu": 1,
+      "ilk_hata": "sorry"
+    }
+  },
+  "oqp_35_aa76f611_full": {
+    "exit_code": 1,
+    "verdict": {
+      "hukum": "KALDI",
+      "sinif": "YASAK",
+      "durum": "SORRY_VEYA_YASAKLI_TAKTIK",
+      "router_state": "HARD_HAZARD",
+      "cikis_kodu": 1,
+      "ilk_hata": "sorry"
+    }
+  },
+  "erdos_21_lower_sorry_free_slice": {
+    "exit_code": 1,
+    "verdict": {
+      "hukum": "KALDI",
+      "sinif": "ORTAM_IMPORT",
+      "durum": "MONOLITIK_IMPORT",
+      "router_state": "HARD_HAZARD",
+      "cikis_kodu": 1
+    }
+  }
+}

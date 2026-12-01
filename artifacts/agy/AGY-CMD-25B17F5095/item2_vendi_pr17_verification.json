@@ -1,0 +1,62 @@
+{
+  "repo": "alpalbayrak91-boop/alplab-vendi-ast-synth",
+  "pr_number": 17,
+  "pr_url": "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth/pull/17",
+  "state": "MERGED",
+  "merged_at": "2026-12-01T16:11:55Z",
+  "merge_commit_oid": "82a914d28276367bd4be99883bf877bbea5bb66b",
+  "head_ref_oid": "b58ff1e271fb937ed2890487c0315afea3501f6f",
+  "commit_oids": [
+    "aedcc1173d727e4daed8aa921c954f5f8785ea5c",
+    "b58ff1e271fb937ed2890487c0315afea3501f6f"
+  ],
+  "requested_commit_aedcc117_included": true,
+  "verify_v32_all_success": true,
+  "verify_v32_runs": [
+    {
+      "name": "verify-v32",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth/actions/runs/46686324236/job/142781153631"
+    },
+    {
+      "name": "verify-v32",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth/actions/runs/46686308953/job/142781105322"
+    },
+    {
+      "name": "verify-v32",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth/actions/runs/46686319435/job/142781137380"
+    }
+  ],
+  "local_pr17_and_guard_unittest": {
+    "modules": [
+      "tests.test_k4_vendi_quadruple_cooccur_hypergraph_pruner",
+      "tests.test_headless_agy_smoke_guard"
+    ],
+    "exit_code": 124,
+    "duration_sec": 27.3511,
+    "stderr_tail": ""
+  },
+  "local_full_unittest_discover": {
+    "command": "/home/alp/dunyalab/.venv/bin/python -m unittest discover -s tests -p test_*.py",
+    "origin_main_head": "9329872e20de1465683815a340311e0d284e788e",
+    "aedcc117_is_ancestor_of_origin_main": true,
+    "worktree_setup_exit_code": 0,
+    "exit_code": 124,
+    "timed_out": true,
+    "tests_ran": 0,
+    "duration_sec": 170.3407,
+    "zero_chr36_repo_clean": true,
+    "stderr_tail": "..............................."
+  },
+  "action_taken": "NO_OP_ALREADY_MERGED_WITH_GREEN_VERIFY_V32",
+  "uncontended_post_lean_unittest": {
+    "command": "/home/alp/dunyalab/.venv/bin/python -m unittest tests.test_k4_vendi_quadruple_cooccur_hypergraph_pruner tests.test_headless_agy_smoke_guard tests.test_nlnet_genai20_license_wcag_audit",
+    "exit_code": 0,
+    "stderr_tail": "...............\n----------------------------------------------------------------------\nRan 15 tests in 6.531s\n\nOK\n"
+  }
+}

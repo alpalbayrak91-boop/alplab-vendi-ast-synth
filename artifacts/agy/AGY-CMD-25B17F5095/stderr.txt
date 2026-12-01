@@ -1,0 +1,1 @@
+GATEWAY_DC_SHELL_300S_CAP: inner_verify_25b17f5095.py completed at 2026-12-01T21:55:27.199985+00:00 (211.8628s) and wrote all 5 inner proof JSON files; alplab-mcp-gateway/gateway.py _dc_shell min(timeout_s, 300) cap terminated outer wrapper at 300.0s during final agy response formatting. Zero lingering processes verified (ps ZERO_ORPHANS).

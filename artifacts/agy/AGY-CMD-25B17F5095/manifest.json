@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2.0",
+  "komut_id": "AGY-CMD-25B17F5095",
+  "paket_kodu": "KIMI-96CA4AB070",
+  "ordu_id": "fc25955f-288c-42c9-b1b7-745b18125830",
+  "hesap_id": "mahmutmaho3169@gmail.com",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "generated_at_utc": "2026-12-01T22:01:31.650209+00:00",
+  "maliyet_usd": "0.0000 USD",
+  "outer_exit_code": 124,
+  "inner_completed": true,
+  "started_at_utc": "2026-12-01T21:50:49.000000+00:00",
+  "completed_at_utc": "2026-12-01T21:55:49.000000+00:00",
+  "duration_sec": 300.0,
+  "files": [
+    {
+      "rel_name": "candidates/21_95992941.lean",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/candidates/21_95992941.lean",
+      "size_bytes": 258724,
+      "sha256": "d90d92fa9c96bee46d55868fafb23dec26de6d5831c3071c1499cea4c0685ad6",
+      "chr36_count": 72
+    },
+    {
+      "rel_name": "candidates/21_lower_slice.lean",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/candidates/21_lower_slice.lean",
+      "size_bytes": 26545,
+      "sha256": "da3ec4790a75a1d0fc6bbcf4ed83edf25d924992d8bed9011d35b45ff090e4dd",
+      "chr36_count": 8
+    },
+    {
+      "rel_name": "candidates/35_aa76f611.lean",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/candidates/35_aa76f611.lean",
+      "size_bytes": 109099,
+      "sha256": "1ed90a73f55d9e4e23eba3d5d12a1db06b740d571cab64176e4a620e4060fe42",
+      "chr36_count": 232
+    },
+    {
+      "rel_name": "execution_receipt.json",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/execution_receipt.json",
+      "size_bytes": 6472,
+      "sha256": "fc6178d8fc25eb561d25f33638e6c128552055ece1f704361b450ce975ff44d9",
+      "chr36_count": 0
+    },
+    {
+      "rel_name": "inner_summary.json",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/inner_summary.json",
+      "size_bytes": 965,
+      "sha256": "b70cfd8b67606b254ae9a8f4b1462354471698d8c53cb0d19c7a65d6d51bd9f5",
+      "chr36_count": 0
+    },
+    {
+      "rel_name": "inner_verify_25b17f5095.py",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/inner_verify_25b17f5095.py",
+      "size_bytes": 25182,
+      "sha256": "01974dcb30021f524010e096e282de4459127f10016135bfc0941f500f2ec754",
+      "chr36_count": 0
+    },
+    {
+      "rel_name": "item1_formal_conjectures_verification.json",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/item1_formal_conjectures_verification.json",
+      "size_bytes": 11022,
+      "sha256": "cb3b60e6c68c491fc1fdd550e5a456a842770a645bc8951e2948098961288c80",
+      "chr36_count": 0
+    },
+    {
+      "rel_name": "item2_vendi_pr17_verification.json",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/item2_vendi_pr17_verification.json",
+      "size_bytes": 2444,
+      "sha256": "39ae6782ba77763b2a17b234ae51d1f218b7f2b3644cb5145024c9808a3254af",
+      "chr36_count": 0
+    },
+    {
+      "rel_name": "kisa_denetim_ve_yeniden_uretim_raporu.md",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/kisa_denetim_ve_yeniden_uretim_raporu.md",
+      "size_bytes": 1575,
+      "sha256": "1d65cdd8b7e1d91abf85b22d463f04a0ff5c703b3b9197e0a7173c249d4f5a30",
+      "chr36_count": 0
+    },
+    {
+      "rel_name": "lean_kapisi_denetle_sonuclari.json",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/lean_kapisi_denetle_sonuclari.json",
+      "size_bytes": 749,
+      "sha256": "6450892cc1ccd8008b1e6d5bc9ec63a6abf6f10253f07b3d2f97cf99e1d1b06e",
+      "chr36_count": 0
+    },
+    {
+      "rel_name": "pg17_connection_proof.json",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/pg17_connection_proof.json",
+      "size_bytes": 1304,
+      "sha256": "78d55234f60268fcca524a01e525154518e8f5b2fa6a9497a01fc42a696685d3",
+      "chr36_count": 0
+    },
+    {
+      "rel_name": "prior_neon_aile3_receipt.json",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/prior_neon_aile3_receipt.json",
+      "size_bytes": 4046,
+      "sha256": "3fafc98f9716b117801692cbe37688622dc856a320f3e2a1ccf39a05ce7e3576",
+      "chr36_count": 0
+    },
+    {
+      "rel_name": "run_atomic_agy_25b17f5095.py",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/run_atomic_agy_25b17f5095.py",
+      "size_bytes": 13192,
+      "sha256": "816be2b650c80e5e5b40002877cf915447ddfa3f1449a096d4979be423131224",
+      "chr36_count": 0
+    },
+    {
+      "rel_name": "stderr.txt",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/stderr.txt",
+      "size_bytes": 342,
+      "sha256": "262de0f53dc4bb25eac58cf9c818f646cfcaaba9d90157ae01fef80f9934bab1",
+      "chr36_count": 0
+    },
+    {
+      "rel_name": "stdout.txt",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/stdout.txt",
+      "size_bytes": 913,
+      "sha256": "7ad4c9c0f581864a9a8c2f78beb8e30ea00f069b6a0308176ea29c11f342562f",
+      "chr36_count": 0
+    },
+    {
+      "rel_name": "SHA256SUMS.txt",
+      "path": "artifacts/agy/AGY-CMD-25B17F5095/SHA256SUMS.txt",
+      "size_bytes": 1408,
+      "sha256": "7c5a6dba81972804a6142e55bad420c1dbc80ad4bccb835cc0004b043c81c22e",
+      "chr36_count": 0
+    }
+  ]
+}

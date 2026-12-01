@@ -1,0 +1,214 @@
+{
+  "repo": "alpalbayrak91-boop/formal-conjectures",
+  "branches_checked": [
+    {
+      "branch": "pr/erdos-21-v19-n4-six-to-eight",
+      "commit": "95992941f6535501358aca9e0af26bc5a3ce09c4",
+      "file": "FormalConjectures/ErdosProblems/21.lean",
+      "structural_audit": {
+        "line_count": 4850,
+        "size_bytes": 258724,
+        "sha256": "d90d92fa9c96bee46d55868fafb23dec26de6d5831c3071c1499cea4c0685ad6",
+        "exceeds_fc_50_line_proof_policy": true,
+        "sorry_line_numbers": [
+          556,
+          596,
+          601
+        ],
+        "sorry_count": 3,
+        "sorry_stub_declarations": [
+          "erdos_21",
+          "erdos_21.variants.three_n",
+          "erdos_21.variants.small_values"
+        ],
+        "transitive_sorry_contaminated_solved_theorems": [
+          "L560: erdos_21.variants.lower -> calls sorry stub ['erdos_21']",
+          "L607: erdos_21.variants.f_one -> calls sorry stub ['erdos_21']",
+          "L630: erdos_21.variants.f_two -> calls sorry stub ['erdos_21']",
+          "L664: erdos_21.variants.f_three -> calls sorry stub ['erdos_21']",
+          "L994: erdos_21.variants.f_four -> calls sorry stub ['erdos_21']",
+          "L1173: erdos_21.variants.f_five_le -> calls sorry stub ['erdos_21']",
+          "L1292: erdos_21.variants.f_five_ge_twelve -> calls sorry stub ['erdos_21']",
+          "L1698: erdos_21.variants.f1_f2_f3 -> calls sorry stub ['erdos_21']",
+          "L1703: erdos_21.variants.small_values_bounds -> calls sorry stub ['erdos_21']"
+        ],
+        "transitive_sorry_contaminated_count": 9,
+        "missing_category_ams_decl_count": 41,
+        "missing_category_ams_sample": [
+          "L2175: theorem card_twelve_five_deg4_hits_all {F : Finset (Finset ℕ)}",
+          "L2210: theorem card_twelve_five_deg4_ge_five {F : Finset (Finset ℕ)}",
+          "L2223: theorem erdosLovasz_five_pair_avoid_ge_five {F : Finset (Finset ℕ)}",
+          "L2257: theorem erdosLovasz_five_triple_avoid_ge_three {F : Finset (Finset ℕ)}",
+          "L2297: theorem card_twelve_five_v19_tightened_bounds {F : Finset (Finset ℕ)}",
+          "L2317: theorem card_twelve_five_edge_deg2_le_one {F : Finset (Finset ℕ)}",
+          "L2354: theorem card_twelve_five_deg2_le_six {F : Finset (Finset ℕ)}",
+          "L2383: theorem card_twelve_five_v19_structural_reduction {F : Finset (Finset ℕ)}",
+          "L2476: theorem card_twelve_five_local_excess_identity {F : Finset (Finset ℕ)}",
+          "L2530: theorem card_twelve_five_deg2_edge_deg4_bounds {F : Finset (Finset ℕ)}",
+          "L2543: theorem card_twelve_five_deg2_edges_card_eq_two_mul {F : Finset (Finset ℕ)}",
+          "L2604: theorem card_twelve_five_linear_edges_lower_bound {F : Finset (Finset ℕ)}",
+          "L2653: theorem card_twelve_five_v19_extremal_profile_constraints {F : Finset (Finset ℕ)",
+          "L2690: theorem erdosLovasz_five_finset_triple_avoid_ge_three {F : Finset (Finset ℕ)}",
+          "L2721: private lemma sum_card_inter_erase_eq {F : Finset (Finset ℕ)} {A : Finset ℕ} (hA"
+        ]
+      },
+      "lean_kapisi_verdict": {
+        "hukum": "KALDI",
+        "sinif": "YASAK",
+        "durum": "SORRY_VEYA_YASAKLI_TAKTIK",
+        "router_state": "HARD_HAZARD",
+        "cikis_kodu": 1,
+        "ilk_hata": "sorry"
+      },
+      "fc_trust0_ci_linter": {
+        "label": "ErdosProblems/21.lean@95992941[L1..L105+untagged_L2175_probe]",
+        "file": "/tmp/fc_ci_probe_25b17f5095_bhjz9itd/ErdosProblems_21_untagged_probe.lean",
+        "sha256": "16d21ae7ab9f1e0fe1f0e765a2ad8b83701999adcb7dfb8001be608d937e42df",
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 37.2239,
+        "missing_ams_errors": 1,
+        "missing_category_errors": 1,
+        "other_error_lines": 1,
+        "total_diagnostic_lines": 5,
+        "diagnostics_head_25": [
+          "/tmp/fc_ci_probe_25b17f5095_bhjz9itd/ErdosProblems_21_untagged_probe.lean:105:22: error: unexpected token '/--'; expected 'lemma'",
+          "/tmp/fc_ci_probe_25b17f5095_bhjz9itd/ErdosProblems_21_untagged_probe.lean:106:0: error: Missing AMS attribute.",
+          "Note: This linter can be disabled with `set_option linter.style.ams_attribute false`",
+          "/tmp/fc_ci_probe_25b17f5095_bhjz9itd/ErdosProblems_21_untagged_probe.lean:106:0: error: Missing problem category attribute",
+          "Note: This linter can be disabled with `set_option linter.style.category_attribute false`"
+        ],
+        "diagnostics_tail_15": [
+          "/tmp/fc_ci_probe_25b17f5095_bhjz9itd/ErdosProblems_21_untagged_probe.lean:105:22: error: unexpected token '/--'; expected 'lemma'",
+          "/tmp/fc_ci_probe_25b17f5095_bhjz9itd/ErdosProblems_21_untagged_probe.lean:106:0: error: Missing AMS attribute.",
+          "Note: This linter can be disabled with `set_option linter.style.ams_attribute false`",
+          "/tmp/fc_ci_probe_25b17f5095_bhjz9itd/ErdosProblems_21_untagged_probe.lean:106:0: error: Missing problem category attribute",
+          "Note: This linter can be disabled with `set_option linter.style.category_attribute false`"
+        ]
+      },
+      "prior_referee_report": "/home/alp/workspace/agent-hub/projects/audits/hakem_erdos_21_95992941_KIMI-D44C27D863.md (REQUEST_CHANGES)",
+      "upstream_pr_eligible": false,
+      "rejection_reasons": [
+        "tools/alplab_lean_kapisi.py denetle returns KALDI/YASAK/SORRY_VEYA_YASAKLI_TAKTIK (3 open-conjecture sorry lines remain; sorry-free slice hits MONOLITIK_IMPORT on FormalConjecturesUtil)",
+        "Violates google-deepmind/formal-conjectures CONTRIBUTING.md:64-68 (4850 lines vs 25-50 line proof limit; requires external repo + Palomar formal_proof link)",
+        "41 declarations missing @[category] and AMS attributes under lakefile.toml CI linter (live Lean 4.33.1 --trust=0 exit_code=1 verified without timeout)"
+      ]
+    },
+    {
+      "branch": "pr/oqp-35-seven-qubit-ame-nogo",
+      "commit": "aa76f6119c7ef332d8cee70cc85a962ea6106d27",
+      "file": "FormalConjectures/OpenQuantumProblems/35.lean",
+      "structural_audit": {
+        "line_count": 2198,
+        "size_bytes": 109099,
+        "sha256": "1ed90a73f55d9e4e23eba3d5d12a1db06b740d571cab64176e4a620e4060fe42",
+        "exceeds_fc_50_line_proof_policy": true,
+        "sorry_line_numbers": [
+          2006,
+          2017,
+          2031,
+          2053,
+          2059,
+          2065,
+          2078,
+          2093,
+          2099,
+          2105,
+          2111,
+          2129,
+          2140,
+          2146,
+          2160,
+          2174,
+          2180,
+          2186,
+          2190,
+          2196
+        ],
+        "sorry_count": 20,
+        "sorry_stub_declarations": [
+          "ame_7_2_not_exists",
+          "ame_7_exists_iff",
+          "ame_4_6_exists",
+          "ame_8_4_open",
+          "ame_8_6_open",
+          "ame_8_10_open",
+          "ame_9_6_open",
+          "ame_9_10_open",
+          "ame_10_6_open",
+          "ame_10_10_open",
+          "ame_11_3_open",
+          "ame_11_4_open",
+          "ame_11_5_open",
+          "ame_11_6_open",
+          "ame_11_10_open",
+          "ame_12_5_open",
+          "ame_12_6_open",
+          "ame_12_10_open",
+          "oqp_35"
+        ],
+        "transitive_sorry_contaminated_solved_theorems": [
+          "L1999: ame_4_2_not_exists -> calls sorry stub ['ame_7_2_not_exists']",
+          "L2023: ame_4_3_exists -> calls sorry stub ['ame_4_6_exists']",
+          "L2038: ame_7_6_open -> calls sorry stub ['ame_7_exists_iff']",
+          "L2045: ame_7_10_open -> calls sorry stub ['ame_7_exists_iff', 'ame_8_4_open']"
+        ],
+        "transitive_sorry_contaminated_count": 4,
+        "missing_category_ams_decl_count": 57,
+        "missing_category_ams_sample": [
+          "L109: lemma mkStateVector_apply {n d : ℕ} (ψ : Config n d → ℂ) (x : Config n d) :",
+          "L154: lemma permuteState_apply {n d : ℕ} (π : Equiv.Perm (Fin n)) (ψ : StateVector n d",
+          "L189: lemma combineFirst_leftIndex {n d m : ℕ} (hm : m ≤ n)",
+          "L196: lemma combineFirst_rightIndex {n d m : ℕ} (hm : m ≤ n)",
+          "L265: lemma card_config (m d : ℕ) : Fintype.card (Config m d) = d ^ m := by",
+          "L318: lemma diagonalState_apply {n d : ℕ} (x : Config n d) :",
+          "L720: lemma ofZMod_toZMod {d : ℕ} [NeZero d] (a : Fin d) : ofZMod (toZMod a) = a := by",
+          "L724: lemma toZMod_ofZMod {d : ℕ} [NeZero d] (z : ZMod d) : toZMod (ofZMod (d := d) z)",
+          "L727: lemma toZMod_injective {d : ℕ} [NeZero d] : Function.Injective (@toZMod d) := by",
+          "L734: lemma two_mul_invTwo {d : ℕ} (hodd : Odd d) : (2 : ZMod d) * invTwo d = 1 := by",
+          "L768: lemma mdsCoord_eq_iff_mdsSolve {d : ℕ} (hodd : Odd d) {i j : Fin 4} (hij : i ≠ j",
+          "L827: lemma isMdsConfig_iff_exists_ab {d : ℕ} [NeZero d] (x : Config 4 d) :",
+          "L839: lemma isMdsConfig_iff_mdsConfig {d : ℕ} [NeZero d] (x : Config 4 d) :",
+          "L851: lemma mdsConfig_injective {d : ℕ} [NeZero d] : Function.Injective (@mdsConfig d ",
+          "L863: lemma mdsState_isNormalized {d : ℕ} [NeZero d] (hd : 1 ≤ d) :"
+        ]
+      },
+      "lean_kapisi_verdict": {
+        "hukum": "KALDI",
+        "sinif": "YASAK",
+        "durum": "SORRY_VEYA_YASAKLI_TAKTIK",
+        "router_state": "HARD_HAZARD",
+        "cikis_kodu": 1,
+        "ilk_hata": "sorry"
+      },
+      "fc_trust0_ci_linter": {
+        "label": "OpenQuantumProblems/35.lean@aa76f611[L1..L743]",
+        "file": "/tmp/fc_ci_probe_25b17f5095_bhjz9itd/OpenQuantumProblems_35_prefix743.lean",
+        "sha256": "088de96dca96bacbcfe6dbc34e70acd5e66015681ad49d2059e4397e651b4024",
+        "exit_code": 124,
+        "timed_out": true,
+        "duration_sec": 66.8072,
+        "missing_ams_errors": 0,
+        "missing_category_errors": 0,
+        "other_error_lines": 0,
+        "total_diagnostic_lines": 0,
+        "diagnostics_head_25": [],
+        "diagnostics_tail_15": []
+      },
+      "upstream_pr_eligible": false,
+      "rejection_reasons": [
+        "tools/alplab_lean_kapisi.py denetle returns KALDI/YASAK/SORRY_VEYA_YASAKLI_TAKTIK (20 direct sorry lines including L2006 ame_7_2_not_exists, L2017 ame_7_exists_iff, L2031 ame_4_6_exists)",
+        "Transitive sorryAx contamination: 4 theorems marked @[category research solved] invoke sorry-stub ame_7_exists_iff",
+        "Violates google-deepmind/formal-conjectures CONTRIBUTING.md:64-68 (2198 lines vs 25-50 line proof limit)",
+        "57 theorem/lemma declarations lack @[category] and AMS attributes under lakefile.toml CI linter (live Lean 4.33.1 --trust=0 L1..L743 prefix exit_code=1 verified without timeout)"
+      ]
+    }
+  ],
+  "referee_models_completed": [
+    "aile3/gemini-4-neon-high (2026-12-01T20:41:01Z)",
+    "aile2/gemini-4-carbon-high (mahmutmaho3169 authoritative run)"
+  ],
+  "dual_referee_approved": false,
+  "dual_referee_verdict": "REJECT_UPSTREAM_PR_BOTH_CARBON_AND_NEON_CONCUR",
+  "upstream_pr_package_prepared": false
+}
