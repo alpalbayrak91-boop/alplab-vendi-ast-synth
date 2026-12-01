@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "alplab-vendi-ast-synth"
-version = "6.8.0"
+version = "7.1.0"
 description = "Zero-dependency EvoMem-GabaReplay AST Co-Evolution, Exact-Rational Hash-Consed DAG EqSat, Leave-One-Out VAS_2 Sybil Gate, OASIS SARIF v2.1.0 Verifier, and Pure-Init Lean 4.36.0 Soundness Suite."
 readme = "README.md"
 requires-python = ">=3.10"
