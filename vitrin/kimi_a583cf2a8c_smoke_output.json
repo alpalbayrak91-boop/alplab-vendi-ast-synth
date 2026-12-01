@@ -1,0 +1,30 @@
+{
+  "is_id": "IS-AWEBGEM-AFE1BE",
+  "yarim_kirik_item_hash": "dd0d02e536bd1433",
+  "paket_kodu": "KIMI-A583CF2A8C",
+  "operator_id": "OP-K4-HEADLESS-AGY-AST-GUARD-SMOKE-20261201",
+  "started_at_utc": "2026-12-01T17:25:20.344395+00:00",
+  "completed_at_utc": "2026-12-01T17:25:21.030211+00:00",
+  "wait_ms_before_async": 10000,
+  "timeout_ceiling_sec": 420,
+  "ast_guard_vendi_gate": {
+    "operator_id": "OP-K4-HEADLESS-AGY-AST-GUARD-SMOKE-20261201",
+    "incumbent_guards": 2,
+    "admissible_count": 3,
+    "rejected_guard_drop_count": 1,
+    "selected_count": 3,
+    "selected_guard_counts": [
+      2,
+      2,
+      2
+    ],
+    "vendi_score_vs1": 2.774378,
+    "all_selected_preserve_guards": true
+  },
+  "pg17_probe": {
+    "reachable": true,
+    "db": "alplab",
+    "matched_item_rows": 1
+  },
+  "exit_code": 0
+}
