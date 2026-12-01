@@ -1,0 +1,281 @@
+{
+  "coupled_diamond_suite": {
+    "instance_count": 10,
+    "beam_width": 4,
+    "vendi_strict_wins_over_greedy": 10,
+    "vendi_exact_opt_hits": 10,
+    "mean_greedy_cl_vs1": 1.1021469870336278,
+    "mean_vendi_cl_vs1": 4.0,
+    "total_greedy_dag_cost": 430.0,
+    "total_vendi_dag_cost": 255.0,
+    "rows": [
+      {
+        "instance": "coupled_bus_0",
+        "tree_dag_cost": 25.0,
+        "greedy_beam_dag_cost": 25.0,
+        "vendi_beam_dag_cost": 16.5,
+        "exact_opt_dag_cost": 16.5,
+        "greedy_max_vs1": 1.154534,
+        "vendi_max_vs1": 4.0
+      },
+      {
+        "instance": "coupled_bus_1",
+        "tree_dag_cost": 29.0,
+        "greedy_beam_dag_cost": 29.0,
+        "vendi_beam_dag_cost": 18.5,
+        "exact_opt_dag_cost": 18.5,
+        "greedy_max_vs1": 1.135338,
+        "vendi_max_vs1": 4.0
+      },
+      {
+        "instance": "coupled_bus_2",
+        "tree_dag_cost": 33.0,
+        "greedy_beam_dag_cost": 33.0,
+        "vendi_beam_dag_cost": 20.5,
+        "exact_opt_dag_cost": 20.5,
+        "greedy_max_vs1": 1.120684,
+        "vendi_max_vs1": 4.0
+      },
+      {
+        "instance": "coupled_bus_3",
+        "tree_dag_cost": 37.0,
+        "greedy_beam_dag_cost": 37.0,
+        "vendi_beam_dag_cost": 22.5,
+        "exact_opt_dag_cost": 22.5,
+        "greedy_max_vs1": 1.109099,
+        "vendi_max_vs1": 4.0
+      },
+      {
+        "instance": "coupled_bus_4",
+        "tree_dag_cost": 41.0,
+        "greedy_beam_dag_cost": 41.0,
+        "vendi_beam_dag_cost": 24.5,
+        "exact_opt_dag_cost": 24.5,
+        "greedy_max_vs1": 1.099692,
+        "vendi_max_vs1": 4.0
+      },
+      {
+        "instance": "coupled_bus_5",
+        "tree_dag_cost": 45.0,
+        "greedy_beam_dag_cost": 45.0,
+        "vendi_beam_dag_cost": 26.5,
+        "exact_opt_dag_cost": 26.5,
+        "greedy_max_vs1": 1.091889,
+        "vendi_max_vs1": 4.0
+      },
+      {
+        "instance": "coupled_bus_6",
+        "tree_dag_cost": 49.0,
+        "greedy_beam_dag_cost": 49.0,
+        "vendi_beam_dag_cost": 28.5,
+        "exact_opt_dag_cost": 28.5,
+        "greedy_max_vs1": 1.085302,
+        "vendi_max_vs1": 4.0
+      },
+      {
+        "instance": "coupled_bus_7",
+        "tree_dag_cost": 53.0,
+        "greedy_beam_dag_cost": 53.0,
+        "vendi_beam_dag_cost": 30.5,
+        "exact_opt_dag_cost": 30.5,
+        "greedy_max_vs1": 1.079663,
+        "vendi_max_vs1": 4.0
+      },
+      {
+        "instance": "coupled_bus_8",
+        "tree_dag_cost": 57.0,
+        "greedy_beam_dag_cost": 57.0,
+        "vendi_beam_dag_cost": 32.5,
+        "exact_opt_dag_cost": 32.5,
+        "greedy_max_vs1": 1.074775,
+        "vendi_max_vs1": 4.0
+      },
+      {
+        "instance": "coupled_bus_9",
+        "tree_dag_cost": 61.0,
+        "greedy_beam_dag_cost": 61.0,
+        "vendi_beam_dag_cost": 34.5,
+        "exact_opt_dag_cost": 34.5,
+        "greedy_max_vs1": 1.070495,
+        "vendi_max_vs1": 4.0
+      }
+    ]
+  },
+  "nonmonotone_eqsat_suite": {
+    "task_count": 8,
+    "beam_width": 6,
+    "waves": 5,
+    "greedy_opt_hits": 2,
+    "random_opt_hits": 1,
+    "vendi_opt_hits": 4,
+    "total_greedy_dag_cost": 97,
+    "total_random_dag_cost": 93,
+    "total_vendi_dag_cost": 86,
+    "mean_greedy_vs1": 1.935777125,
+    "mean_vendi_vs1": 4.618243625,
+    "rows": [
+      {
+        "task": "diff_sq_cancel",
+        "initial_dag_cost": 15,
+        "ref_opt_dag_cost": 8,
+        "greedy_dag_cost": 13,
+        "random_dag_cost": 10,
+        "vendi_dag_cost": 8,
+        "greedy_mean_vs1": 1.603993,
+        "vendi_mean_vs1": 4.784326
+      },
+      {
+        "task": "diff_sq_nested_cse",
+        "initial_dag_cost": 17,
+        "ref_opt_dag_cost": 10,
+        "greedy_dag_cost": 15,
+        "random_dag_cost": 15,
+        "vendi_dag_cost": 10,
+        "greedy_mean_vs1": 1.663933,
+        "vendi_mean_vs1": 4.791794
+      },
+      {
+        "task": "rover_shift_factor",
+        "initial_dag_cost": 14,
+        "ref_opt_dag_cost": 9,
+        "greedy_dag_cost": 12,
+        "random_dag_cost": 12,
+        "vendi_dag_cost": 12,
+        "greedy_mean_vs1": 2.177307,
+        "vendi_mean_vs1": 4.605168
+      },
+      {
+        "task": "bool_complement_absorb",
+        "initial_dag_cost": 14,
+        "ref_opt_dag_cost": 7,
+        "greedy_dag_cost": 12,
+        "random_dag_cost": 12,
+        "vendi_dag_cost": 11,
+        "greedy_mean_vs1": 2.049304,
+        "vendi_mean_vs1": 4.778485
+      },
+      {
+        "task": "dist_cancel_bridge",
+        "initial_dag_cost": 15,
+        "ref_opt_dag_cost": 13,
+        "greedy_dag_cost": 13,
+        "random_dag_cost": 13,
+        "vendi_dag_cost": 13,
+        "greedy_mean_vs1": 2.24627,
+        "vendi_mean_vs1": 4.328087
+      },
+      {
+        "task": "double_diff_sq",
+        "initial_dag_cost": 15,
+        "ref_opt_dag_cost": 8,
+        "greedy_dag_cost": 13,
+        "random_dag_cost": 10,
+        "vendi_dag_cost": 8,
+        "greedy_mean_vs1": 1.603993,
+        "vendi_mean_vs1": 4.784326
+      },
+      {
+        "task": "rover_fir_tap_merge",
+        "initial_dag_cost": 12,
+        "ref_opt_dag_cost": 9,
+        "greedy_dag_cost": 10,
+        "random_dag_cost": 10,
+        "vendi_dag_cost": 10,
+        "greedy_mean_vs1": 1.798253,
+        "vendi_mean_vs1": 4.930319
+      },
+      {
+        "task": "bool_nested_consensus",
+        "initial_dag_cost": 16,
+        "ref_opt_dag_cost": 9,
+        "greedy_dag_cost": 9,
+        "random_dag_cost": 11,
+        "vendi_dag_cost": 14,
+        "greedy_mean_vs1": 2.343164,
+        "vendi_mean_vs1": 3.943444
+      }
+    ]
+  },
+  "extraction_gym_real_suite": {
+    "evaluated_count": 7,
+    "rows": [
+      {
+        "dataset": "egg/math_simplify_factor.json",
+        "node_count": 142,
+        "eclass_count": 20,
+        "tree_unshared_cost": 7.0,
+        "tree_dag_cost": 6.0,
+        "greedy_beam_dag_cost": 5.0,
+        "vendi_beam_dag_cost": 5.0,
+        "greedy_max_vs1": 2.293983,
+        "vendi_max_vs1": 3.032061
+      },
+      {
+        "dataset": "egg/diff_power_simple.json",
+        "node_count": 80,
+        "eclass_count": 19,
+        "tree_unshared_cost": 5.0,
+        "tree_dag_cost": 4.0,
+        "greedy_beam_dag_cost": 4.0,
+        "vendi_beam_dag_cost": 4.0,
+        "greedy_max_vs1": 2.204856,
+        "vendi_max_vs1": 2.714523
+      },
+      {
+        "dataset": "egg/lambda_compose.json",
+        "node_count": 78,
+        "eclass_count": 31,
+        "tree_unshared_cost": 6.0,
+        "tree_dag_cost": 5.0,
+        "greedy_beam_dag_cost": 5.0,
+        "vendi_beam_dag_cost": 5.0,
+        "greedy_max_vs1": 2.0,
+        "vendi_max_vs1": 2.536875
+      },
+      {
+        "dataset": "egg/lambda_if.json",
+        "node_count": 42,
+        "eclass_count": 15,
+        "tree_unshared_cost": 1.0,
+        "tree_dag_cost": 1.0,
+        "greedy_beam_dag_cost": 1.0,
+        "vendi_beam_dag_cost": 1.0,
+        "greedy_max_vs1": 2.86243,
+        "vendi_max_vs1": 2.86243
+      },
+      {
+        "dataset": "egg/math_powers.json",
+        "node_count": 21,
+        "eclass_count": 9,
+        "tree_unshared_cost": 5.0,
+        "tree_dag_cost": 5.0,
+        "greedy_beam_dag_cost": 5.0,
+        "vendi_beam_dag_cost": 5.0,
+        "greedy_max_vs1": 1.547223,
+        "vendi_max_vs1": 1.547223
+      },
+      {
+        "dataset": "egg/math_simplify_add.json",
+        "node_count": 36,
+        "eclass_count": 9,
+        "tree_unshared_cost": 3.0,
+        "tree_dag_cost": 3.0,
+        "greedy_beam_dag_cost": 3.0,
+        "vendi_beam_dag_cost": 3.0,
+        "greedy_max_vs1": 2.49431,
+        "vendi_max_vs1": 3.278459
+      },
+      {
+        "dataset": "rover/box_filter_3iteration_egraph.json",
+        "node_count": 2369,
+        "eclass_count": 666,
+        "tree_unshared_cost": 1918.0,
+        "tree_dag_cost": 1701.0,
+        "greedy_beam_dag_cost": 1701.0,
+        "vendi_beam_dag_cost": 1701.0,
+        "greedy_max_vs1": 3.054253,
+        "vendi_max_vs1": 3.894447
+      }
+    ]
+  }
+}
