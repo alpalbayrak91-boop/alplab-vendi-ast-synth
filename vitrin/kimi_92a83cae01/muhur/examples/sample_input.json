@@ -1,0 +1,41 @@
+{
+  "is_id": "IS-KONU4-MUHUR-MERKLE-JCS-20261201",
+  "ledger_batch_id": "BATCH-ARGE-B2B-20261201-01",
+  "currency": "USD",
+  "organization": "AlpLab Sistem Dogrulama",
+  "records": [
+    {
+      "record_id": "REC-ARGE-001",
+      "category": "AR-GE",
+      "counterparty": "Kuzey Fotonik Sistemler A.S.",
+      "description": "Optik sensor kalibrasyon ve JCS telemetri dogrulama paketi",
+      "amount": 14500,
+      "tax_amount": 0,
+      "currency": "USD",
+      "settled_ratio": 1,
+      "timestamp_utc": "2026-12-01T09:00:00Z"
+    },
+    {
+      "record_id": "REC-B2B-002",
+      "category": "B2B-LISANS",
+      "counterparty": "Meridyen Bulut Altyapi Ltd.",
+      "description": "Kurumsal RFC 6962 denetim izi motoru yillik aboneligi",
+      "amount": 8750.5,
+      "tax_amount": 1575.09,
+      "currency": "USD",
+      "settled_ratio": 1,
+      "timestamp_utc": "2026-12-01T10:30:00Z"
+    },
+    {
+      "record_id": "REC-ARGE-003",
+      "category": "AR-GE",
+      "counterparty": "Anadolu Hesaplamali Mekanik Lab",
+      "description": "Deterministik AST yapisal parmak izi test veri kumesi",
+      "amount": 4200.25,
+      "tax_amount": 0,
+      "currency": "USD",
+      "settled_ratio": 0.5,
+      "timestamp_utc": "2026-12-01T11:45:00Z"
+    }
+  ]
+}

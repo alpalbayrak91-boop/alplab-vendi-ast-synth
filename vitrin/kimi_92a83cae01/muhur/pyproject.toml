@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muhur"
+version = "1.0.0"
+description = "KONU-4 Deterministik JCS (RFC 8785), Alan-Ayrimli Merkle Agaci (RFC 6962) ve Python AST Yapisal Parmak Izi Muhurleme Modulu"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "AlpLab Konu-4"}
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0"
+]
+
+[project.scripts]
+muhur = "muhur.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

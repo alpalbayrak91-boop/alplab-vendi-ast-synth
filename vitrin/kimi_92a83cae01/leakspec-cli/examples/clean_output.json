@@ -1,0 +1,14 @@
+{
+  "is_id": "IS-KONU4-LEAKSPEC-CLI-AST-TEMPORAL-20261201",
+  "tool": "leakspec-cli",
+  "version": "0.1.0",
+  "status": "CLEAN",
+  "exit_code": 0,
+  "dataset_path": "examples/clean_dataset.json",
+  "pipeline_path": "examples/clean_pipeline.py",
+  "embargo_sec": 3600,
+  "violated_rules": [],
+  "finding_count": 0,
+  "findings": [],
+  "summary": "CLEAN: 0 leakage findings detected across dataset and pipeline checks."
+}

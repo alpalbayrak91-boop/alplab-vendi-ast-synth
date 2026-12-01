@@ -1,0 +1,40 @@
+{
+  "is_id": "IS-KONU4-TASTETWIN-VENDI-ALLERGEN-20261201",
+  "module": "tastetwin",
+  "python_version": "3.11.2",
+  "cli_e2e_verification": {
+    "command": "python3 src/tastetwin_cli.py run --input examples/sample_input.json --output examples/sample_output.json",
+    "exit_code": 0,
+    "stdout": "[IS-KONU4-TASTETWIN-VENDI-ALLERGEN-20261201] status=ok slate=3 vendi_q2=1.6531 lift=+0.6526",
+    "sample_metrics": {
+      "slate_size": 3,
+      "vendi_q1": 1.89308,
+      "vendi_q2": 1.653062,
+      "baseline_vendi_q1": 1.002261,
+      "baseline_vendi_q2": 1.000459,
+      "vendi_q1_lift": 0.890819,
+      "vendi_q2_lift": 0.652602,
+      "mean_twin_score": 0.975463,
+      "baseline_mean_twin_score": 0.999368
+    },
+    "allergen_zero_leakage_verified": true
+  },
+  "pytest_run": {
+    "command": "PYTHONPATH=src pytest -v",
+    "exit_code": 0,
+    "output": "============================= test session starts ==============================\nplatform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3\ncachedir: /tmp/pt_tt\nrootdir: /home/alp/workspace/agent-hub/projects/konu4_kimi_92a83cae01/tastetwin, configfile: pyproject.toml, testpaths: tests\nplugins: platformdirs-4.14.5, anyio-4.16.0\ncollecting ... collected 10 items\n\ntests/test_tastetwin.py::test_end_to_end_sample_execution_matches_artifact PASSED [ 10%]\ntests/test_tastetwin.py::test_14bit_eu1169_allergen_zero_leakage_guarantee PASSED [ 20%]\ntests/test_tastetwin.py::test_usd_budget_upper_bound_enforcement PASSED  [ 30%]\ntests/test_tastetwin.py::test_vendi_identical_clones_equal_one PASSED    [ 40%]\ntests/test_tastetwin.py::test_vendi_orthogonal_and_diverse_candidates_exceed_one PASSED [ 50%]\ntests/test_tastetwin.py::test_vendi_selector_outperforms_baseline_cosine_ranking PASSED [ 60%]\ntests/test_tastetwin.py::test_incumbent_seed_preservation_and_unsafe_rejection PASSED [ 70%]\ntests/test_tastetwin.py::test_cli_valid_execution_returns_exit_code_zero PASSED [ 80%]\ntests/test_tastetwin.py::test_cli_invalid_schema_and_bad_inputs_return_exit_code_two PASSED [ 90%]\ntests/test_tastetwin.py::test_zero_forbidden_ascii_36_across_entire_project PASSED [100%]\n\n============================== 10 passed in 2.53s ==============================\n"
+  },
+  "chr36_total_count": 0,
+  "file_sha256": {
+    "README.md": "77685907af974a2b3f3a4a0f070ff7a704f07f9d569608375faf0fe782f30f98",
+    "examples/sample_input.json": "be05d0867d000ba64c3f7e294c829192457a8fad8f34a444bf1541ecf9c2e30b",
+    "examples/sample_output.json": "ab8b6c5c71821f271db842fa554aae26e48b103c7e5357d5ab25dda731010e26",
+    "pyproject.toml": "0d67b12022a0d6e5e0b715da3972dc61c5f09f700b8f5bf9c334146f7ca656f7",
+    "requirements.txt": "6d04f426d68b0d1a1c77f89abf311ce3dedc212b2aa86bbd09975d06e62c1e2d",
+    "src/tastetwin/__init__.py": "31e2c9771ab796a586b6c1a0a5fcf813732364ac9a4ceb80d2ff25b9fe55d5e2",
+    "src/tastetwin/cli.py": "e108e5649fe352aa70bc0a7bf2898e2ae81a7fdb863efcd14b6182b42ee8edb4",
+    "src/tastetwin/engine.py": "669954e90bb7819ffa82c0d9391d6e46036fd6e5bd67d30e674cd043b471da3a",
+    "src/tastetwin_cli.py": "dc1a95b1bbeefeaa62fe83830db261b35bad5d0c9c7a3c36af620415243d7959",
+    "tests/test_tastetwin.py": "bd032b3ea0bab553d76934937aab50f165853a24a88596210dc9299622c900b9"
+  }
+}

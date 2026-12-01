@@ -1,0 +1,185 @@
+{
+  "user_id": "guest_sensory_profile_01",
+  "sensory_vector": [
+    0.15,
+    0.45,
+    0.55,
+    0.2,
+    0.9,
+    0.75
+  ],
+  "allergen_mask": 144,
+  "max_budget_usd": 24.0,
+  "slate_size": 3,
+  "diversity_weight": 0.45,
+  "candidates": [
+    {
+      "item_id": "dish_miso_black_cod",
+      "name": "Saikyo Miso Glazed Black Cod",
+      "cuisine": "japanese",
+      "sensory_vector": [
+        0.18,
+        0.42,
+        0.54,
+        0.18,
+        0.92,
+        0.76
+      ],
+      "texture_vector": [
+        0.2,
+        0.85,
+        0.8,
+        0.3
+      ],
+      "allergen_mask": 40,
+      "price_usd": 22.5
+    },
+    {
+      "item_id": "dish_miso_halibut_clone_a",
+      "name": "White Miso Broiled Halibut",
+      "cuisine": "japanese",
+      "sensory_vector": [
+        0.17,
+        0.43,
+        0.55,
+        0.19,
+        0.91,
+        0.75
+      ],
+      "texture_vector": [
+        0.22,
+        0.84,
+        0.79,
+        0.31
+      ],
+      "allergen_mask": 40,
+      "price_usd": 23.0
+    },
+    {
+      "item_id": "dish_miso_sablefish_clone_b",
+      "name": "Sweet Miso Roasted Sablefish",
+      "cuisine": "japanese",
+      "sensory_vector": [
+        0.19,
+        0.41,
+        0.53,
+        0.18,
+        0.9,
+        0.74
+      ],
+      "texture_vector": [
+        0.21,
+        0.86,
+        0.81,
+        0.29
+      ],
+      "allergen_mask": 40,
+      "price_usd": 23.5
+    },
+    {
+      "item_id": "dish_yuzu_sea_bass_ceviche",
+      "name": "Crispy Shallot Yuzu Sea Bass Ceviche",
+      "cuisine": "nikkei",
+      "sensory_vector": [
+        0.1,
+        0.82,
+        0.48,
+        0.32,
+        0.68,
+        0.84
+      ],
+      "texture_vector": [
+        0.9,
+        0.15,
+        0.1,
+        0.95
+      ],
+      "allergen_mask": 8,
+      "price_usd": 19.5
+    },
+    {
+      "item_id": "dish_charred_maitake_polenta",
+      "name": "Charred Maitake & Smoked Herb Polenta",
+      "cuisine": "mediterranean",
+      "sensory_vector": [
+        0.12,
+        0.22,
+        0.68,
+        0.15,
+        0.88,
+        0.62
+      ],
+      "texture_vector": [
+        0.45,
+        0.75,
+        0.9,
+        0.15
+      ],
+      "allergen_mask": 64,
+      "price_usd": 18.0
+    },
+    {
+      "item_id": "dish_peanut_satay_skewers",
+      "name": "Roasted Peanut & Galangal Chicken Satay",
+      "cuisine": "southeast_asian",
+      "sensory_vector": [
+        0.16,
+        0.44,
+        0.56,
+        0.22,
+        0.89,
+        0.76
+      ],
+      "texture_vector": [
+        0.65,
+        0.55,
+        0.85,
+        0.25
+      ],
+      "allergen_mask": 48,
+      "price_usd": 16.5
+    },
+    {
+      "item_id": "dish_walnut_pesto_tagliolini",
+      "name": "Toasted Walnut & Aged Pecorino Tagliolini",
+      "cuisine": "italian",
+      "sensory_vector": [
+        0.14,
+        0.3,
+        0.6,
+        0.12,
+        0.84,
+        0.7
+      ],
+      "texture_vector": [
+        0.35,
+        0.7,
+        0.85,
+        0.2
+      ],
+      "allergen_mask": 197,
+      "price_usd": 21.0
+    },
+    {
+      "item_id": "dish_aged_wagyu_truffle_jus",
+      "name": "A5 Wagyu Striploin with Black Truffle Jus",
+      "cuisine": "modern_steakhouse",
+      "sensory_vector": [
+        0.15,
+        0.4,
+        0.58,
+        0.18,
+        0.94,
+        0.78
+      ],
+      "texture_vector": [
+        0.4,
+        0.9,
+        0.92,
+        0.15
+      ],
+      "allergen_mask": 0,
+      "price_usd": 42.0
+    }
+  ]
+}

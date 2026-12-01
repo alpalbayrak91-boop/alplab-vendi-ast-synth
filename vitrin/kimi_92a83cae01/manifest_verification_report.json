@@ -1,0 +1,40 @@
+{
+  "mode": "verify",
+  "status": "VERIFIED",
+  "is_id": "IS-KONU4-UNIFIED-MANIFEST-VERIFIER-20261201",
+  "manifest_file": "manifest.json",
+  "verified_artifacts": 37,
+  "chr36_occurrences": 0,
+  "vendi_q1": 1.936973,
+  "vendi_q2": 1.5716,
+  "pytest_results": {
+    "muhur": {
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "tastetwin": {
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "leakspec-cli": {
+      "exit_code": 0,
+      "status": "PASS"
+    }
+  },
+  "cli_results": {
+    "muhur": {
+      "seal_exit_code": 0,
+      "verify_exit_code": 0,
+      "tamper_exit_code": 2
+    },
+    "tastetwin": {
+      "run_exit_code": 0,
+      "invalid_input_exit_code": 2
+    },
+    "leakspec-cli": {
+      "clean_exit_code": 0,
+      "leaky_exit_code": 2,
+      "missing_exit_code": 3
+    }
+  }
+}

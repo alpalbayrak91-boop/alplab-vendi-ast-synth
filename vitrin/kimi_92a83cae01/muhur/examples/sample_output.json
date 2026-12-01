@@ -1,0 +1,90 @@
+{
+  "ast_structural_sha256": "380d0978607fc0b0c7e6057fc43d9ee02c522cc7c1539841dea7105bf1e95db4",
+  "bundle_sha256": "65021549b65ef64747a27b1061953bed4eda360418331717b6ba1447a3f26648",
+  "bundle_type": "batch",
+  "entries": [
+    {
+      "canonical_jcs_sha256": "a00e49d28817e9e672db147aac457d86510aab41b5dbbdc3926b8ac054708beb",
+      "inclusion_proof": [
+        {
+          "hash": "726008096f9bbff4e0d5bc045ffcef598143078198ad5fc0a4e88df9e29137f1",
+          "position": "right"
+        },
+        {
+          "hash": "f3442a7d4906b4e0fe24214f8d212642ca39e9975b3f34d6c6f45a5c823a7927",
+          "position": "right"
+        }
+      ],
+      "leaf_hash": "338231bf18811f60f2c10dd7e98e621b9d8fce56db790a2802e5c6a53c2c8006",
+      "leaf_index": 0,
+      "record": {
+        "amount": 14500,
+        "category": "AR-GE",
+        "counterparty": "Kuzey Fotonik Sistemler A.S.",
+        "currency": "USD",
+        "description": "Optik sensor kalibrasyon ve JCS telemetri dogrulama paketi",
+        "record_id": "REC-ARGE-001",
+        "settled_ratio": 1,
+        "tax_amount": 0,
+        "timestamp_utc": "2026-12-01T09:00:00Z"
+      }
+    },
+    {
+      "canonical_jcs_sha256": "4ba3fe045088624afb815ac76a23079c90f3098ad92636ac332bb97ebb409e7f",
+      "inclusion_proof": [
+        {
+          "hash": "338231bf18811f60f2c10dd7e98e621b9d8fce56db790a2802e5c6a53c2c8006",
+          "position": "left"
+        },
+        {
+          "hash": "f3442a7d4906b4e0fe24214f8d212642ca39e9975b3f34d6c6f45a5c823a7927",
+          "position": "right"
+        }
+      ],
+      "leaf_hash": "726008096f9bbff4e0d5bc045ffcef598143078198ad5fc0a4e88df9e29137f1",
+      "leaf_index": 1,
+      "record": {
+        "amount": 8750.5,
+        "category": "B2B-LISANS",
+        "counterparty": "Meridyen Bulut Altyapi Ltd.",
+        "currency": "USD",
+        "description": "Kurumsal RFC 6962 denetim izi motoru yillik aboneligi",
+        "record_id": "REC-B2B-002",
+        "settled_ratio": 1,
+        "tax_amount": 1575.09,
+        "timestamp_utc": "2026-12-01T10:30:00Z"
+      }
+    },
+    {
+      "canonical_jcs_sha256": "5d0a752804a27a2c97c20766839c01d7609f6966a07f3ddeee7d5998eb00473c",
+      "inclusion_proof": [
+        {
+          "hash": "97cd60e52dcbee20f361772be6f784828fa08c3f732b010d861d95998f1577bf",
+          "position": "left"
+        }
+      ],
+      "leaf_hash": "f3442a7d4906b4e0fe24214f8d212642ca39e9975b3f34d6c6f45a5c823a7927",
+      "leaf_index": 2,
+      "record": {
+        "amount": 4200.25,
+        "category": "AR-GE",
+        "counterparty": "Anadolu Hesaplamali Mekanik Lab",
+        "currency": "USD",
+        "description": "Deterministik AST yapisal parmak izi test veri kumesi",
+        "record_id": "REC-ARGE-003",
+        "settled_ratio": 0.5,
+        "tax_amount": 0,
+        "timestamp_utc": "2026-12-01T11:45:00Z"
+      }
+    }
+  ],
+  "is_id": "IS-KONU4-MUHUR-MERKLE-JCS-20261201",
+  "merkle_root": "83e9e3faafa022564ca4eeeccd59049d4ec46da96ea16706c6161d9403e41c35",
+  "metadata": {
+    "currency": "USD",
+    "ledger_batch_id": "BATCH-ARGE-B2B-20261201-01",
+    "organization": "AlpLab Sistem Dogrulama"
+  },
+  "schema_version": "muhur.v1",
+  "tree_size": 3
+}

@@ -1,0 +1,91 @@
+{
+  "is_id": "IS-KONU4-LEAKSPEC-CLI-AST-TEMPORAL-20261201",
+  "tool": "leakspec-cli",
+  "version": "0.1.0",
+  "status": "LEAK_DETECTED",
+  "exit_code": 2,
+  "dataset_path": "examples/leaky_dataset.json",
+  "pipeline_path": "examples/leaky_pipeline.py",
+  "embargo_sec": 3600,
+  "violated_rules": [
+    "LS-AST-001",
+    "LS-SPLIT-001",
+    "LS-TARGET-001",
+    "LS-TIME-001"
+  ],
+  "finding_count": 5,
+  "findings": [
+    {
+      "rule_id": "LS-SPLIT-001",
+      "severity": "error",
+      "message": "Exact train/test record ID intersection detected for 1 ID(s): ['tx-5002']",
+      "location": "examples/leaky_dataset.json",
+      "line": null,
+      "details": {
+        "kind": "id_intersection",
+        "overlapping_ids": [
+          "tx-5002"
+        ]
+      }
+    },
+    {
+      "rule_id": "LS-TIME-001",
+      "severity": "error",
+      "message": "Non-monotonic timestamp in 'train' split at indices 0->1 (id='tx-5001' ts=1730003600.0 > id='tx-5002' ts=1730001800.0).",
+      "location": "examples/leaky_dataset.json",
+      "line": null,
+      "details": {
+        "kind": "monotonicity_violation",
+        "split": "train",
+        "prev_index": 0,
+        "curr_index": 1,
+        "prev_id": "tx-5001",
+        "curr_id": "tx-5002",
+        "prev_timestamp": 1730003600.0,
+        "curr_timestamp": 1730001800.0
+      }
+    },
+    {
+      "rule_id": "LS-TIME-001",
+      "severity": "error",
+      "message": "Temporal embargo gap violated: min_test_ts (1730010900.0) - max_train_ts (1730010000.0) = 900.0s < required embargo_sec (3600s).",
+      "location": "examples/leaky_dataset.json",
+      "line": null,
+      "details": {
+        "kind": "embargo_violation",
+        "max_train_ts": 1730010000.0,
+        "min_test_ts": 1730010900.0,
+        "observed_gap_sec": 900.0,
+        "required_embargo_sec": 3600
+      }
+    },
+    {
+      "rule_id": "LS-TARGET-001",
+      "severity": "error",
+      "message": "Feature column 'post_settlement_flag' is an exact copy of target column 'target'.",
+      "location": "examples/leaky_dataset.json",
+      "line": null,
+      "details": {
+        "feature": "post_settlement_flag",
+        "kind": "exact_target_copy",
+        "abs_pearson_r": 1.0
+      }
+    },
+    {
+      "rule_id": "LS-AST-001",
+      "severity": "error",
+      "message": "AST scope 'run_leaky_pipeline': 'fit_transform' called at line 30 before 'train_test_split' at line 31 (pre-split preprocessing leakage).",
+      "location": "examples/leaky_pipeline.py",
+      "line": 30,
+      "details": {
+        "kind": "fit_before_train_test_split",
+        "scope": "run_leaky_pipeline",
+        "method": "fit_transform",
+        "fit_line": 30,
+        "split_line": 31,
+        "argument": "X"
+      }
+    }
+  ],
+  "summary": "LEAK_DETECTED: 5 finding(s) across rule(s) LS-AST-001, LS-SPLIT-001, LS-TARGET-001, LS-TIME-001."
+}

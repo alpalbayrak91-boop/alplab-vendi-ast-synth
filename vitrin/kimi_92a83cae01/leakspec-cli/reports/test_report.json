@@ -1,0 +1,43 @@
+{
+  "is_id": "IS-KONU4-LEAKSPEC-CLI-AST-TEMPORAL-20261201",
+  "module": "leakspec-cli",
+  "python_version": "3.11.2",
+  "cli_invocations": {
+    "clean_case": {
+      "exit_code": 0,
+      "status": "CLEAN"
+    },
+    "leaky_case": {
+      "exit_code": 2,
+      "status": "LEAK_DETECTED",
+      "stderr": "[leakspec-cli] status=LEAK_DETECTED exit_code=2 violated_rules=LS-AST-001,LS-SPLIT-001,LS-TARGET-001,LS-TIME-001\n  - [LS-SPLIT-001] (examples/leaky_dataset.json) Exact train/test record ID intersection detected for 1 ID(s): ['tx-5002']\n  - [LS-TIME-001] (examples/leaky_dataset.json) Non-monotonic timestamp in 'train' split at indices 0->1 (id='tx-5001' ts=1730003600.0 > id='tx-5002' ts=1730001800.0).\n  - [LS-TIME-001] (examples/leaky_dataset.json) Temporal embargo gap violated: min_test_ts (1730010900.0) - max_train_ts (1730010000.0) = 900.0s < required embargo_sec (3600s).\n  - [LS-TARGET-001] (examples/leaky_dataset.json) Feature column 'post_settlement_flag' is an exact copy of target column 'target'.\n  - [LS-AST-001] (examples/leaky_pipeline.py:30) AST scope 'run_leaky_pipeline': 'fit_transform' called at line 30 before 'train_test_split' at line 31 (pre-split preprocessing leakage)."
+    },
+    "input_error_case": {
+      "exit_code": 3,
+      "status": "INPUT_ERROR",
+      "stderr": "[leakspec-cli] status=INPUT_ERROR exit_code=3: Dataset file does not exist: examples/missing_dataset.json"
+    }
+  },
+  "pytest_run": {
+    "command": "PYTHONPATH=src pytest -v",
+    "exit_code": 0,
+    "output": "============================= test session starts ==============================\nplatform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3\ncachedir: /tmp/pt_ls\nrootdir: /home/alp/workspace/agent-hub/projects/konu4_kimi_92a83cae01/leakspec-cli, configfile: pyproject.toml, testpaths: tests\nplugins: platformdirs-4.14.5, anyio-4.16.0\ncollecting ... collected 9 items\n\ntests/test_leakspec_cli.py::test_clean_cli_invocation_returns_zero PASSED [ 11%]\ntests/test_leakspec_cli.py::test_leaky_cli_catches_all_four_rules PASSED [ 22%]\ntests/test_leakspec_cli.py::test_rule_ls_split_001_simhash_near_duplicate_isolated PASSED [ 33%]\ntests/test_leakspec_cli.py::test_rule_ls_time_001_embargo_and_negative_bool_index_guard PASSED [ 44%]\ntests/test_leakspec_cli.py::test_rule_ls_target_001_linear_and_label_leakage PASSED [ 55%]\ntests/test_leakspec_cli.py::test_rule_ls_ast_001_pre_split_and_test_fit_variants PASSED [ 66%]\ntests/test_leakspec_cli.py::test_missing_file_corrupt_json_and_bad_schema_return_exit_3 PASSED [ 77%]\ntests/test_leakspec_cli.py::test_sarif_v2_1_0_output_validation PASSED   [ 88%]\ntests/test_leakspec_cli.py::test_zero_dollar_character_across_entire_repository PASSED [100%]\n\n============================== 9 passed in 2.51s ===============================\n"
+  },
+  "chr36_total_count": 0,
+  "file_sha256": {
+    "README.md": "9339dc4cbfc86cca62a8f64f094b61bf74198ff2ee1452cc259a9bb936dbfb41",
+    "examples/clean_dataset.json": "b111e5b70f31bc68b5d59d77528e5df501bbdd56243822ff3e05c38ca351aa91",
+    "examples/clean_output.json": "e81168ea5fa784f492034d03dba140acbcf852c703e8185de76bd62b9b99daa7",
+    "examples/clean_pipeline.py": "67f4dab2a15902ffdfd9992c3a7721c499dbf62fe140db2a95bd19ed40ae734b",
+    "examples/leaky_dataset.json": "9a0f2df274934f619c0fde20fbfe2c2aba5014ad087efeb376afd2aefc5c2196",
+    "examples/leaky_output.json": "f27a5136c5128dea0d2bd560a66f24c9ae3cc8b025169aec04d7b41898ca6adb",
+    "examples/leaky_pipeline.py": "9b20c2a6bdce750d27011b1f6aabacb08cae31e22a508a9bfad1af2ae4b49dc0",
+    "pyproject.toml": "e3e27d8d375da09fbc7a9358440ee5b29cdaa6e0248bf831568c52081ad5955f",
+    "requirements.txt": "5b49270ddf945ae086dbe082903120016d71df0dc50f58907c43e7e5149aafdc",
+    "src/leakspec_cli/__init__.py": "b8fb92dcb2fa87af3c6d7cac5de14e36146e33f9f2473e6a526452de21bee933",
+    "src/leakspec_cli/auditor.py": "c0ad6aa62e12ee536fb6de5411a56a3b9272a3f8cf2faa8115a48b35a3b7316b",
+    "src/leakspec_cli/cli.py": "5310635fb8b62f6e47675198b0fb36c4892801b6a7d0a28f93704148c17d31b3",
+    "src/leakspec_runner.py": "2cdb65a4bb54144c76e571d6a6aa5eba76f59c262b319b333c779939c5bff5f4",
+    "tests/test_leakspec_cli.py": "44fdfb09af457d43d65cdc1df15db963e56d18241e5a6e188aa3a45435d9d4c8"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id_field": "id",
+  "timestamp_field": "timestamp",
+  "target_field": "target",
+  "feature_fields": [
+    "amount_usd",
+    "tx_count_24h",
+    "device_trust",
+    "account_age_days",
+    "channel",
+    "region_code"
+  ],
+  "train": [
+    {
+      "id": "tx-1001",
+      "timestamp": 1730000000,
+      "amount_usd": 42.5,
+      "tx_count_24h": 1,
+      "device_trust": 0.94,
+      "account_age_days": 410,
+      "channel": "web_portal",
+      "region_code": "TR-06",
+      "target": 0
+    },
+    {
+      "id": "tx-1002",
+      "timestamp": 1730001800,
+      "amount_usd": 890.0,
+      "tx_count_24h": 9,
+      "device_trust": 0.21,
+      "account_age_days": 12,
+      "channel": "mobile_ios",
+      "region_code": "TR-34",
+      "target": 1
+    },
+    {
+      "id": "tx-1003",
+      "timestamp": 1730003600,
+      "amount_usd": 135.75,
+      "tx_count_24h": 3,
+      "device_trust": 0.78,
+      "account_age_days": 195,
+      "channel": "mobile_android",
+      "region_code": "TR-35",
+      "target": 0
+    },
+    {
+      "id": "tx-1004",
+      "timestamp": 1730005400,
+      "amount_usd": 610.2,
+      "tx_count_24h": 2,
+      "device_trust": 0.83,
+      "account_age_days": 620,
+      "channel": "pos_chip",
+      "region_code": "TR-16",
+      "target": 0
+    },
+    {
+      "id": "tx-1005",
+      "timestamp": 1730007200,
+      "amount_usd": 1420.9,
+      "tx_count_24h": 14,
+      "device_trust": 0.15,
+      "account_age_days": 5,
+      "channel": "api_gateway",
+      "region_code": "TR-07",
+      "target": 1
+    }
+  ],
+  "test": [
+    {
+      "id": "tx-2001",
+      "timestamp": 1730014400,
+      "amount_usd": 78.3,
+      "tx_count_24h": 2,
+      "device_trust": 0.91,
+      "account_age_days": 530,
+      "channel": "pos_contactless",
+      "region_code": "TR-41",
+      "target": 0
+    },
+    {
+      "id": "tx-2002",
+      "timestamp": 1730016200,
+      "amount_usd": 1950.4,
+      "tx_count_24h": 11,
+      "device_trust": 0.18,
+      "account_age_days": 8,
+      "channel": "tor_exit_browser",
+      "region_code": "TR-01",
+      "target": 1
+    },
+    {
+      "id": "tx-2003",
+      "timestamp": 1730018000,
+      "amount_usd": 310.0,
+      "tx_count_24h": 6,
+      "device_trust": 0.62,
+      "account_age_days": 90,
+      "channel": "kiosk_terminal",
+      "region_code": "TR-42",
+      "target": 0
+    }
+  ]
+}

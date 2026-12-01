@@ -1,0 +1,350 @@
+{
+  "schema_version": "konu4.unified_manifest.v1",
+  "is_id": "IS-KONU4-UNIFIED-MANIFEST-VERIFIER-20261201",
+  "suite_root": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01",
+  "module_names": [
+    "muhur",
+    "tastetwin",
+    "leakspec-cli"
+  ],
+  "unique_module_is_ids": [
+    "IS-KONU4-MUHUR-MERKLE-JCS-20261201",
+    "IS-KONU4-TASTETWIN-VENDI-ALLERGEN-20261201",
+    "IS-KONU4-LEAKSPEC-CLI-AST-TEMPORAL-20261201"
+  ],
+  "chr36_constraint": {
+    "forbidden_codepoint": 36,
+    "total_occurrences": 0,
+    "compliant": true
+  },
+  "konu4_ast_wl_vendi": {
+    "module_order": [
+      "muhur",
+      "tastetwin",
+      "leakspec-cli"
+    ],
+    "pruned_scaffold_types": [
+      "Load",
+      "Module",
+      "Store",
+      "arg"
+    ],
+    "nan_and_bool_guard_active": true,
+    "ast_stats": {
+      "muhur": {
+        "core_ast_path": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/core.py",
+        "raw_ast_node_count": 3575,
+        "pruned_scaffold_count": 1130,
+        "retained_ast_node_count": 2445,
+        "remaining_scaffold_count": 0,
+        "wl1_unique_features": 251,
+        "wl2_unique_features": 385
+      },
+      "tastetwin": {
+        "core_ast_path": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/engine.py",
+        "raw_ast_node_count": 4767,
+        "pruned_scaffold_count": 1588,
+        "retained_ast_node_count": 3179,
+        "remaining_scaffold_count": 0,
+        "wl1_unique_features": 277,
+        "wl2_unique_features": 425
+      },
+      "leakspec-cli": {
+        "core_ast_path": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/auditor.py",
+        "raw_ast_node_count": 6147,
+        "pruned_scaffold_count": 2080,
+        "retained_ast_node_count": 4067,
+        "remaining_scaffold_count": 0,
+        "wl1_unique_features": 394,
+        "wl2_unique_features": 605
+      }
+    },
+    "wl1_gram_matrix": [
+      [
+        1.0,
+        0.80018888,
+        0.77523684
+      ],
+      [
+        0.80018888,
+        1.0,
+        0.89657732
+      ],
+      [
+        0.77523684,
+        0.89657732,
+        1.0
+      ]
+    ],
+    "wl2_gram_matrix": [
+      [
+        1.0,
+        0.76986351,
+        0.75212027
+      ],
+      [
+        0.76986351,
+        1.0,
+        0.89496303
+      ],
+      [
+        0.75212027,
+        0.89496303,
+        1.0
+      ]
+    ],
+    "schur_hadamard_kernel": [
+      [
+        1.0,
+        0.61603622,
+        0.58307134
+      ],
+      [
+        0.61603622,
+        1.0,
+        0.80240355
+      ],
+      [
+        0.58307134,
+        0.80240355,
+        1.0
+      ]
+    ],
+    "vendi_q1": 1.936973,
+    "vendi_q2": 1.5716
+  },
+  "modules": {
+    "muhur": {
+      "module_name": "muhur",
+      "is_id": "IS-KONU4-MUHUR-MERKLE-JCS-20261201",
+      "module_dir": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur",
+      "paths": {
+        "pyproject_toml": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/pyproject.toml",
+        "requirements_txt": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/requirements.txt",
+        "readme_md": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/README.md",
+        "entrypoint_executable": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur_cli.py",
+        "core_ast_file": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/core.py",
+        "executables": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/cli.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur_cli.py"
+        ],
+        "example_inputs": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/examples/sample_input.json"
+        ],
+        "example_outputs": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/examples/sample_output.json"
+        ],
+        "test_files": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/tests/test_muhur.py"
+        ],
+        "test_reports": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/reports/test_report.json"
+        ],
+        "all_artifacts": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/README.md",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/examples/sample_input.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/examples/sample_output.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/pyproject.toml",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/reports/test_report.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/requirements.txt",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/__init__.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/cli.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/core.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur_cli.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/tests/test_muhur.py"
+        ]
+      },
+      "executable_sha256": {
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/cli.py": "9630399e741faf93b18769bd4fc5311f98bdab3b9d40c8c2d962a8b9c7fcb11f",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur_cli.py": "51d070c3dbae0c98fcf7623fd5db86f525f1dcbd68e38cb2c2bc940d5d02da33"
+      },
+      "artifact_sha256": {
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/README.md": "e9b1d5436a39d8afde9ed13f21809079472521eac580d4d5525ca5267fa2ea24",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/examples/sample_input.json": "5b75a13e2a6cb6a8e980e875401d0ba7ac9098ee8ffc12807e4a0e329b089543",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/examples/sample_output.json": "73a861954224bc5c676a015e6ed289646b1f879a8c37a784b31a2c726b2a4424",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/pyproject.toml": "6db67d7bc30f0ba640912d2e5581977a0ded1800ec891f2b76d8f29b0ed48ff1",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/reports/test_report.json": "7441e2f18a8b0945f8af96a3be3f686f485b0235ecf5fcc794c064162957c056",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/requirements.txt": "121ae8609acc1a3235b1056574b175193705693fd0530c4e7393450d07f6dcaf",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/__init__.py": "1d91f9684e99017efa05b023d2ab739967074fc734b4b0f2026414b8e5f58416",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/cli.py": "9630399e741faf93b18769bd4fc5311f98bdab3b9d40c8c2d962a8b9c7fcb11f",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/core.py": "258fe1ab5e56fe305ba83a9d895a1d6bff78b87cf1e2f84fe10d77b5eec2319a",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur_cli.py": "51d070c3dbae0c98fcf7623fd5db86f525f1dcbd68e38cb2c2bc940d5d02da33",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/tests/test_muhur.py": "3db1f25bd9db18bae0611afcde5007fd80fee385e1a4515a51b783962aba3c6a"
+      },
+      "artifact_count": 11,
+      "chr36_count": 0
+    },
+    "tastetwin": {
+      "module_name": "tastetwin",
+      "is_id": "IS-KONU4-TASTETWIN-VENDI-ALLERGEN-20261201",
+      "module_dir": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin",
+      "paths": {
+        "pyproject_toml": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/pyproject.toml",
+        "requirements_txt": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/requirements.txt",
+        "readme_md": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/README.md",
+        "entrypoint_executable": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin_cli.py",
+        "core_ast_file": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/engine.py",
+        "executables": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/cli.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin_cli.py"
+        ],
+        "example_inputs": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/examples/sample_input.json"
+        ],
+        "example_outputs": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/examples/sample_output.json"
+        ],
+        "test_files": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/tests/test_tastetwin.py"
+        ],
+        "test_reports": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/reports/test_report.json"
+        ],
+        "all_artifacts": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/README.md",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/examples/sample_input.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/examples/sample_output.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/pyproject.toml",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/reports/test_report.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/requirements.txt",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/__init__.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/cli.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/engine.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin_cli.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/tests/test_tastetwin.py"
+        ]
+      },
+      "executable_sha256": {
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/cli.py": "e108e5649fe352aa70bc0a7bf2898e2ae81a7fdb863efcd14b6182b42ee8edb4",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin_cli.py": "dc1a95b1bbeefeaa62fe83830db261b35bad5d0c9c7a3c36af620415243d7959"
+      },
+      "artifact_sha256": {
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/README.md": "77685907af974a2b3f3a4a0f070ff7a704f07f9d569608375faf0fe782f30f98",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/examples/sample_input.json": "be05d0867d000ba64c3f7e294c829192457a8fad8f34a444bf1541ecf9c2e30b",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/examples/sample_output.json": "ab8b6c5c71821f271db842fa554aae26e48b103c7e5357d5ab25dda731010e26",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/pyproject.toml": "0d67b12022a0d6e5e0b715da3972dc61c5f09f700b8f5bf9c334146f7ca656f7",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/reports/test_report.json": "ab9cbdfe0f4764ad3e92c74b128fa1cd4008deb629b15750249e3977f8330398",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/requirements.txt": "6d04f426d68b0d1a1c77f89abf311ce3dedc212b2aa86bbd09975d06e62c1e2d",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/__init__.py": "31e2c9771ab796a586b6c1a0a5fcf813732364ac9a4ceb80d2ff25b9fe55d5e2",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/cli.py": "e108e5649fe352aa70bc0a7bf2898e2ae81a7fdb863efcd14b6182b42ee8edb4",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/engine.py": "669954e90bb7819ffa82c0d9391d6e46036fd6e5bd67d30e674cd043b471da3a",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin_cli.py": "dc1a95b1bbeefeaa62fe83830db261b35bad5d0c9c7a3c36af620415243d7959",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/tests/test_tastetwin.py": "bd032b3ea0bab553d76934937aab50f165853a24a88596210dc9299622c900b9"
+      },
+      "artifact_count": 11,
+      "chr36_count": 0
+    },
+    "leakspec-cli": {
+      "module_name": "leakspec-cli",
+      "is_id": "IS-KONU4-LEAKSPEC-CLI-AST-TEMPORAL-20261201",
+      "module_dir": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli",
+      "paths": {
+        "pyproject_toml": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/pyproject.toml",
+        "requirements_txt": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/requirements.txt",
+        "readme_md": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/README.md",
+        "entrypoint_executable": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_runner.py",
+        "core_ast_file": "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/auditor.py",
+        "executables": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/cli.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_runner.py"
+        ],
+        "example_inputs": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/clean_dataset.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/clean_pipeline.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/leaky_dataset.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/leaky_pipeline.py"
+        ],
+        "example_outputs": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/clean_output.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/leaky_output.json"
+        ],
+        "test_files": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/tests/test_leakspec_cli.py"
+        ],
+        "test_reports": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/reports/test_report.json"
+        ],
+        "all_artifacts": [
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/README.md",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/clean_dataset.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/clean_output.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/clean_pipeline.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/leaky_dataset.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/leaky_output.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/leaky_pipeline.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/pyproject.toml",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/reports/test_report.json",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/requirements.txt",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/__init__.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/auditor.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/cli.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_runner.py",
+          "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/tests/test_leakspec_cli.py"
+        ]
+      },
+      "executable_sha256": {
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/cli.py": "5310635fb8b62f6e47675198b0fb36c4892801b6a7d0a28f93704148c17d31b3",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_runner.py": "2cdb65a4bb54144c76e571d6a6aa5eba76f59c262b319b333c779939c5bff5f4"
+      },
+      "artifact_sha256": {
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/README.md": "9339dc4cbfc86cca62a8f64f094b61bf74198ff2ee1452cc259a9bb936dbfb41",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/clean_dataset.json": "b111e5b70f31bc68b5d59d77528e5df501bbdd56243822ff3e05c38ca351aa91",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/clean_output.json": "e81168ea5fa784f492034d03dba140acbcf852c703e8185de76bd62b9b99daa7",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/clean_pipeline.py": "67f4dab2a15902ffdfd9992c3a7721c499dbf62fe140db2a95bd19ed40ae734b",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/leaky_dataset.json": "9a0f2df274934f619c0fde20fbfe2c2aba5014ad087efeb376afd2aefc5c2196",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/leaky_output.json": "f27a5136c5128dea0d2bd560a66f24c9ae3cc8b025169aec04d7b41898ca6adb",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/leaky_pipeline.py": "9b20c2a6bdce750d27011b1f6aabacb08cae31e22a508a9bfad1af2ae4b49dc0",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/pyproject.toml": "e3e27d8d375da09fbc7a9358440ee5b29cdaa6e0248bf831568c52081ad5955f",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/reports/test_report.json": "0e67736ac3a2db2315f1f9ed9efb0f4a27afe9b3b8d39fa476c38a6a50b8e626",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/requirements.txt": "5b49270ddf945ae086dbe082903120016d71df0dc50f58907c43e7e5149aafdc",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/__init__.py": "b8fb92dcb2fa87af3c6d7cac5de14e36146e33f9f2473e6a526452de21bee933",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/auditor.py": "c0ad6aa62e12ee536fb6de5411a56a3b9272a3f8cf2faa8115a48b35a3b7316b",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/cli.py": "5310635fb8b62f6e47675198b0fb36c4892801b6a7d0a28f93704148c17d31b3",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_runner.py": "2cdb65a4bb54144c76e571d6a6aa5eba76f59c262b319b333c779939c5bff5f4",
+        "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/tests/test_leakspec_cli.py": "44fdfb09af457d43d65cdc1df15db963e56d18241e5a6e188aa3a45435d9d4c8"
+      },
+      "artifact_count": 15,
+      "chr36_count": 0
+    }
+  },
+  "all_artifacts_sha256": {
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/README.md": "9339dc4cbfc86cca62a8f64f094b61bf74198ff2ee1452cc259a9bb936dbfb41",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/clean_dataset.json": "b111e5b70f31bc68b5d59d77528e5df501bbdd56243822ff3e05c38ca351aa91",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/clean_output.json": "e81168ea5fa784f492034d03dba140acbcf852c703e8185de76bd62b9b99daa7",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/clean_pipeline.py": "67f4dab2a15902ffdfd9992c3a7721c499dbf62fe140db2a95bd19ed40ae734b",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/leaky_dataset.json": "9a0f2df274934f619c0fde20fbfe2c2aba5014ad087efeb376afd2aefc5c2196",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/leaky_output.json": "f27a5136c5128dea0d2bd560a66f24c9ae3cc8b025169aec04d7b41898ca6adb",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/examples/leaky_pipeline.py": "9b20c2a6bdce750d27011b1f6aabacb08cae31e22a508a9bfad1af2ae4b49dc0",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/pyproject.toml": "e3e27d8d375da09fbc7a9358440ee5b29cdaa6e0248bf831568c52081ad5955f",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/reports/test_report.json": "0e67736ac3a2db2315f1f9ed9efb0f4a27afe9b3b8d39fa476c38a6a50b8e626",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/requirements.txt": "5b49270ddf945ae086dbe082903120016d71df0dc50f58907c43e7e5149aafdc",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/__init__.py": "b8fb92dcb2fa87af3c6d7cac5de14e36146e33f9f2473e6a526452de21bee933",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/auditor.py": "c0ad6aa62e12ee536fb6de5411a56a3b9272a3f8cf2faa8115a48b35a3b7316b",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_cli/cli.py": "5310635fb8b62f6e47675198b0fb36c4892801b6a7d0a28f93704148c17d31b3",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/src/leakspec_runner.py": "2cdb65a4bb54144c76e571d6a6aa5eba76f59c262b319b333c779939c5bff5f4",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/leakspec-cli/tests/test_leakspec_cli.py": "44fdfb09af457d43d65cdc1df15db963e56d18241e5a6e188aa3a45435d9d4c8",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/README.md": "e9b1d5436a39d8afde9ed13f21809079472521eac580d4d5525ca5267fa2ea24",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/examples/sample_input.json": "5b75a13e2a6cb6a8e980e875401d0ba7ac9098ee8ffc12807e4a0e329b089543",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/examples/sample_output.json": "73a861954224bc5c676a015e6ed289646b1f879a8c37a784b31a2c726b2a4424",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/pyproject.toml": "6db67d7bc30f0ba640912d2e5581977a0ded1800ec891f2b76d8f29b0ed48ff1",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/reports/test_report.json": "7441e2f18a8b0945f8af96a3be3f686f485b0235ecf5fcc794c064162957c056",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/requirements.txt": "121ae8609acc1a3235b1056574b175193705693fd0530c4e7393450d07f6dcaf",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/__init__.py": "1d91f9684e99017efa05b023d2ab739967074fc734b4b0f2026414b8e5f58416",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/cli.py": "9630399e741faf93b18769bd4fc5311f98bdab3b9d40c8c2d962a8b9c7fcb11f",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur/core.py": "258fe1ab5e56fe305ba83a9d895a1d6bff78b87cf1e2f84fe10d77b5eec2319a",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/src/muhur_cli.py": "51d070c3dbae0c98fcf7623fd5db86f525f1dcbd68e38cb2c2bc940d5d02da33",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/muhur/tests/test_muhur.py": "3db1f25bd9db18bae0611afcde5007fd80fee385e1a4515a51b783962aba3c6a",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/README.md": "77685907af974a2b3f3a4a0f070ff7a704f07f9d569608375faf0fe782f30f98",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/examples/sample_input.json": "be05d0867d000ba64c3f7e294c829192457a8fad8f34a444bf1541ecf9c2e30b",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/examples/sample_output.json": "ab8b6c5c71821f271db842fa554aae26e48b103c7e5357d5ab25dda731010e26",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/pyproject.toml": "0d67b12022a0d6e5e0b715da3972dc61c5f09f700b8f5bf9c334146f7ca656f7",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/reports/test_report.json": "ab9cbdfe0f4764ad3e92c74b128fa1cd4008deb629b15750249e3977f8330398",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/requirements.txt": "6d04f426d68b0d1a1c77f89abf311ce3dedc212b2aa86bbd09975d06e62c1e2d",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/__init__.py": "31e2c9771ab796a586b6c1a0a5fcf813732364ac9a4ceb80d2ff25b9fe55d5e2",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/cli.py": "e108e5649fe352aa70bc0a7bf2898e2ae81a7fdb863efcd14b6182b42ee8edb4",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin/engine.py": "669954e90bb7819ffa82c0d9391d6e46036fd6e5bd67d30e674cd043b471da3a",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/src/tastetwin_cli.py": "dc1a95b1bbeefeaa62fe83830db261b35bad5d0c9c7a3c36af620415243d7959",
+    "/home/alp/workspace/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_92a83cae01/tastetwin/tests/test_tastetwin.py": "bd032b3ea0bab553d76934937aab50f165853a24a88596210dc9299622c900b9"
+  },
+  "total_artifact_count": 37
+}

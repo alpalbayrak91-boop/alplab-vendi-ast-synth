@@ -1,0 +1,39 @@
+{
+  "is_id": "IS-KONU4-MUHUR-MERKLE-JCS-20261201",
+  "module": "muhur",
+  "python_version": "3.11.2",
+  "cli_seal_exit_code": 0,
+  "cli_seal_stdout": {
+    "status": "sealed",
+    "is_id": "IS-KONU4-MUHUR-MERKLE-JCS-20261201",
+    "bundle_type": "batch",
+    "tree_size": 3,
+    "merkle_root": "83e9e3faafa022564ca4eeeccd59049d4ec46da96ea16706c6161d9403e41c35",
+    "bundle_sha256": "65021549b65ef64747a27b1061953bed4eda360418331717b6ba1447a3f26648",
+    "output": "examples/sample_output.json"
+  },
+  "cli_verify_exit_code": 0,
+  "cli_verify_stdout": {
+    "status": "verified",
+    "is_id": "IS-KONU4-MUHUR-MERKLE-JCS-20261201",
+    "bundle_type": "batch",
+    "tree_size": 3,
+    "merkle_root": "83e9e3faafa022564ca4eeeccd59049d4ec46da96ea16706c6161d9403e41c35"
+  },
+  "pytest_command": "PYTHONPATH=src pytest -v",
+  "exit_code": 0,
+  "pytest_stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3\ncachedir: /tmp/pt_muhur\nrootdir: /home/alp/workspace/agent-hub/projects/konu4_kimi_92a83cae01/muhur, configfile: pyproject.toml, testpaths: tests\nplugins: platformdirs-4.14.5, anyio-4.16.0\ncollecting ... collected 10 items\n\ntests/test_muhur.py::test_01_jcs_key_order_and_utf16_invariance PASSED   [ 10%]\ntests/test_muhur.py::test_02_jcs_negative_zero_and_integer_float_normalization PASSED [ 20%]\ntests/test_muhur.py::test_03_jcs_rejects_nan_infinity_and_chr36_fail_closed PASSED [ 30%]\ntests/test_muhur.py::test_04_rfc6962_single_leaf_merkle_and_receipt PASSED [ 40%]\ntests/test_muhur.py::test_05_rfc6962_even_and_odd_multi_leaf_inclusion_proofs PASSED [ 50%]\ntests/test_muhur.py::test_06_tamper_detection_on_record_proof_and_envelope PASSED [ 60%]\ntests/test_muhur.py::test_07_ast_structural_sha256_invariance_and_sensitivity PASSED [ 70%]\ntests/test_muhur.py::test_08_cli_seal_and_verify_exit_codes PASSED       [ 80%]\ntests/test_muhur.py::test_09_standalone_cli_entrypoint_and_sample_artifacts PASSED [ 90%]\ntests/test_muhur.py::test_10_repository_zero_chr36_invariant PASSED      [100%]\n\n============================== 10 passed in 1.48s ==============================\n",
+  "chr36_total_count": 0,
+  "file_sha256": {
+    "README.md": "e9b1d5436a39d8afde9ed13f21809079472521eac580d4d5525ca5267fa2ea24",
+    "examples/sample_input.json": "5b75a13e2a6cb6a8e980e875401d0ba7ac9098ee8ffc12807e4a0e329b089543",
+    "examples/sample_output.json": "73a861954224bc5c676a015e6ed289646b1f879a8c37a784b31a2c726b2a4424",
+    "pyproject.toml": "6db67d7bc30f0ba640912d2e5581977a0ded1800ec891f2b76d8f29b0ed48ff1",
+    "requirements.txt": "121ae8609acc1a3235b1056574b175193705693fd0530c4e7393450d07f6dcaf",
+    "src/muhur/__init__.py": "1d91f9684e99017efa05b023d2ab739967074fc734b4b0f2026414b8e5f58416",
+    "src/muhur/cli.py": "9630399e741faf93b18769bd4fc5311f98bdab3b9d40c8c2d962a8b9c7fcb11f",
+    "src/muhur/core.py": "258fe1ab5e56fe305ba83a9d895a1d6bff78b87cf1e2f84fe10d77b5eec2319a",
+    "src/muhur_cli.py": "51d070c3dbae0c98fcf7623fd5db86f525f1dcbd68e38cb2c2bc940d5d02da33",
+    "tests/test_muhur.py": "3db1f25bd9db18bae0611afcde5007fd80fee385e1a4515a51b783962aba3c6a"
+  }
+}
