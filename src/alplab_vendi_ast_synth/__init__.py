@@ -52,3 +52,13 @@ from .shiftscreen_rnht_censored_epbh_vendi_v30 import (
     main_shiftscreen_rnht_v30_cli,
     run_full_shiftscreen_rnht_v30_verification,
 )
+
+from .vendi_egraph_entropy_pruner import (
+    CoupledEGraph,
+    ENode,
+    cift01_vendi_egraph_prune_gate_bps,
+    exact_coupled_dag_cost,
+    prune_egraph_naive_topk,
+    prune_egraph_vendi_entropy,
+    run_cift01_vendi_egraph_benchmark,
+)
