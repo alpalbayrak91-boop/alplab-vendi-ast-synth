@@ -2553,7 +2553,6 @@ impl Extractor for Tw4DpCoupledDagExtractor {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::extract::faster_greedy_dag_coupled_postpass::FasterGreedyDagCoupledPostPassExtractor;
 
     #[test]
     fn k4_coupled_diamond_beats_greedy_and_1opt_2opt_3opt() {
@@ -2576,16 +2575,15 @@ mod tests {
         }"#;
         let egraph: EGraph = serde_json::from_str(json).expect("valid egraph json");
         let fg = FasterGreedyDagExtractor.extract(&egraph, &egraph.root_eclasses);
-        let post_v68 =
-            FasterGreedyDagCoupledPostPassExtractor.extract(&egraph, &egraph.root_eclasses);
+        let bu = FasterBottomUpExtractor.extract(&egraph, &egraph.root_eclasses);
         let (tw4_res, diag) =
             Tw4DpCoupledDagExtractor.extract_with_diagnostics(&egraph, &egraph.root_eclasses, true);
         tw4_res.check(&egraph);
         let fg_dag = fg.dag_cost(&egraph, &egraph.root_eclasses).into_inner();
-        let post_dag = post_v68.dag_cost(&egraph, &egraph.root_eclasses).into_inner();
+        let bu_dag = bu.dag_cost(&egraph, &egraph.root_eclasses).into_inner();
         let tw4_dag = tw4_res.dag_cost(&egraph, &egraph.root_eclasses).into_inner();
         assert!((fg_dag - 46.0).abs() < EPSILON_ALLOWANCE);
-        assert!((post_dag - 46.0).abs() < EPSILON_ALLOWANCE);
+        assert!((bu_dag - 46.0).abs() < EPSILON_ALLOWANCE);
         assert!((tw4_dag - 43.0).abs() < EPSILON_ALLOWANCE);
         assert!(diag.exact_bag_dp_used);
     }
@@ -2666,17 +2664,16 @@ mod tests {
         );
         let top = serde_json::json!({"nodes": nodes, "root_eclasses": ["R"]});
         let egraph: EGraph = serde_json::from_value(top).expect("valid egraph");
-        let post_v68 =
-            FasterGreedyDagCoupledPostPassExtractor.extract(&egraph, &egraph.root_eclasses);
+        let fg = FasterGreedyDagExtractor.extract(&egraph, &egraph.root_eclasses);
         let (tw4_res, diag) = Tw4DpCoupledDagExtractor.extract_with_diagnostics(
             &egraph,
             &egraph.root_eclasses,
             false,
         );
         tw4_res.check(&egraph);
-        let post_dag = post_v68.dag_cost(&egraph, &egraph.root_eclasses).into_inner();
+        let fg_dag = fg.dag_cost(&egraph, &egraph.root_eclasses).into_inner();
         let tw4_dag = tw4_res.dag_cost(&egraph, &egraph.root_eclasses).into_inner();
-        assert!((post_dag - 46.0).abs() < EPSILON_ALLOWANCE);
+        assert!((fg_dag - 46.0).abs() < EPSILON_ALLOWANCE);
         assert!((tw4_dag - 43.0).abs() < EPSILON_ALLOWANCE);
         assert!(!diag.exact_bag_dp_used);
         assert!(diag.k_tuple_improvements >= 1);
