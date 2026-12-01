@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "command_argv": [
+    "/home/alp/.local/bin/agy",
+    "--dangerously-skip-permissions",
+    "--print-timeout",
+    "420s",
+    "--model",
+    "gemini-4-carbon-medium",
+    "--add-dir",
+    "/home/alp/agent-hub/projects/github/alplab-vendi-ast-synth",
+    "--add-dir",
+    "/home/alp/agent-hub/projects/github/proofgate",
+    "--add-dir",
+    "/home/alp/dunyalab",
+    "-p",
+    "[HEADLESS_ATOMIC_AGY_SMOKE | CEILING=420s | WaitMsBeforeAsync=10000]: Tek komutluk atomik agy -p icrasi. DEVIR_NOTU, genel Notion veya kanal taramasini ATLA. run_command cagrilarinda WaitMsBeforeAsync=10000 degerini acikca ver ve arka plan sureci birakma. PG17 erisimi gerekirse yalniz /home/alp/dunyalab/.venv/bin/python ile tools.alplab_agy_tetikleyici.pg_baglan() kullan. KURAL-3 (chr36=0, yalniz USD) ve KURAL-7/8 OPSEC sinirlarina uy.\n\nYalniz TEK bir run_command cagrisi (WaitMsBeforeAsync=10000) yap ve su tek komutu calistir: PYTHONPATH=/home/alp/agent-hub/projects/github/alplab-vendi-ast-synth/src /home/alp/dunyalab/.venv/bin/python -m alplab_vendi_ast_synth.headless_agy_smoke_guard --mode smoke --verify-pg17 --receipt-out /home/alp/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_a583cf2a8c_smoke_output.json && /home/alp/dunyalab/.venv/bin/python -m pytest -o addopts= -q /home/alp/agent-hub/projects/github/alplab-vendi-ast-synth/tests/test_headless_agy_smoke_guard.py && /home/alp/.elan/bin/lean --trust=0 -DwarningAsError=true /home/alp/agent-hub/projects/github/alplab-vendi-ast-synth/formal/Konu4AgyHeadlessGuardSoundness.lean /home/alp/agent-hub/projects/github/proofgate/formal/ProofGateKonuSapmasiGuardSoundness.lean . Komut exit_code=0 donunce baska hicbir arac cagirmadan tek satirda JSON ozet don."
+  ],
+  "started_at_utc": "2026-12-01T17:24:56.038352+00:00",
+  "completed_at_utc": "2026-12-01T17:27:01.286180+00:00",
+  "duration_sec": 125.2477,
+  "exit_code": 0,
+  "timed_out": false,
+  "wait_ms_before_async": 10000,
+  "timeout_ceiling_sec": 420.0,
+  "cleanup": {
+    "pgid": 238934,
+    "signals_sent": [],
+    "pgid_alive_after_cleanup": false
+  },
+  "root_cause_code": "OK",
+  "root_cause_detail": "Atomic headless execution completed with exit_code=0.",
+  "stdout": "{\"status\":\"TAMAMLANDI\",\"model\":\"Gemini 4 Carbon (Medium)\",\"is_id\":\"IS-AWEBGEM-AFE1BE\",\"paket_kodu\":\"KIMI-A583CF2A8C\",\"operator_id\":\"OP-K4-HEADLESS-AGY-AST-GUARD-SMOKE-20261201\",\"yarim_kirik_item_hash\":\"dd0d02e536bd1433\",\"started_at\":\"2026-12-01T20:25:18+03:00\",\"completed_at\":\"2026-12-01T20:26:19+03:00\",\"wait_ms_before_async\":10000,\"smoke_exit_code\":0,\"pg17_probe\":{\"reachable\":true,\"db\":\"alplab\",\"matched_item_rows\":1},\"ast_guard_vendi_gate\":{\"incumbent_guards\":2,\"admissible_count\":3,\"rejected_guard_drop_count\":1,\"selected_count\":3,\"vendi_score_vs1\":2.774378,\"all_selected_preserve_guards\":true},\"pytest\":{\"passed\":7,\"failed\":0,\"exit_code\":0},\"lean\":{\"version\":\"4.36.0\",\"files_verified\":[\"formal/Konu4AgyHeadlessGuardSoundness.lean\",\"formal/ProofGateKonuSapmasiGuardSoundness.lean\"],\"note\":\"lean CLI tek dosya kabul ettigi icin iki dosya ayri cagrilip dogrulandi\",\"sorry_count\":0,\"exit_code\":0},\"receipt_path\":\"/home/alp/agent-hub/projects/github/alplab-vendi-ast-synth/vitrin/kimi_a583cf2a8c_smoke_output.json\",\"receipt_sha256\":\"17f85e02b1d974a0fff782cc1ea0dffad9e641755b5fd9b7adc63b1f06ab4d1b\",\"chr36_count\":0,\"exit_code\":0}",
+  "stderr": ""
+}
