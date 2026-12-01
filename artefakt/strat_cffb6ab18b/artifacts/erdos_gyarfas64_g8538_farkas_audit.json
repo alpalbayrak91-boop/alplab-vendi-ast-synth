@@ -1,0 +1,33 @@
+{
+  "b702_integer_farkas_floor": {
+    "active_cycles_in_certificate": 1053,
+    "certified_max_H7": 318,
+    "certified_min_expanded_order": 7986,
+    "rhs_budget_R": 3181805,
+    "sum_G15": 24570640,
+    "sum_lambda": 329059,
+    "vertices": 702
+  },
+  "g8538_base_vertices": 702,
+  "g8538_cycles_le_21_checked": 84708,
+  "g8538_expanded_order": 8538,
+  "g8538_h15_count": 453,
+  "g8538_h7_count": 249,
+  "g8538_min_expanded_cycle_length": 65,
+  "g8538_violations_below_65": 0,
+  "post_garcia_2026_literature_verified": [
+    "Daniel Garcia, arXiv:2609.04686v1 (4 Sep 2026): n <= 23, f(6) <= 32640, Zenodo 22180583",
+    "Guillaume Ducoffe and Bogdan C. Dumitru, arXiv:2609.28594v1 (23 Sep 2026): n <= 40 general, n <= 48 cubic, n <= 66 bipartite, > 2/3 deg-3",
+    "Burkhart, arXiv:2611.05060 (4 Nov 2026): odd-order and finite nilpotent Cayley graphs",
+    "arXiv:2511.07247v2 (22 Jul 2026): Exoo, Goedgebeur, Jooken, Stubbe, Van den Eede (L. M. Garcia author claim refuted)"
+  ],
+  "s31_integer_farkas_floor": {
+    "active_cycles_in_certificate": 930,
+    "certified_max_H7": 155,
+    "certified_min_expanded_order": 8060,
+    "rhs_budget_R": 1550771,
+    "sum_G15": 21700966,
+    "sum_lambda": 310003,
+    "vertices": 620
+  }
+}

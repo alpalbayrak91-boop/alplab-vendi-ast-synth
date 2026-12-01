@@ -1,0 +1,51 @@
+{
+  "non_isomorphic_witness_families_verified": [
+    "C_3 x Q_8 (non-Abelian 3-plane)",
+    "C_12 x C_2 (Abelian Cayley)"
+  ],
+  "tabu_w231_min_k33_violations": 15,
+  "tabu_w231_seed": 20261201,
+  "tabu_w231_steps": 400,
+  "w233_r8_c8_mutually_exclusive_under_z22_23_eq_216": true,
+  "w233_r8_c8_remaining_22x23_min_ones": 217,
+  "w234_a2_algebraically_eliminated_by_R2_and_9b_cancellation": [
+    [
+      2,
+      9
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      2,
+      11
+    ]
+  ],
+  "w234_excess_surviving_pairs_with_2_le_a_and_b_le_11": [
+    [
+      2,
+      9
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      2,
+      11
+    ],
+    [
+      3,
+      11
+    ]
+  ],
+  "witness_23x24_3plane_k33": 0,
+  "witness_23x24_3plane_ones": 230,
+  "witness_23x24_c12xc2_k33": 0,
+  "witness_23x24_c12xc2_ones": 230,
+  "witness_24x24_3plane_k33": 0,
+  "witness_24x24_3plane_ones": 240,
+  "witness_24x24_c12xc2_k33": 0,
+  "witness_24x24_c12xc2_ones": 240
+}

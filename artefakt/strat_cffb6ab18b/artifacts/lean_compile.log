@@ -1,0 +1,19 @@
+=== Erdos272FormalSkeleton.lean | exit_code=0 | sec=71.973 | sha256=45867b30a127248d72710c9c2143d2e8fba4db80c752137f3671a9cf78823866 ===
+'Erdos272Skeleton.nonstarred_total_volume_and_avoidance_bound' depends on axioms: [propext, Quot.sound]
+'Erdos272Skeleton.three_uniform_inter_card_is_ap_length' depends on axioms: [propext, Quot.sound]
+'Erdos272Skeleton.szabo_starred_extremal_witnesses_N5_to_N8_decide' depends on axioms: [propext]
+'Erdos272Skeleton.erdos272_unconditional_t13_eq_82_uncertified' depends on axioms: [sorryAx]
+=== Zarankiewicz23x24_24x24Skeleton.lean | exit_code=0 | sec=98.957 | sha256=84a6f9c59b21e92ce6c8d78490e3aa3d8cf3b564ad2b53a63649ba7ceafa0824 ===
+'ZarankiewiczSkeleton.zarankiewicz_w233_r8_c8_mutual_exclusion' depends on axioms: [propext, Quot.sound]
+'ZarankiewiczSkeleton.zarankiewicz_w234_a2_algebraic_elimination' depends on axioms: [propext, Quot.sound]
+'ZarankiewiczSkeleton.witness24x24_3plane_weight240_verified_decide' depends on axioms: [propext]
+'ZarankiewiczSkeleton.witness_c12xc2_24x24_and_23x24_verified_decide' depends on axioms: [propext]
+'ZarankiewiczSkeleton.zarankiewicz_preliminary_upper_bounds_233_and_242' depends on axioms: [sorryAx]
+=== ErdosGyarfas64Skeleton.lean| exit_code=0 | sec=185.323 | sha256=0288872f212bad5d2f81e260dd1ef6043f55fb74462522e0c2607a596df10304 ===
+'ErdosGyarfas64Skeleton.f6_record_orders_8538_8546_8604_and_floors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosGyarfas64Skeleton.farkas_gadget_duality_bound' depends on axioms: [propext, Quot.sound]
+'ErdosGyarfas64Skeleton.ducoffe_dumitru_high_degree_vertex_cap' depends on axioms: [propext, Quot.sound]
+'ErdosGyarfas64Skeleton.h7_attachment_min_paths_corrected_decide' depends on axioms: [propext]
+'ErdosGyarfas64Skeleton.erdos_gyarfas_open_conjecture_64' depends on axioms: [sorryAx]

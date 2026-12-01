@@ -1,0 +1,213 @@
+{
+  "all_gate_checks_passed": true,
+  "erdos272_verification": {
+    "greedy_chromatic_N6_all_within_C6_2": true,
+    "greedy_chromatic_N7_all_within_C7_2": true,
+    "hilton_milner_N3_to_N11_valid": true,
+    "strong_kernel_counterexamples_N3_N4_valid": true,
+    "szabo_starred_N5_to_N8_valid": true
+  },
+  "erdos_gyarfas_64_verification": {
+    "agl_1_29_simultaneous_nt4_nt6_feasible_count": 0,
+    "biggs_hoare_620_87H7_order_8604": true,
+    "farkas_floors_7986_and_8060": true,
+    "h7_S_uv": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "h7_S_uw": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "h7_S_vw": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "h7_min_u_eq_2_and_min_vw_eq_3": true,
+    "polacek_702_248H7_order_8546": true,
+    "polacek_702_249H7_order_8538": true
+  },
+  "lean_skeletons": [
+    {
+      "bytes": 10322,
+      "chr36_count": 0,
+      "claim_can_be_marked_fully_solved": false,
+      "file": "Erdos272FormalSkeleton.lean",
+      "finite_decide_theorems": [
+        "strong_kernel_counterexamples_N3_N4_decide",
+        "hilton_milner_witnesses_N5_to_N9_decide",
+        "szabo_starred_extremal_witnesses_N5_to_N8_decide"
+      ],
+      "sha256": "45867b30a127248d72710c9c2143d2e8fba4db80c752137f3671a9cf78823866",
+      "sorry_inventory": [
+        {
+          "reason": "[SORRY-E272-1] Yang (arXiv:2607.23004v1, 25 Jul 2026): starred upper bound t_star(N) = B(N) for ALL N >= 1 (correcting the erroneous 1 <= N <= 25 restriction in local TeX drafts). Paper proof exists via staircase defect-one inequality + bad-pair lemma; not yet formalized in Lean.",
+          "sorry_id": "SORRY-E272-1",
+          "theorem": "erdos272_yang_starred_exact_all_N"
+        },
+        {
+          "reason": "[SORRY-E272-2] Unconditional t_ns(13) <= 81 and t(13) = 82: rests on a single 537,495,893-node C++20 branch-and-bound log without an independent DRAT/LRAT or 2nd-solver certificate (DOGRULANMADI / RAPORDA_KALDI).",
+          "sorry_id": "SORRY-E272-2",
+          "theorem": "erdos272_unconditional_t13_eq_82_uncertified"
+        },
+        {
+          "reason": "[SORRY-E272-3] Universal Chromatic Non-Kernel Star Conjecture for all N >= 6 (verified computationally via C++20 for 6 <= N <= 14 across 109,077 canonical pairs; open for N >= 15).",
+          "sorry_id": "SORRY-E272-3",
+          "theorem": "erdos272_universal_chromatic_star_conjecture"
+        },
+        {
+          "reason": "[SORRY-E272-4] Open Erdos Problem #272 / Yang Conjecture (arXiv:2607.23004v1): t(N) = B(N) for every N >= 1 (reduces by Yang theorem to Szabo kernel conjecture for N >= 5).",
+          "sorry_id": "SORRY-E272-4",
+          "theorem": "erdos272_open_extremal_conjecture_all_N"
+        }
+      ],
+      "undisclosed_decide_violations": [],
+      "universal_theorems": [
+        "szabo_eq_hilton_milner_at_3_and_4",
+        "hilton_milner_lt_szabo_of_ge_five",
+        "minimum_avoidance_count_from_star_bound",
+        "nonstarred_total_volume_and_avoidance_bound",
+        "three_uniform_inter_card_is_ap_length",
+        "unconditional_max_from_strong_kernel"
+      ]
+    },
+    {
+      "bytes": 13342,
+      "chr36_count": 0,
+      "claim_can_be_marked_fully_solved": false,
+      "file": "Zarankiewicz23x24_24x24Skeleton.lean",
+      "finite_decide_theorems": [
+        "legacy_predicate_bug_and_fix_decide",
+        "witness24x24_3plane_weight240_verified_decide",
+        "witness23x24_3plane_weight230_verified_decide",
+        "witness_c12xc2_24x24_and_23x24_verified_decide"
+      ],
+      "sha256": "84a6f9c59b21e92ce6c8d78490e3aa3d8cf3b564ad2b53a63649ba7ceafa0824",
+      "sorry_inventory": [
+        {
+          "reason": "[SORRY-ZAR-1] External computer-assisted input values z(22,23;3,3) = 216 and z(23,23;3,3) = 225 from Davies (Hexagon 2611.01224v1, 27 Nov 2026; NOT on arXiv).",
+          "sorry_id": "SORRY-ZAR-1",
+          "theorem": "davies_base_values_z22_23_and_z23_23"
+        },
+        {
+          "reason": "[SORRY-ZAR-2] Exhaustive nauty / borders24 line-marking exclusions R1a (389), R1b (844), R2 (1390), T1, T2, T3 at weight 234 (verified by 2 independent runs with 0 completions, but lacking DRAT/LRAT or Lean kernel certificates).",
+          "sorry_id": "SORRY-ZAR-2",
+          "theorem": "zarankiewicz_w234_line_marking_R1_to_T3"
+        },
+        {
+          "reason": "[SORRY-ZAR-3] Upper-bound claims z(23,24;3,3) <= 233 and z(24,24;3,3) <= 242. All five a = 2 subcases for (2,9) and (2,10) are now BOTH algebraically closed above AND independently certified UNSAT via CaDiCaL 2.1.2 + drat-trim (s VERIFIED, 0 RAT lemmas in core; see zarankiewicz/drat_unsat_a2_certificates.json: full_b9_k3_1x6 [4c4ed95e], full_b9_k4_1x6 [75417424], full_b10_k4_1x6 [321f4a0b], full_b10_k4_2_1x4 [da61bbdc], full_b10_k4_2x2_1x2 [9949b8ef]). Unconditional Lean certification still depends on SORRY-ZAR-1 and SORRY-ZAR-2; Hexagon 2611.01224v1 reports 240 <= z(24,24;3,3) <= 243.",
+          "sorry_id": "SORRY-ZAR-3",
+          "theorem": "zarankiewicz_preliminary_upper_bounds_233_and_242"
+        }
+      ],
+      "undisclosed_decide_violations": [],
+      "universal_theorems": [
+        "zarankiewicz_22x24_ub_from_22x23",
+        "zarankiewicz_zero_block_lemma",
+        "zarankiewicz_w233_r8_c8_mutual_exclusion",
+        "zarankiewicz_w233_r8_c9_cross_zero_block",
+        "zarankiewicz_transposed_six_block_obstruction",
+        "zarankiewicz_nine_rows_share_at_most_five_cols",
+        "quad_two_sum_six",
+        "sum_excess_sq_ge_48",
+        "zarankiewicz_w234_a2_algebraic_elimination",
+        "zarankiewicz_w234_all_456_ab_closed_under_marks",
+        "zarankiewicz_w234_b11_lemma_d_impossible",
+        "davies_square_step_conditional"
+      ]
+    },
+    {
+      "bytes": 9497,
+      "chr36_count": 0,
+      "claim_can_be_marked_fully_solved": false,
+      "file": "ErdosGyarfas64Skeleton.lean",
+      "finite_decide_theorems": [
+        "h7_attachment_min_paths_corrected_decide",
+        "tutte_coxeter_f5_le_370_window_decide"
+      ],
+      "sha256": "0288872f212bad5d2f81e260dd1ef6043f55fb74462522e0c2607a596df10304",
+      "sorry_inventory": [
+        {
+          "reason": "[SORRY-EG64-1] Graph-theoretic Window Projection Bridge (Garcia Lemma 3.2): every simple cycle in a 3-terminal gadget expansion lies inside one gadget or projects onto a simple cycle of B.",
+          "sorry_id": "SORRY-EG64-1",
+          "theorem": "garcia_window_projection_bridge"
+        },
+        {
+          "reason": "[SORRY-EG64-2] In-Lean full-graph cycle verification for G_8538 and G_8546 (verified externally by Python window verifier on 84,708 cycles with min_lift=65, viol=0 and C++20 explicit cycle enumerator; not yet replayed inside Lean kernel).",
+          "sorry_id": "SORRY-EG64-2",
+          "theorem": "f6_le_8538_in_lean_full_graph_certificate"
+        },
+        {
+          "reason": "[SORRY-EG64-3] Main Open Erdos-Gyarfas Conjecture (Erdos Problem #64, 1995, 1,000 USD prize): Every finite simple graph with minimum degree >= 3 contains a cycle of length 2^k (k >= 2) (verified computationally for n <= 40 general, n <= 48 cubic, n <= 66 bipartite by Ducoffe and Dumitru, arXiv:2609.28594; open in general).",
+          "sorry_id": "SORRY-EG64-3",
+          "theorem": "erdos_gyarfas_open_conjecture_64"
+        }
+      ],
+      "undisclosed_decide_violations": [],
+      "universal_theorems": [
+        "expanded_cubic_order_identity",
+        "f6_record_orders_8538_8546_8604_and_floors",
+        "girth15_nonindependent_h7_avoids_up_to_32",
+        "base_cycle_ge22_avoids_64",
+        "farkas_gadget_duality_bound",
+        "ducoffe_dumitru_high_degree_vertex_cap",
+        "agl1p_orbit_obstruction_impossible"
+      ]
+    }
+  ],
+  "package_code": "STRAT-CFFB6AB18B",
+  "topic_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "zarankiewicz_3plane_verification": {
+    "legacy_bug_regression_verified": true,
+    "w233_r8_c8_mutual_exclusion_verified": true,
+    "w234_a2_algebraic_excess_ge_48_verified": true,
+    "witness_23x24_3x3_plane_weights": [
+      [
+        24,
+        40,
+        16
+      ],
+      [
+        16,
+        24,
+        40
+      ],
+      [
+        35,
+        14,
+        21
+      ]
+    ],
+    "witness_23x24_ones": 230,
+    "witness_23x24_valid": true,
+    "witness_24x24_3x3_plane_weights": [
+      [
+        24,
+        40,
+        16
+      ],
+      [
+        16,
+        24,
+        40
+      ],
+      [
+        40,
+        16,
+        24
+      ]
+    ],
+    "witness_24x24_ones": 240,
+    "witness_24x24_valid": true,
+    "witness_c12xc2_23x24_valid": true,
+    "witness_c12xc2_24x24_valid": true
+  }
+}
