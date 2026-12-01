@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
   ProofGateG77V2HardenedSemantEqVendiSoundness.lean
   =================================================

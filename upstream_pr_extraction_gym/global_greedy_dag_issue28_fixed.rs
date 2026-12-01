@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use std::iter;
 
 use rpds::HashTrieSet;

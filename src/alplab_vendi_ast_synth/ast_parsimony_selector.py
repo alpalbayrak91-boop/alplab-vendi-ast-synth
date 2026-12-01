@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """AlpLab KONU-4-ONCU-ARGE-VITRIN: Deterministic AST Parsimony & Vendi-Pareto Selector.
 
 Evaluates deterministic AST canonicalization + parsimony penalties combined with

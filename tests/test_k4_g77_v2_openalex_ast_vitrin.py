@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Hermetic pytest suite for ProofGate G77 v2.0.0 + KONU-4 OpenAlex 5-Pair AST Synthesizer.
 Verifies:
   1. KURAL-3 zero-chr(36) & zero-call (`co_names == ()`) + zero-dunder (`SubclassedInt`, `DunderProbe`) invariants.

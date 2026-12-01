@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """KONU-4-ONCU-ARGE-VITRIN & IS-GUNDEM-08 Showcase Module.
 
 OpenAlex Concept-Tag Method-Transfer Mining (5 Zero-Overlap Pairs) ->

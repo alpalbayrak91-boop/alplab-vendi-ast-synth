@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Pytest suite for alplab-vendi-ast-synth v6.8.0 ShiftScreen-OHSF-eBH v2.0 & ODeSSy 40-Op Vendi Gate.
 Zero ASCII-36 (USD only, KURAL-3). Includes TRT-EF93A815 CLI subcommand/entrypoint registry guard
 and BLG-DC5842AF / BLG-81F11F44 Lean 4.36.0 20-theorem parity check.

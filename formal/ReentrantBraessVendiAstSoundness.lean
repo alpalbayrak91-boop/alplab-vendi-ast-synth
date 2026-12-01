@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 -- ReentrantBraessVendiAstSoundness.lean
 -- Pure-Init Lean 4.36.0 formal soundness for KONU-4 Re-Entrant Spectral Braess + Vendi AST Gate.
 -- Zero imports, zero incomplete placeholders, zero boolean reflection tactics, zero ASCII-36 bytes.

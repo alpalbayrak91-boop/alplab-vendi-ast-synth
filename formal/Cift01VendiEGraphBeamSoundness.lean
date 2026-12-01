@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 namespace Cift01VendiEGraphBeam
 
 /-- Pure-AST 5-ring supermodular certification gate model over [60..100]^5 -> bps. -/

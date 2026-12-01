@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # `alplab-vendi-ast-synth` v7.1.0 Release & `egraphs-good/extraction-gym` Upstream PR Soundness
 (`FLEX-202611302304-72F8ED`)

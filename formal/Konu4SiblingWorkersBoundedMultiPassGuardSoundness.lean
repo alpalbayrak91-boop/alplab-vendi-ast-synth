@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # KONU-4 & FLEX-202611301640-D3C51A (Wave 2): Bounded Multi-Pass Sibling Worker Dominance Soundness
 Pure-Init Lean 4.36.0 formalization (`--trust=0 -DwarningAsError=true`).

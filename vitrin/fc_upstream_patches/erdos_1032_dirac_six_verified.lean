@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import Mathlib.Order.Filter.AtTopBot.Basic

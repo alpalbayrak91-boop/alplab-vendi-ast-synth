@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 KONU-4-ONCU-ARGE-VITRIN & KONU-9-MIKRO-URUN-KREDI | EYLEM-818-11301350
 Modul: formal/Konu9Ag7ConstructiveZeroAxiomTraceSoundness.lean

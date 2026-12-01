@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 
 async function getSubtleCrypto() {
   if (globalThis.crypto && globalThis.crypto.subtle) {

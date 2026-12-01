@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for KONU-4 v7.2.0 Ordered-WL Schur-Gram Vendi-Pareto IaI AST Splicer
 and Declaration-Boundary FormalConjectures Radar."""
 from __future__ import annotations

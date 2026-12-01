@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """SpecEvo + PACE + Linear-Time Vendi Novelty Score (VNS_2) AST Synthesizer & Gate (v1.1.0).
 
 KONU-4-ONCU-ARGE-VITRIN open-source showcase module (zero external dependencies).

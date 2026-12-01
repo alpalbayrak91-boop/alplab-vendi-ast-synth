@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Strict pytest (-W error) suite for KONU-12 Ihara-Hashimoto Non-Backtracking
 Cycle-Energy & Bipartite Sybil Detector (IHNB-VDT v1.0).

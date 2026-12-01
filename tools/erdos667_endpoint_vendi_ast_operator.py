@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Erdos #667 Endpoint Clique Extractor & CreativeDC/IaI Vendi AST-Operator Portfolio.
 
 KONU-4-ONCU-ARGE-VITRIN companion package for:

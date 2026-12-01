@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for RFC 9162 K_RFC9162/F_RFC9162 n=1..4096 audit, OEIS draft, and TorsionInvolution PR kit."""
 
 from __future__ import annotations

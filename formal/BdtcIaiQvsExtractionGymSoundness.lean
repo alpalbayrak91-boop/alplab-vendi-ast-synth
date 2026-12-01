@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # BDTC + Incumbent-as-Ingredient + Schur-PSD qVS Extraction-Gym Soundness
 Package: KOTA-K4-fsporkulub-202611300450

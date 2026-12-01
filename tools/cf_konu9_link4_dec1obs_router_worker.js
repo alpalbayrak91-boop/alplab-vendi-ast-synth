@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // KONU-9 LINK4 Dec 1, 2026 Workers Logs / Observability Resilient Edge Router
 // Paket: FLEX-202611281610-898C64 | IS-ID: IS-K9-LINK4-DEC1OBS-EDGE-ROUTER-20261128
 // Pure ESM Cloudflare Worker (0 external dependencies, 0 chr(36) KURAL-3 strict, 0.0000 USD cash burn).

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: Apache-2.0
 """Unit and property-based tests for CIFT-01 Vendi-EGraph Entropy Pruning."""

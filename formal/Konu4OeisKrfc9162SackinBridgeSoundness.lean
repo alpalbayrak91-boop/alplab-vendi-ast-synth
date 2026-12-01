@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
 Pure-Init Lean 4.36.0 (--trust=0, -DwarningAsError=true, zero decide, zero sorry)
 Formalizes the general-n RFC 9162 Section 2.1.4 consistency proof length sequences

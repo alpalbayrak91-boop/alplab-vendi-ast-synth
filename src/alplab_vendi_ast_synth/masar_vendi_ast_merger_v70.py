@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """MASAR-Vendi Margin-Aware Spectral AST-Operator Merger (v70).
 
 Grounded in:

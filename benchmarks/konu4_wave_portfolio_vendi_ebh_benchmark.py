@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """KONU-4 Capraz-Operator Karsit Denetim (Red-Team) ve Schur-PSD Vendi + Closed e-BH Portfoy Sentezi.
 
 Bu betik uc ana deney ve dogrulama katmanini icerir:

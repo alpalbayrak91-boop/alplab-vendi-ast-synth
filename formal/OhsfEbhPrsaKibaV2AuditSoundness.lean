@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
   OhsfEbhPrsaKibaV2AuditSoundness.lean
   Pure-Init Lean 4.36.0 Formal Certification (0 external imports, 0 sorry, 0 warnings)

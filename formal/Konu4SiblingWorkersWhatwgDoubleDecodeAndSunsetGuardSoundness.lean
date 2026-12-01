@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # KONU-4 & FLEX-202611301640-D3C51A: Sibling Cloudflare Workers Double-Encoding, WHATWG URL.pathname Setter Differential, and Boundary-Safe Sunset WORM Guard Soundness
 Pure-Init Lean 4.36.0 formalization (`--trust=0 -DwarningAsError=true`).

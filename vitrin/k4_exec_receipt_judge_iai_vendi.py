@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """KONU-4 Oncu Ar-Ge Vitrin + IS-GUNDEM-03 Live Execution-Receipt Judge Calibrator & Depth-Sort-Guarded IaI AST Synthesis Suite.
 
 Primary Literature Grounding (0.0000 USD, zero chr(36)):

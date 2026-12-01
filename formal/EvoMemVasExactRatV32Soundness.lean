@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # EvoMem-VAS-ExactRat v3.2.0 Formal Soundness (Pure-Init Lean 4.36.0)
 Work Item : IS-K4-EVOMEM-VAS-EXACTRAT-EQSAT-V32-20261126

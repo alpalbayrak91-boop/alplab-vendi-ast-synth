@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """KONU-4-ONCU-ARGE-VITRIN & IS-GUNDEM-02 Showcase Engine (v7.2.0).
 
 Ordered-WL + Schur-Hadamard Gram Vendi-Pareto Incumbent-as-Ingredient (IaI)

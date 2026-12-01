@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """ProofGate G77 v2.0.0 (Hardened) + KONU-4 OpenAlex 5-Pair Method-Transfer AST Synthesizer
 ===========================================================================================
 Closes 6 structural escape families (18 counterexamples, G77-V1-D1..D6) discovered in

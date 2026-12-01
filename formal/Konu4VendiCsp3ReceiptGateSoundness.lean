@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 KONU-4-ONCU-ARGE-VITRIN x EYLEM-21845-11301750
 Modul: formal/Konu4VendiCsp3ReceiptGateSoundness.lean

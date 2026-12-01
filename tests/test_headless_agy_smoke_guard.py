@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit & process-group timeout tests for headless_agy_smoke_guard (KIMI-A583CF2A8C)."""
 
 from __future__ import annotations

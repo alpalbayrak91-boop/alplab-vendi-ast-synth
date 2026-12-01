@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v3.6.0: Relational Semiring-Provenance Colored E-Graph,
 Path-Sensitive Contextual Proof Certificates & Alpess/Veira Tariff Verifier.
 

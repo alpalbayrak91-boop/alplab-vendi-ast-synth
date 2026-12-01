@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 namespace AlpLab.BayesWhittleResetRouter
 
 def exactSkewNumSq (beta : Nat) : Nat :=

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """RFC 9162 K_RFC9162(n) & F_RFC9162(n) Independent Multi-Algorithm Verifier,
 OEIS Style-Sheet / rifo Auditor, and Mathlib4 8-Torsion Involution PR Kit (v7.2.0).
 

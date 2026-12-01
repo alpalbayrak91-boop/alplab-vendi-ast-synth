@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // KONU-9-MIKRO-URUN-KREDI & KONU-4-ONCU-ARGE-VITRIN — Zero-Regex / Zero-chr(36) Cloudflare Worker Guard
 // Paket: FLEX-202611301640-D3C51A (extends EYLEM-12641-11301750) | Dayanak: V15-TUR-20261130164320-9F22C3
 // KURAL-3 strict: 0 chr(36) characters. Immune to "chr(36) -> USD" anchor corruption,

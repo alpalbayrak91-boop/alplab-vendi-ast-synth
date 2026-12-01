@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Pytest suite for RCAM-6 Lean 4.36.0 Reproducible Countermodel Audit Metrics."""
 from __future__ import annotations
 

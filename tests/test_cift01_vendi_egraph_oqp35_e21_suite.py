@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for KONU-4 CIFT-01 Vendi-EGraph Entropy Pruning,
 OpenQuantumProblems/35.lean Unified AME(n,d) Closure, and Erdos #21 |V|=19
 Local-Excess & Linear-Edge Reduction Suite.

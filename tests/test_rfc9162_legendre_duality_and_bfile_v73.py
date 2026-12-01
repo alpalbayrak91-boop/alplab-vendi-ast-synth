@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 import unittest
 from alplab_vendi_ast_synth.rfc9162_legendre_duality_and_bfile_v73 import (
     build_a396769_comment_contribution,

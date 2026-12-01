@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 Monge-WQS-MultiCover-Flow v3.1 & KONU-4 Parametric Circular-Arc AST-Vendi Operator
 (IS-AHORTAZ-58B3F1 + KONU-4-ONCU-ARGE-VITRIN)

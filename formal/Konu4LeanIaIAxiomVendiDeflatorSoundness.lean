@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 KONU-4-ONCU-ARGE-VITRIN | EYLEM-818-11301350
 Modul: formal/Konu4LeanIaIAxiomVendiDeflatorSoundness.lean

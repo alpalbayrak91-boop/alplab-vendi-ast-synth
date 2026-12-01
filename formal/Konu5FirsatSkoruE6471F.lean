@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 import Mathlib.Data.Rat.Init
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith

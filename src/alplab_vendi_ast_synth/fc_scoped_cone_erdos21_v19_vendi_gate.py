@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Declaration-scoped Lean 4 transitive sorry-cone auditor, Erdos #21 |V|=19 (n4=5)
 combinatorial elimination verifier, and centered Schur-Vendi proof-motif diversity gate.
 

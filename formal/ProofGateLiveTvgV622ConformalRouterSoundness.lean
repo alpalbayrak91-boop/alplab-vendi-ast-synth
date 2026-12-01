@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # ProofGate-Live TVG v6.2.2 Split-Conformal & LOCO-CV Router Formal Soundness (Pure Lean 4.36.0 Core)
 

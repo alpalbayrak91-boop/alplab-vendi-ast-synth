@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # KONU-4 Wave-16 Formal Soundness (Pure-Init Lean 4.36.0)
 

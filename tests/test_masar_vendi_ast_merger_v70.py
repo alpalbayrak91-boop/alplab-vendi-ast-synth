@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for MASAR-Vendi Margin-Aware Spectral AST-Operator Merger (v70)."""
 
 from __future__ import annotations

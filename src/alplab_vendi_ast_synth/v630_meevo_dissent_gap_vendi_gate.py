@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v6.3.0: MeEvo + Per-Model Dissent + GapScore Vendi AST Gate.
 
 Synthesizes three verified 2026 arXiv mechanisms into a zero-dependency,

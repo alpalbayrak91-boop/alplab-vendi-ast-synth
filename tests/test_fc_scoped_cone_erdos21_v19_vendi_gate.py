@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for declaration-scoped Lean 4 sorry-cone auditor, Centered Schur-Vendi
 proof-motif diversity gate, Erdos #21 |V|=19 n4=5 elimination, and OQP35 AME(7,2) spin-flip identities.
 """

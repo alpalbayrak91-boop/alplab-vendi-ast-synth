@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: Apache-2.0
 """ROVER k>=4 Shared-Bus Group-Localization, Exact Minimal AND-OR Blocking-Cut

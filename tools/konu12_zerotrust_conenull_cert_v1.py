@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 ZeroTrust-ConeNull-Cert v1.2 (KONU-12-NE-YAPABILIRIZ | KONU-4-ONCU-ARGE-VITRIN | DEVIR-KONU12-FPR-20261130)
 

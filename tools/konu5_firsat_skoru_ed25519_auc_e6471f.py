@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 AlpLab Bulut v15 - KONU-5-FIRSAT-KOTA-RADARI
 Paket: HIBRIT-KESIF-202611292137-E6471F | Hesap: parska97
