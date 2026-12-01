@@ -1,0 +1,456 @@
+{
+  "schema": "AlpLab.ExtractionGym.BoxFilter4ZeroGapClosureCertificate.v1",
+  "work_item": "IS-AFSPORK-83475C",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "marginal_cost_usd": "0.0000 USD",
+  "currency": "USD",
+  "kural3_chr36_bytes": 0,
+  "dataset": "rover/box_filter_4iteration_egraph.json",
+  "dataset_sha256": "a9feb4145527e4b6c735f8ccd61a3e93885d63224d77e0b00952e14a2befdc1a",
+  "raw_nodes": 12537,
+  "raw_eclasses": 2852,
+  "root_eclass": "50",
+  "root_children": [
+    "8",
+    "9",
+    "35",
+    "49"
+  ],
+  "prior_dual_lb": 1152,
+  "prior_primal_ub_faster_greedy_dag": 1762,
+  "prior_primal_ub_coupled_postpass_v690": 1659,
+  "primal_ub_tw4_dp_v700": 1635,
+  "prior_open_interval": [
+    1152,
+    1635
+  ],
+  "prior_open_gap": 483,
+  "bound_hierarchy": [
+    {
+      "stage": "S0a_weak_parent_child_lp",
+      "method": "Continuous LP (y_d >= x_n)",
+      "dual_lb": 443.1515,
+      "gap_to_1635": 1191.8485
+    },
+    {
+      "stage": "S0b_aggregated_parent_child_lp",
+      "method": "Aggregated Parent-Child LP (y_d >= sum_{n in c: d in ch(n)} x_n)",
+      "dual_lb": 637.9348,
+      "gap_to_1635": 997.0652
+    },
+    {
+      "stage": "S1a_cascade_presolve_lp",
+      "method": "Zero-Cost Leaf + Dominance + Single-Parent Cost-Shift Presolve LP (406 classes, 2x4 SCCs)",
+      "dual_lb": 718.4806,
+      "gap_to_1635": 916.5194
+    },
+    {
+      "stage": "S1b_condensed_topo_cone_hitting_cuts_lp",
+      "method": "SCC-Condensed Cone-Hitting Blocking Cuts (rcuts + scuts) + 72 Lifted Cycle Cuts LP",
+      "dual_lb": 728.5,
+      "gap_to_1635": 906.5
+    },
+    {
+      "stage": "S1c_prior_monolithic_cpsat_35s",
+      "method": "Prior Monolithic SCC-Localized CP-SAT (AGY-CMD-743E797355)",
+      "dual_lb": 1152.0,
+      "gap_to_1635": 483.0
+    },
+    {
+      "stage": "S2a_half_split_lagrangian_cpsat",
+      "method": "50/50 Shared-Bus Lagrangian Cost-Split (LB35=600 + LB49=729)",
+      "dual_lb": 1329.0,
+      "gap_to_1635": 306.0
+    },
+    {
+      "stage": "S2b_incumbent_guided_cascade_lagrangian_exact",
+      "method": "Incumbent-Guided Shared-Bus Cost-Split + Depth-2 Choice-Bucket Cascade Exact (LB35=795 + LB49=803)",
+      "dual_lb": 1598.0,
+      "gap_to_1635": 37.0
+    },
+    {
+      "stage": "S3_cross_branch_elimination_and_joint_refutation",
+      "method": "Cross-Branch Choice Elimination (440->32 in c35, 422->5 in c49) + Joint <=1634 CP-SAT & HiGHS MILP Refutation",
+      "dual_lb": 1635.0,
+      "gap_to_1635": 0.0
+    }
+  ],
+  "stage2_lagrangian_details": {
+    "branch_35_cone_classes": 1576,
+    "branch_49_cone_classes": 1176,
+    "shared_cone_classes": 481,
+    "witness_1635_branch35_cost": 893,
+    "witness_1635_branch49_cost": 900,
+    "witness_1635_shared_cost": 158,
+    "witness_1635_shared_nonzero_buses": {
+      "19": 99,
+      "42": 59
+    },
+    "undominated_root_choices_35": 440,
+    "undominated_root_choices_49": 422,
+    "exact_lb_35": 795,
+    "exact_lb_49": 803,
+    "exact_stage2_lagrangian_lb": 1598,
+    "depth2_resolved_singletons_35": [
+      [
+        "35.383",
+        "274",
+        18,
+        "OPTIMAL",
+        900,
+        900
+      ],
+      [
+        "35.58",
+        "72",
+        15,
+        "OPTIMAL",
+        858,
+        858
+      ],
+      [
+        "35.1",
+        "274",
+        18,
+        "OPTIMAL",
+        846,
+        846
+      ],
+      [
+        "35.411",
+        "280",
+        15,
+        "OPTIMAL",
+        950,
+        950
+      ]
+    ]
+  },
+  "stage3_joint_closure_details": {
+    "surviving_choices_35_count": 32,
+    "surviving_choices_49_count": 5,
+    "surviving_choices_35": [
+      "35.12",
+      "35.302",
+      "35.306",
+      "35.307",
+      "35.312",
+      "35.313",
+      "35.317",
+      "35.318",
+      "35.322",
+      "35.326",
+      "35.327",
+      "35.337",
+      "35.345",
+      "35.350",
+      "35.351",
+      "35.352",
+      "35.353",
+      "35.355",
+      "35.356",
+      "35.357",
+      "35.358",
+      "35.359",
+      "35.360",
+      "35.382",
+      "35.400",
+      "35.401",
+      "35.407",
+      "35.408",
+      "35.409",
+      "35.439",
+      "35.476",
+      "35.478"
+    ],
+    "surviving_choices_49": [
+      "49.259",
+      "49.265",
+      "49.317",
+      "49.347",
+      "49.355"
+    ],
+    "initial_8_joint_chunks": [
+      [
+        "FEASIBLE",
+        1456,
+        1646,
+        353,
+        [
+          "35.12",
+          "35.302",
+          "35.306",
+          "35.307"
+        ]
+      ],
+      [
+        "OPTIMAL",
+        1646,
+        1646,
+        344,
+        [
+          "35.312",
+          "35.313",
+          "35.317",
+          "35.318"
+        ]
+      ],
+      [
+        "FEASIBLE",
+        1635,
+        1635,
+        334,
+        [
+          "35.322",
+          "35.326",
+          "35.327",
+          "35.337"
+        ]
+      ],
+      [
+        "FEASIBLE",
+        1565,
+        1635,
+        360,
+        [
+          "35.345",
+          "35.350",
+          "35.351",
+          "35.352"
+        ]
+      ],
+      [
+        "FEASIBLE",
+        1539,
+        1646,
+        332,
+        [
+          "35.353",
+          "35.355",
+          "35.356",
+          "35.357"
+        ]
+      ],
+      [
+        "FEASIBLE",
+        1584,
+        1659,
+        363,
+        [
+          "35.358",
+          "35.359",
+          "35.360",
+          "35.382"
+        ]
+      ],
+      [
+        "FEASIBLE",
+        1421,
+        1726,
+        360,
+        [
+          "35.400",
+          "35.401",
+          "35.407",
+          "35.408"
+        ]
+      ],
+      [
+        "FEASIBLE",
+        1624,
+        1794,
+        337,
+        [
+          "35.409",
+          "35.439",
+          "35.476",
+          "35.478"
+        ]
+      ]
+    ],
+    "remaining_24_infeasibility_refutations_le_1634": [
+      [
+        "35.12",
+        "INFEASIBLE_1634_BY_5PAIRS",
+        1635
+      ],
+      [
+        "35.302",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.306",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.307",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.345",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.350",
+        "INFEASIBLE_1634_BY_5PAIRS",
+        1635
+      ],
+      [
+        "35.351",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.352",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.353",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.355",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.356",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.357",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.358",
+        "INFEASIBLE_1634_BY_5PAIRS",
+        1635
+      ],
+      [
+        "35.359",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.360",
+        "INFEASIBLE_1634_BY_5PAIRS",
+        1635
+      ],
+      [
+        "35.382",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.400",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.401",
+        "INFEASIBLE_1634_BY_5PAIRS",
+        1635
+      ],
+      [
+        "35.407",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.408",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.409",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.439",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.476",
+        "INFEASIBLE_1634",
+        1635
+      ],
+      [
+        "35.478",
+        "INFEASIBLE_1634",
+        1635
+      ]
+    ],
+    "certified_global_lb": 1635,
+    "certified_global_ub": 1635,
+    "certified_dual_gap": 0,
+    "certified_global_optimal": true
+  },
+  "optimal_1635_witness": {
+    "dag_cost": 1635,
+    "tree_cost": 1852,
+    "active_eclasses": 51,
+    "choices": {
+      "0": "0.162",
+      "1": "1.162",
+      "10": "10.0",
+      "11": "11.0",
+      "12": "12.0",
+      "13": "13.0",
+      "15": "15.0",
+      "150": "150.0",
+      "156": "156.0",
+      "16": "16.0",
+      "170": "170.0",
+      "174": "174.12",
+      "19": "19.13",
+      "1919": "1919.0",
+      "1933": "1933.0",
+      "1946": "1946.0",
+      "2": "2.162",
+      "20": "20.0",
+      "23": "23.162",
+      "2377": "2377.0",
+      "24": "24.0",
+      "2494": "2494.0",
+      "28": "28.69",
+      "3": "3.0",
+      "30": "30.0",
+      "31": "31.15",
+      "32": "32.0",
+      "35": "35.327",
+      "36": "36.22",
+      "364": "364.0",
+      "37": "37.0",
+      "38": "38.11",
+      "39": "39.7",
+      "4": "4.162",
+      "40": "40.0",
+      "42": "42.63",
+      "429": "429.0",
+      "43": "43.0",
+      "436": "436.0",
+      "44": "44.0",
+      "448": "448.32",
+      "46": "46.11",
+      "47": "47.7",
+      "48": "48.0",
+      "49": "49.259",
+      "5": "5.162",
+      "50": "50.0",
+      "6": "6.162",
+      "7": "7.0",
+      "8": "8.0",
+      "9": "9.0"
+    }
+  }
+}
