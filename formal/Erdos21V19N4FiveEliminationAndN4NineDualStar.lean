@@ -1715,6 +1715,130 @@ theorem erdosLovasz_five_deg2_dual_star_singleton_fibers {F : Finset (Finset ℕ
     omega
   exact ⟨hdisj_WB0, hdisj_UA0, hrest_hit, hfibW, hfibU⟩
 
+
+/-- At `|V(F)| = 19` and `n_4 = 9` (`n_2 = 6, n_3 = 4`), the edge-type counts
+`m_2 = #{A ∈ F : k_4(A) = 2}`, `m_3 = #{A ∈ F : k_4(A) = 3}`, and
+`m_4 = #{A ∈ F : k_4(A) = 4}` satisfy `m_2 + m_3 + m_4 = 12`,
+`2 * m_2 + 3 * m_3 + 4 * m_4 = 36`, `m_2 = m_4`, and `m_3 + 2 * m_4 = 12`. -/
+theorem card_twelve_five_v19_n4_nine_edge_spectrum_balance {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) (hv19 : (F.biUnion id).card = 19)
+    (hn4 : ((F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 9) :
+    let m2 := (F.filter (fun A => (A.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 2)).card
+    let m3 := (F.filter (fun A => (A.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 3)).card
+    let m4 := (F.filter (fun A => (A.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 4)).card
+    m2 + m3 + m4 = 12 ∧ 2 * m2 + 3 * m3 + 4 * m4 = 36 ∧ m2 = m4 ∧ m3 + 2 * m4 = 12 := by
+  intro m2 m3 m4
+  have h9 := (card_twelve_five_v19_extremal_profile_constraints hF h12 hv19).2 hn4
+  let deg4Set := (F.biUnion id).filter (fun v => deg F v = 4)
+  have hfilter_eq : ∀ A ∈ F, deg4Set.filter (· ∈ A) = A.filter (fun v => deg F v = 4) := by
+    intro A hA
+    ext x
+    simp only [deg4Set, Finset.mem_filter, Finset.mem_biUnion, id_eq]
+    constructor
+    · rintro ⟨⟨_, hd4⟩, hxA⟩; exact ⟨hxA, hd4⟩
+    · rintro ⟨hxA, hd4⟩; exact ⟨⟨⟨A, hA, hxA⟩, hd4⟩, hxA⟩
+  have hdouble : ∑ A ∈ F, (A.filter (fun v => deg F v = 4)).card = 36 := by
+    have h1 : ∀ A ∈ F,
+        (A.filter (fun v => deg F v = 4)).card = ∑ v ∈ deg4Set, if v ∈ A then 1 else 0 := by
+      intro A hA
+      rw [← hfilter_eq A hA, card_filter_eq_sum_ite]
+    rw [Finset.sum_congr rfl h1, Finset.sum_comm]
+    have h2 : ∀ v ∈ deg4Set, (∑ A ∈ F, if v ∈ A then 1 else 0) = 4 := by
+      intro v hv
+      rw [← card_filter_eq_sum_ite]
+      exact (Finset.mem_filter.mp hv).2
+    rw [Finset.sum_congr rfl h2, sum_const_nat_eq]
+    change deg4Set.card * 4 = 36
+    dsimp only [deg4Set]
+    change ((F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 4)).card * 4 = 36
+    omega
+  have hpt : ∀ A ∈ F,
+      ((if (A.filter (fun v => deg F v = 4)).card = 2 then 1 else 0) +
+       (if (A.filter (fun v => deg F v = 4)).card = 3 then 1 else 0) +
+       (if (A.filter (fun v => deg F v = 4)).card = 4 then 1 else 0) = 1) ∧
+      (2 * (if (A.filter (fun v => deg F v = 4)).card = 2 then 1 else 0) +
+       3 * (if (A.filter (fun v => deg F v = 4)).card = 3 then 1 else 0) +
+       4 * (if (A.filter (fun v => deg F v = 4)).card = 4 then 1 else 0) =
+        (A.filter (fun v => deg F v = 4)).card) := by
+    intro A hA
+    have ⟨hge2, hle4, _, _⟩ := h9 A hA
+    change 2 ≤ (A.filter (fun v => deg F v = 4)).card at hge2
+    change (A.filter (fun v => deg F v = 4)).card ≤ 4 at hle4
+    rcases (by omega : (A.filter (fun v => deg F v = 4)).card = 2 ∨
+      (A.filter (fun v => deg F v = 4)).card = 3 ∨
+      (A.filter (fun v => deg F v = 4)).card = 4) with hk | hk | hk <;> simp [hk]
+  have hsum12 : m2 + m3 + m4 = 12 := by
+    have hs := Finset.sum_congr rfl fun A hA => (hpt A hA).1
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, sum_const_nat_eq, h12, mul_one,
+      ← card_filter_eq_sum_ite, ← card_filter_eq_sum_ite, ← card_filter_eq_sum_ite] at hs
+    exact hs
+  have hsum36 : 2 * m2 + 3 * m3 + 4 * m4 = 36 := by
+    have hs := Finset.sum_congr rfl fun A hA => (hpt A hA).2
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
+      ← Finset.mul_sum, ← card_filter_eq_sum_ite, ← card_filter_eq_sum_ite,
+      ← card_filter_eq_sum_ite, hdouble] at hs
+    exact hs
+  omega
+
+/-- At `|V(F)| = 19` and `n_4 = 9`, because `|V_3| = n_3 = 4 ≤ 4`, the Erdős–Lovász blocking
+property applied to `S = V_3` forces the existence of an edge `A_0 ∈ F` disjoint from `V_3`
+(having `k_2(A_0) = 1, k_3(A_0) = 0, k_4(A_0) = 4`), and the spectrum balance law `m_2 = m_4`
+simultaneously forces the existence of a strictly linear edge `L_0 ∈ F` with
+`k_2(L_0) = 1, k_3(L_0) = 2, k_4(L_0) = 2` and `(L_0 ∩ B).card = 1` for every `B ∈ F.erase L_0`. -/
+theorem card_twelve_five_v19_n4_nine_exists_k4_four_and_linear_k4_two {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) (hv19 : (F.biUnion id).card = 19)
+    (hn4 : ((F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 9) :
+    (∃ A0 ∈ F,
+      Disjoint ((F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 3)) A0 ∧
+      (A0.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1 ∧
+      (A0.filter (fun v => (F.filter (v ∈ ·)).card = 3)).card = 0 ∧
+      (A0.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 4) ∧
+    (∃ L0 ∈ F,
+      (L0.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1 ∧
+      (L0.filter (fun v => (F.filter (v ∈ ·)).card = 3)).card = 2 ∧
+      (L0.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 2 ∧
+      ∑ v ∈ L0, ((F.filter (v ∈ ·)).card - 1) = 11 ∧
+      ∀ B ∈ F.erase L0, (L0 ∩ B).card = 1) := by
+  have htb := card_twelve_five_v19_tightened_n4_ge_six hF h12 hv19
+  dsimp only at htb
+  have hn3 : ((F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 3)).card = 4 := by omega
+  have h9 := (card_twelve_five_v19_extremal_profile_constraints hF h12 hv19).2 hn4
+  let V3 := (F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 3)
+  obtain ⟨A0, hA0F, hdisjA0⟩ := hF.2.2 V3 (by dsimp only [V3]; omega)
+  have hk3_A0 : (A0.filter (fun v => (F.filter (v ∈ ·)).card = 3)).card = 0 := by
+    rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+    intro v hvA0 hd3
+    have hvV : v ∈ F.biUnion id := Finset.mem_biUnion.mpr ⟨A0, hA0F, hvA0⟩
+    exact Finset.disjoint_left.mp hdisjA0 (Finset.mem_filter.mpr ⟨hvV, hd3⟩) hvA0
+  have hA0_bounds := h9 A0 hA0F
+  have hA0_loc := card_twelve_five_local_excess_identity hF h12 hA0F
+  dsimp only at hA0_loc
+  have hk4_A0 : (A0.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 4 := by omega
+  have hk2_A0 : (A0.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1 := by omega
+  have hbal := card_twelve_five_v19_n4_nine_edge_spectrum_balance hF h12 hv19 hn4
+  dsimp only at hbal
+  have hm4_pos : 0 < (F.filter (fun A => (A.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 4)).card :=
+    Finset.card_pos.mpr ⟨A0, Finset.mem_filter.mpr ⟨hA0F, hk4_A0⟩⟩
+  have hm2_pos : 0 < (F.filter (fun A => (A.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 2)).card := by
+    omega
+  obtain ⟨L0, hL0_mem⟩ := Finset.card_pos.mp hm2_pos
+  have hL0F : L0 ∈ F := (Finset.mem_filter.mp hL0_mem).1
+  have hk4_L0 : (L0.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 2 :=
+    (Finset.mem_filter.mp hL0_mem).2
+  have hL0_bounds := h9 L0 hL0F
+  have hL0_loc := card_twelve_five_local_excess_identity hF h12 hL0F
+  dsimp only at hL0_loc
+  have hk3_L0 : (L0.filter (fun v => (F.filter (v ∈ ·)).card = 3)).card = 2 := by omega
+  have hk2_L0 : (L0.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1 := by omega
+  have hsL0 : ∑ v ∈ L0, ((F.filter (v ∈ ·)).card - 1) = 11 := by omega
+  have hlin_L0 : ∀ B ∈ F.erase L0, (L0 ∩ B).card = 1 :=
+    fun _ hB => card_twelve_five_linear_edge_inter_eq_one hF h12 hL0F hsL0 hB
+  exact ⟨⟨A0, hA0F, hdisjA0, hk2_A0, hk3_A0, hk4_A0⟩,
+    ⟨L0, hL0F, hk2_L0, hk3_L0, hk4_L0, hsL0, hlin_L0⟩⟩
+
+#print axioms card_twelve_five_v19_n4_nine_edge_spectrum_balance
+#print axioms card_twelve_five_v19_n4_nine_exists_k4_four_and_linear_k4_two
+
 #print axioms erdosLovasz_five_triple_avoid_ge_three
 #print axioms card_twelve_five_ordered_inter_excess_eq
 #print axioms card_twelve_five_linear_edge_inter_eq_one

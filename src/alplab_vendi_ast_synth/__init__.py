@@ -62,3 +62,12 @@ from .vendi_egraph_entropy_pruner import (
     prune_egraph_vendi_entropy,
     run_cift01_vendi_egraph_benchmark,
 )
+
+from .vendi_quadruple_cooccur_hypergraph_pruner import (
+    QuadrupleCooccurAuditMetrics,
+    build_12cand_multihub_ast_suite,
+    compute_quadruple_incidence_duality,
+    k4_quadruple_cooccur_vendi_gate_bps,
+    prune_ast_candidates_quadruple_cooccur_vendi,
+    run_quadruple_cooccur_benchmark,
+)
