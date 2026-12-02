@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # ProofGate Gate 6.9 v2.1 Adversarial Closure Soundness (G69-V21-D1..D6)
 Task ID : IS-AALPESS-E0EC69 (IS-K4-G69-GH-SARIF-ACTION-02)

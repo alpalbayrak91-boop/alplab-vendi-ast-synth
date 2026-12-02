@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: MIT
 """Comprehensive test suite for ProofGate Gate 6.9 v2.0 SARIF Action & Alpess/BorsaLab AST Pool.
 
 Task ID : IS-AALPESS-E0EC69 (IS-K4-G69-GH-SARIF-ACTION-02)

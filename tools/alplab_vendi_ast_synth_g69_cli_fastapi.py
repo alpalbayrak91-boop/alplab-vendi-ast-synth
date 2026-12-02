@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: MIT
 """ProofGate Gate 6.9 v2.0 Hardened (PDG + Schur-PSD Vendi + Incumbent-as-Ingredient + SARIF v2.1.0).
 
 Task ID  : IS-AALPESS-E0EC69 (IS-K4-G69-GH-SARIF-ACTION-02)
