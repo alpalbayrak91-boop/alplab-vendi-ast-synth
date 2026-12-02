@@ -80,7 +80,9 @@ class TestV730SemverManifestParityAuditor(unittest.TestCase):
                 audit_v730_semver_and_release_manifest(tmp_root)
 
     def test_04_lean4_trust0_zero_axiom_proof_check(self) -> None:
-        lean_bin = shutil.which("lean") or "/home/alp/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean"
+        elan_v436 = pathlib.Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.36.0" / "bin" / "lean"
+        elan_bin = pathlib.Path.home() / ".elan" / "bin" / "lean"
+        lean_bin = shutil.which("lean") or (str(elan_v436) if elan_v436.is_file() else str(elan_bin))
         lean_file = REPO_ROOT / "formal" / "Konu4V730SemverManifestParitySoundness.lean"
         self.assertTrue(lean_file.is_file())
         if not pathlib.Path(lean_bin).exists():
