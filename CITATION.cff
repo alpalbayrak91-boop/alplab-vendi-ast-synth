@@ -1,12 +1,13 @@
 cff-version: 1.2.0
 message: "If you use alplab-vendi-ast-synth in your research, please cite it using this metadata."
-title: "alplab-vendi-ast-synth: EvoMem-GabaReplay AST Co-Evolution, Exact-Rational Hash-Consed DAG EqSat, Leave-One-Out VAS_2 Sybil Gate, and Lean 4.36.0 Soundness Suite"
-version: "3.2.0"
-date-released: "2026-11-28"
+title: "alplab-vendi-ast-synth: Vendi-Guided AST Co-Evolution, Exact-Rational DAG EqSat, RFC 9162 Legendre Duality, and Lean 4.36.0 Soundness Suite"
+version: "7.3.0"
+date-released: "2026-12-01"
 license: "MIT"
 repository-code: "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth"
 url: "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth"
 authors:
   - family-names: "Albayrak"
-    given-names: "Mehmet Alp"
+    given-names: "Alp"
+    affiliation: "Independent researcher, Istanbul, Türkiye"
     orcid: "https://orcid.org/0009-0008-9737-4477"

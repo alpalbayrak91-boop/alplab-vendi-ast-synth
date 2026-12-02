@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v3.2.0: EvoMem-GabaReplay Cross-Episode AST Co-Evolution,
+"""alplab-vendi-ast-synth v7.3.0: EvoMem-GabaReplay Cross-Episode AST Co-Evolution,
 Exact-Rational Hash-Consed DAG EqSat, Leave-One-Out VAS_2 Sybil Gate,
 OASIS SARIF v2.1.0 Cloud Run Microservice, and Pure-Init Lean 4.36.0 Soundness Proofs.
 """
 
-__version__ = "3.2.0"
+__version__ = "7.3.0"
 
 from ._evomem_vas_core_v32 import (
     ExactRatEqSatSplicerV32,
@@ -71,4 +71,14 @@ from .vendi_quadruple_cooccur_hypergraph_pruner import (
     k4_quadruple_cooccur_vendi_gate_bps,
     prune_ast_candidates_quadruple_cooccur_vendi,
     run_quadruple_cooccur_benchmark,
+)
+
+from .rfc9162_legendre_duality_and_bfile_v73 import (
+    largest_pow2_lt,
+    ceil_log2,
+)
+from .v730_semver_manifest_parity_auditor import (
+    CANONICAL_V730_RELEASE_ASSETS,
+    audit_v730_semver_and_release_manifest,
+    parse_strict_semver,
 )

@@ -1,4 +1,4 @@
-# alplab-vendi-ast-synth (v7.1.0)
+# alplab-vendi-ast-synth (v7.3.0)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10--3.13](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776AB.svg)](https://www.python.org/)
@@ -6,6 +6,12 @@
 [![SARIF v2.1.0](https://img.shields.io/badge/OASIS_SARIF-v2.1.0-informational.svg)](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html)
 
 Zero-dependency MIT-licensed Python 3.10+ and Pure-Init Lean 4.36.0 (`--trust=0`, `0 sorryAx`) toolkit for **EvoMem-GabaReplay Cross-Episode AST Co-Evolution**, **Exact-Rational (`Fraction`) Hash-Consed DAG Equality Saturation**, **O(n^2) Frobenius Leave-One-Out Vendi Anomaly Score (`VAS_2`) Sybil Subpopulation Detection**, **Dual-Tier Def-Use ExactRat AST Fingerprinting**, and **Stateless OASIS SARIF v2.1.0 HTTP/CLI Verification (`/v1/synth/evomem-vas-dag`)**.
+
+## Highlights in v7.3.0 — RFC 9162 Legendre Inclusion-Consistency Duality, Ed25519 Subgroup Batch Verifier & `2^m`-Torsion Lean 4.36.0 Suite
+
+- **Pointwise RFC 9162 Inclusion-Consistency Duality & `n = 1..16384` Verification** (`src/alplab_vendi_ast_synth/rfc9162_legendre_duality_and_bfile_v73.py`, `src/alplab_vendi_ast_synth/rfc9162_oeis_audit_and_torsion_pr_v72.py`): Proves `len(PROOF(m, D_n)) = len(PATH(m - 1, D_n)) - v_2(m) + 1 - [m is power of 2]` (`1 <= m < n`), Legendre valuation cancellation `v_2((n - 1)!) + A000120(n - 1) = n - 1`, and `K_RFC9162(n) = A006520(n - 1) + A000788(n - 1) - A029837(n)` (`K(1000) = 9974`, `K(4096) = 49140`, `K(10000) = 136306`, `K(16384) = 229362`).
+- **WebCrypto Ed25519 Prime-Subgroup Odd-Scalar Batch Verifier** (`src/alplab_vendi_ast_synth/webcrypto_ed25519_merkle_v71.py`, `tools/webcrypto_ed25519_merkle_1000iter_vitrin_v71.mjs`): Closes cofactor-`8` coset-torsion consensus splits via prime-subgroup key admission (`[L]A == O`) and odd-scalar batch randomizers (`z_i |= 1`) over streaming dyadic RFC 9162 Merkle frontiers.
+- **Pure-Init Lean 4.36.0 (`--trust=0`) & `2`-Primary Torsion Hensel/Klein-4 Tower** (`formal/Konu4Ed25519WebCryptoMerkleTrust0Soundness.lean`, `formal/Konu4OeisKrfc9162SackinBridgeSoundness.lean`, `formal/Konu4Krfc9162LegendreDualityAnd2PowTorsionSoundness.lean`, `formal/Konu4V730SemverManifestParitySoundness.lean`): Constructive kernel-checked proofs covering Ed25519 subgroup batch soundness, Sackin/Legendre tree duality, `2^m`-torsion odd-power permutations, and 5-surface SemVer release-manifest parity.
 
 ## Highlights in v7.1.0 — 10/10 Certified ROVER + `chess.json` Global Optima & Standalone `extraction-gym` Patch
 
