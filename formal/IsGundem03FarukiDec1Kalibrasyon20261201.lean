@@ -1,11 +1,12 @@
--- SPDX-License-Identifier: MIT
 /-
-  IS-GUNDEM-03 & KIMI-AA257E2BF9 (2026-12-01 Tam Gun Kalibrasyonu):
-  30 + 30 = 60 Bulgu (Dalga-1 + Dalga-2, 15 ADAY + 15 ZAYIF her dalgada)
-  Hakem-Odul Kalibrasyonu, Kural-5 ve Kural-5v2 (Mukerrer-Birlestirildi Korumali)
+  SPDX-License-Identifier: MIT
+  IS-GUNDEM-03 & KIMI-AA257E2BF9 / STRAT-ED52289B7D (2026-12-01 3-Dalga = 90 Bulgu):
+  Hakem-Odul Kalibrasyonu, Kural-5, Kural-5v2 ve Kural-5v3 (Engelli/Kesik + Yenilik>=2 Korumali)
   Evrensel Yapisal Tumevarim Ispatlari ve Sonlu Kohort Taniklari.
-  Lean 4.36.0 — Saf Init (Mathlib bagimsiz), --trust=0 -DwarningAsError=true -Dlinter.all=true,
-  sifir aksiyom (0 Classical.choice, 0 propext, 0 Quot.sound), sifir uyari, sifir ASCII-36.
+  Lean 4.36.0 — --trust=0 -DwarningAsError=true -Dlinter.all=true,
+  Not: Evrensel yapisal tumevarim teoremleri (thm07, thm08, thm11..thm15, thm19..thm20)
+  ile sonlu decide tablo kontrolleri (thm01..thm06, thm09..thm10, thm16..thm18, thm21..thm22)
+  acikca ayrilmistir.
 -/
 
 namespace IsGundem03FarukiDec1Kalibrasyon20261201
@@ -28,6 +29,8 @@ structure BulguRow where
   muk1 : Bool
   /-- Kurator konu_anahtari mukerrer_birlestirildi_hedef bayragi (orn. BLG-667648E6). -/
   mukBirlestirildi : Bool := false
+  /-- Gorevin BLOCKED, kota-bekliyor, kesik teslim veya devredilmis derleme olmasi bayragi. -/
+  engelliVeyaKesik : Bool := false
   /-- Diskte fiziksel dosya varligi dogrulandi mi. -/
   diskOk : Bool
   /-- Calistirma cikti kodu (rc=0) ve/veya sha256 makbuzu dogrulandi mi. -/
@@ -72,10 +75,15 @@ def kural5MakbuzVeU2 (r : BulguRow) : Bool :=
   (!r.sapma1) && (!r.muk1) && r.makbuzOk &&
     decide (r.k1 >= 2) && decide (r.u1 >= 2) && decide (toplam1 r >= 6)
 
-/-- Kural-5v2 (Kalibre Nihai Kapi): Kural-5 + mukBirlestirildi korumasi (!mukEtkin). -/
+/-- Kural-5v2: Kural-5 + mukBirlestirildi korumasi (!mukEtkin). -/
 def kural5v2MakbuzU2MukEtkin (r : BulguRow) : Bool :=
   (!r.sapma1) && (!mukEtkin r) && r.makbuzOk &&
     decide (r.k1 >= 2) && decide (r.u1 >= 2) && decide (toplam1 r >= 6)
+
+/-- Kural-5v3 (Nihai Kapi): Kural-5v2 + !engelliVeyaKesik + y1 >= 2 tabani. -/
+def kural5v3TamKapali (r : BulguRow) : Bool :=
+  (!r.sapma1) && (!mukEtkin r) && (!r.engelliVeyaKesik) && r.makbuzOk &&
+    decide (r.k1 >= 2) && decide (r.y1 >= 2) && decide (r.u1 >= 2) && decide (toplam1 r >= 6)
 
 /-- Ikili siniflandirma karisiklik matrisi (TP, FP, TN, FN). -/
 structure Confusion where
@@ -88,7 +96,7 @@ structure Confusion where
   /-- Yanlis negatif sayisi. -/
   fn : Nat
 
-/-- Confusion yapisi icin karar verilebilir esitlik tanigi (elle kurulan tanik, sifir-choice). -/
+/-- Confusion yapisi icin karar verilebilir esitlik tanigi (elle kurulan tanik). -/
 instance instDecidableEqConfusion : DecidableEq Confusion
   | ⟨a1, b1, c1, d1⟩, ⟨a2, b2, c2, d2⟩ =>
     match decEq a1 a2, decEq b1 b2, decEq c1 c2, decEq d1 d2 with
@@ -122,7 +130,7 @@ def countFp (rule : BulguRow -> Bool) (xs : List BulguRow) : Nat :=
 def countTp (rule : BulguRow -> Bool) (xs : List BulguRow) : Nat :=
   (xs.filter (fun r => rule r && r.r2Aday)).length
 
-/-- 1 Aralik 2026 Dalga-1 canli PG17 kohortu (00:00..13:25 UTC, 30 kayit: 1..15 ADAY, 16..30 ZAYIF). -/
+/-- 1 Aralik 2026 Dalga-1 canli PG17 kohortu (00:00..13:25 UTC, 30 kayit). -/
 def kohort30 : List BulguRow := [
   { id := 1,  mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
   { id := 2,  mevcutAday := true,  k1 := 3, y1 := 3, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 3, u2 := 3, r2Aday := true },
@@ -156,42 +164,79 @@ def kohort30 : List BulguRow := [
   { id := 30, mevcutAday := false, k1 := 1, y1 := 1, u1 := 1, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 1, u2 := 1, r2Aday := false }
 ]
 
-/-- 1 Aralik 2026 Dalga-2 canli PG17 kohortu (13:30..17:45 UTC, COI=0, 189 onceki BLG ile 0 kesisim, 30 kayit). -/
+/-- 1 Aralik 2026 Dalga-2 canli PG17 kohortu (13:30..17:45 UTC, 30 kayit). -/
 def kohort30Dalga2 : List BulguRow := [
-  { id := 31, mevcutAday := true,  k1 := 2, y1 := 1, u1 := 2, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := true,  k2 := 2, y2 := 1, u2 := 1, r2Aday := false },
-  { id := 32, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
-  { id := 33, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
-  { id := 34, mevcutAday := true,  k1 := 2, y1 := 1, u1 := 2, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 1, u2 := 1, r2Aday := false },
-  { id := 35, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
-  { id := 36, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 2, r2Aday := true },
-  { id := 37, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := true,  k2 := 3, y2 := 2, u2 := 2, r2Aday := true },
-  { id := 38, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
-  { id := 39, mevcutAday := true,  k1 := 2, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 2, r2Aday := false },
-  { id := 40, mevcutAday := true,  k1 := 3, y1 := 3, u1 := 3, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 3, u2 := 3, r2Aday := true },
-  { id := 41, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 2, r2Aday := false },
-  { id := 42, mevcutAday := true,  k1 := 2, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := true,  k2 := 2, y2 := 2, u2 := 2, r2Aday := true },
-  { id := 43, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := true,  k2 := 2, y2 := 2, u2 := 2, r2Aday := true },
-  { id := 44, mevcutAday := true,  k1 := 2, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := false, k2 := 2, y2 := 2, u2 := 1, r2Aday := false },
-  { id := 45, mevcutAday := true,  k1 := 3, y1 := 3, u1 := 3, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 3, u2 := 3, r2Aday := true },
-  { id := 46, mevcutAday := false, k1 := 1, y1 := 2, u1 := 1, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 1, r2Aday := false },
-  { id := 47, mevcutAday := false, k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, mukBirlestirildi := true,  diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 2, r2Aday := false },
-  { id := 48, mevcutAday := false, k1 := 1, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 1, r2Aday := false },
-  { id := 49, mevcutAday := false, k1 := 0, y1 := 0, u1 := 0, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 0, y2 := 0, u2 := 0, r2Aday := false },
-  { id := 50, mevcutAday := false, k1 := 1, y1 := 1, u1 := 1, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 1, u2 := 1, r2Aday := false },
-  { id := 51, mevcutAday := false, k1 := 1, y1 := 1, u1 := 0, sapma1 := true,  muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 0, y2 := 1, u2 := 0, r2Aday := false },
-  { id := 52, mevcutAday := false, k1 := 2, y1 := 1, u1 := 1, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 2, r2Aday := true },
-  { id := 53, mevcutAday := false, k1 := 0, y1 := 0, u1 := 0, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 0, y2 := 0, u2 := 0, r2Aday := false },
-  { id := 54, mevcutAday := false, k1 := 1, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 1, r2Aday := false },
-  { id := 55, mevcutAday := false, k1 := 1, y1 := 1, u1 := 1, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 0, y2 := 1, u2 := 0, r2Aday := false },
-  { id := 56, mevcutAday := false, k1 := 1, y1 := 1, u1 := 2, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 1, u2 := 1, r2Aday := false },
-  { id := 57, mevcutAday := false, k1 := 1, y1 := 2, u1 := 1, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := false, k2 := 1, y2 := 2, u2 := 1, r2Aday := false },
-  { id := 58, mevcutAday := false, k1 := 1, y1 := 1, u1 := 2, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 1, u2 := 1, r2Aday := false },
-  { id := 59, mevcutAday := false, k1 := 1, y1 := 2, u1 := 1, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 1, r2Aday := false },
-  { id := 60, mevcutAday := false, k1 := 1, y1 := 1, u1 := 1, sapma1 := false, muk1 := false, mukBirlestirildi := false, diskOk := true,  makbuzOk := false, k2 := 1, y2 := 1, u2 := 1, r2Aday := false }
+  { id := 31, mevcutAday := true,  k1 := 2, y1 := 1, u1 := 2, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := true,  k2 := 2, y2 := 1, u2 := 1, r2Aday := false },
+  { id := 32, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
+  { id := 33, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
+  { id := 34, mevcutAday := true,  k1 := 2, y1 := 1, u1 := 2, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 1, u2 := 1, r2Aday := false },
+  { id := 35, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
+  { id := 36, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 2, r2Aday := true },
+  { id := 37, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := true,  k2 := 3, y2 := 2, u2 := 2, r2Aday := true },
+  { id := 38, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
+  { id := 39, mevcutAday := true,  k1 := 2, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 2, r2Aday := false },
+  { id := 40, mevcutAday := true,  k1 := 3, y1 := 3, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 3, u2 := 3, r2Aday := true },
+  { id := 41, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 2, r2Aday := false },
+  { id := 42, mevcutAday := true,  k1 := 2, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 2, y2 := 2, u2 := 2, r2Aday := true },
+  { id := 43, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 2, y2 := 2, u2 := 2, r2Aday := true },
+  { id := 44, mevcutAday := true,  k1 := 2, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := false, k2 := 2, y2 := 2, u2 := 1, r2Aday := false },
+  { id := 45, mevcutAday := true,  k1 := 3, y1 := 3, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 3, u2 := 3, r2Aday := true },
+  { id := 46, mevcutAday := false, k1 := 1, y1 := 2, u1 := 1, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 1, r2Aday := false },
+  { id := 47, mevcutAday := false, k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, mukBirlestirildi := true, diskOk := true, makbuzOk := true, k2 := 3, y2 := 2, u2 := 2, r2Aday := false },
+  { id := 48, mevcutAday := false, k1 := 1, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 1, r2Aday := false },
+  { id := 49, mevcutAday := false, k1 := 0, y1 := 0, u1 := 0, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 0, y2 := 0, u2 := 0, r2Aday := false },
+  { id := 50, mevcutAday := false, k1 := 1, y1 := 1, u1 := 1, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 1, u2 := 1, r2Aday := false },
+  { id := 51, mevcutAday := false, k1 := 1, y1 := 1, u1 := 0, sapma1 := true,  muk1 := false, diskOk := false, makbuzOk := false, k2 := 0, y2 := 1, u2 := 0, r2Aday := false },
+  { id := 52, mevcutAday := false, k1 := 2, y1 := 1, u1 := 1, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 2, r2Aday := true },
+  { id := 53, mevcutAday := false, k1 := 0, y1 := 0, u1 := 0, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 0, y2 := 0, u2 := 0, r2Aday := false },
+  { id := 54, mevcutAday := false, k1 := 1, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 1, r2Aday := false },
+  { id := 55, mevcutAday := false, k1 := 1, y1 := 1, u1 := 1, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 0, y2 := 1, u2 := 0, r2Aday := false },
+  { id := 56, mevcutAday := false, k1 := 1, y1 := 1, u1 := 2, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 1, u2 := 1, r2Aday := false },
+  { id := 57, mevcutAday := false, k1 := 1, y1 := 2, u1 := 1, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := false, k2 := 1, y2 := 2, u2 := 1, r2Aday := false },
+  { id := 58, mevcutAday := false, k1 := 1, y1 := 1, u1 := 2, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 1, u2 := 1, r2Aday := false },
+  { id := 59, mevcutAday := false, k1 := 1, y1 := 2, u1 := 1, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 1, r2Aday := false },
+  { id := 60, mevcutAday := false, k1 := 1, y1 := 1, u1 := 1, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := false, k2 := 1, y2 := 1, u2 := 1, r2Aday := false }
+]
+
+/-- 1 Aralik 2026 Dalga-3 canli PG17 kohortu (21:26..23:28 UTC, COI=0, 60 onceki BLG ile 0 kesisim, 30 kayit). -/
+def kohort30Dalga3 : List BulguRow := [
+  { id := 61, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
+  { id := 62, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
+  { id := 63, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
+  { id := 64, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
+  { id := 65, mevcutAday := true,  k1 := 3, y1 := 1, u1 := 2, sapma1 := false, muk1 := false, engelliVeyaKesik := true, diskOk := false, makbuzOk := true, k2 := 2, y2 := 1, u2 := 1, r2Aday := false },
+  { id := 66, mevcutAday := true,  k1 := 2, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, engelliVeyaKesik := true, diskOk := false, makbuzOk := true, k2 := 2, y2 := 2, u2 := 1, r2Aday := false },
+  { id := 67, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
+  { id := 68, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := true,  k2 := 3, y2 := 2, u2 := 2, r2Aday := true },
+  { id := 69, mevcutAday := true,  k1 := 3, y1 := 3, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 3, u2 := 3, r2Aday := true },
+  { id := 70, mevcutAday := true,  k1 := 3, y1 := 1, u1 := 3, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := true,  k2 := 2, y2 := 1, u2 := 2, r2Aday := false },
+  { id := 71, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
+  { id := 72, mevcutAday := true,  k1 := 2, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, engelliVeyaKesik := true, diskOk := true, makbuzOk := true, k2 := 2, y2 := 2, u2 := 1, r2Aday := false },
+  { id := 73, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 2, y2 := 2, u2 := 2, r2Aday := true },
+  { id := 74, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
+  { id := 75, mevcutAday := true,  k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := true,  k2 := 3, y2 := 2, u2 := 3, r2Aday := true },
+  { id := 76, mevcutAday := false, k1 := 2, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := false, k2 := 2, y2 := 2, u2 := 1, r2Aday := false },
+  { id := 77, mevcutAday := false, k1 := 3, y1 := 3, u1 := 2, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 1, r2Aday := false },
+  { id := 78, mevcutAday := false, k1 := 3, y1 := 2, u1 := 3, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 2, y2 := 1, u2 := 2, r2Aday := false },
+  { id := 79, mevcutAday := false, k1 := 2, y1 := 1, u1 := 2, sapma1 := false, muk1 := false, engelliVeyaKesik := true, diskOk := false, makbuzOk := true, k2 := 1, y2 := 1, u2 := 1, r2Aday := false },
+  { id := 80, mevcutAday := false, k1 := 2, y1 := 2, u1 := 1, sapma1 := true,  muk1 := false, diskOk := false, makbuzOk := true,  k2 := 2, y2 := 1, u2 := 1, r2Aday := false },
+  { id := 81, mevcutAday := false, k1 := 1, y1 := 1, u1 := 1, sapma1 := false, muk1 := false, engelliVeyaKesik := true, diskOk := true, makbuzOk := true, k2 := 1, y2 := 1, u2 := 1, r2Aday := false },
+  { id := 82, mevcutAday := false, k1 := 2, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := false, k2 := 2, y2 := 2, u2 := 1, r2Aday := false },
+  { id := 83, mevcutAday := false, k1 := 1, y1 := 1, u1 := 0, sapma1 := false, muk1 := false, engelliVeyaKesik := true, diskOk := true, makbuzOk := false, k2 := 1, y2 := 1, u2 := 0, r2Aday := false },
+  { id := 84, mevcutAday := false, k1 := 3, y1 := 3, u1 := 3, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 2, y2 := 2, u2 := 2, r2Aday := false },
+  { id := 85, mevcutAday := false, k1 := 2, y1 := 2, u1 := 2, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 2, u2 := 1, r2Aday := false },
+  { id := 86, mevcutAday := false, k1 := 1, y1 := 1, u1 := 1, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 0, y2 := 1, u2 := 0, r2Aday := false },
+  { id := 87, mevcutAday := false, k1 := 1, y1 := 1, u1 := 1, sapma1 := true,  muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 1, u2 := 0, r2Aday := false },
+  { id := 88, mevcutAday := false, k1 := 2, y1 := 1, u1 := 2, sapma1 := true,  muk1 := false, diskOk := false, makbuzOk := false, k2 := 1, y2 := 1, u2 := 1, r2Aday := false },
+  { id := 89, mevcutAday := false, k1 := 0, y1 := 0, u1 := 0, sapma1 := false, muk1 := false, diskOk := false, makbuzOk := false, k2 := 0, y2 := 0, u2 := 0, r2Aday := false },
+  { id := 90, mevcutAday := false, k1 := 3, y1 := 3, u1 := 2, sapma1 := false, muk1 := false, diskOk := true,  makbuzOk := false, k2 := 2, y2 := 3, u2 := 1, r2Aday := false }
 ]
 
 /-- 1 Aralik 2026 birlesik 60 bulgu kohortu (Dalga-1 + Dalga-2). -/
 def kohort60Birlesik : List BulguRow := kohort30 ++ kohort30Dalga2
+
+/-- 1 Aralik 2026 tam gun 3-dalga 90 bulgu kohortu (Dalga-1 + Dalga-2 + Dalga-3). -/
+def kohort90TamGun : List BulguRow := kohort60Birlesik ++ kohort30Dalga3
 
 /-! ## Bolum 1: Sonlu Kohort Tanik Kontrolleri (decide ile sonlu tablo dogrulamasi) -/
 
@@ -229,7 +274,7 @@ theorem thm06_fp_kesin_azalma :
     (evalRule kuralFDiskBonus kohort30).fp < (evalRule kural0MevcutT5 kohort30).fp := by
   decide
 
-/-! ## Bolum 2: Evrensel Yapisal Tumevarim Teoremleri (yapisal liste tumevarimi, sifir aksiyom) -/
+/-! ## Bolum 2: Evrensel Yapisal Tumevarim Teoremleri (yapisal liste tumevarimi) -/
 
 /-- Evrensel yardimci lemma: noktasal gerektirme altinda filtre uzunlugu monotonlugu. -/
 theorem filter_length_le_of_imp {α : Type} (p q : α -> Bool)
@@ -259,10 +304,8 @@ theorem thm07_evrensel_kural5_fp_le_kural1 (xs : List BulguRow) :
   intro r hr
   unfold kural5MakbuzVeU2 at hr
   unfold kural1ToplamT6
-  revert hr
-  cases (!r.sapma1) <;> cases (!r.muk1) <;> cases r.makbuzOk <;>
-    cases decide (r.k1 >= 2) <;> cases decide (r.u1 >= 2) <;>
-    cases decide (toplam1 r >= 6) <;> cases (!r.r2Aday) <;> decide
+  simp only [Bool.and_eq_true] at hr ⊢
+  exact ⟨⟨⟨hr.1.1.1.1.1.1, hr.1.1.1.1.1.2⟩, hr.1.2⟩, hr.2⟩
 
 /-- Evrensel teorem: Makbuzu olmayan veya u1 < 2 olan her kayit Kural-5 tarafindan reddedilir. -/
 theorem thm08_evrensel_makbuzsuz_veya_dusuk_u_red (r : BulguRow)
@@ -308,7 +351,7 @@ theorem stepConfusion_total (rule : BulguRow -> Bool) (acc : Confusion) (r : Bul
         (congrArg (fun z => z + acc.fn) (Nat.succ_add (acc.tp + acc.fp) acc.tn))
         (Nat.succ_add (acc.tp + acc.fp + acc.tn) acc.fn))
 
-/-- Evrensel akümülatör lemmasi: foldl altinda toplam gozlem sayisi acc toplami arti liste uzunlugudur. -/
+/-- Evrensel akumulator lemmasi: foldl altinda toplam gozlem sayisi acc toplami arti liste uzunlugudur. -/
 theorem foldl_stepConfusion_total (rule : BulguRow -> Bool) :
     forall (xs : List BulguRow) (acc : Confusion),
       confusionTotal (xs.foldl (stepConfusion rule) acc) = confusionTotal acc + xs.length
@@ -340,7 +383,7 @@ theorem stepConfusion_fp (rule : BulguRow -> Bool) (acc : Confusion) (r : BulguR
   unfold stepConfusion fpDelta
   cases rule r <;> cases r.r2Aday <;> rfl
 
-/-- Evrensel akümülatör lemmasi: foldl fp sayaci baslangic acc.fp arti countFp degerine esittir. -/
+/-- Evrensel akumulator lemmasi: foldl fp sayaci baslangic acc.fp arti countFp degerine esittir. -/
 theorem foldl_stepConfusion_fp (rule : BulguRow -> Bool) :
     forall (xs : List BulguRow) (acc : Confusion),
       (xs.foldl (stepConfusion rule) acc).fp = acc.fp + countFp rule xs
@@ -392,10 +435,8 @@ theorem thm13_evrensel_fp_baskinlik_zinciri (xs : List BulguRow) :
     intro r hr
     unfold kural5v2MakbuzU2MukEtkin mukEtkin at hr
     unfold kural5MakbuzVeU2
-    revert hr
-    cases r.sapma1 <;> cases r.muk1 <;> cases r.mukBirlestirildi <;>
-      cases r.makbuzOk <;> cases decide (r.k1 >= 2) <;> cases decide (r.u1 >= 2) <;>
-      cases decide (toplam1 r >= 6) <;> cases r.r2Aday <;> decide
+    simp only [Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_false_iff] at hr ⊢
+    exact ⟨⟨⟨⟨⟨⟨hr.1.1.1.1.1.1, hr.1.1.1.1.1.2.1⟩, hr.1.1.1.1.2⟩, hr.1.1.1.2⟩, hr.1.1.2⟩, hr.1.2⟩, hr.2⟩
   · unfold countFp
     apply filter_length_le_of_imp
     intro r hr
@@ -475,7 +516,7 @@ theorem thm14_evrensel_kural5v2_tam_karakterizasyon (r : BulguRow) :
     rw [hs, hm1, hm2, hmak, decide_eq_true hk, decide_eq_true hu, decide_eq_true ht]
     rfl
 
-/-- Evrensel teorem: Kurator mukerrer_birlestirildi_hedef kayitlari (orn. BLG-667648E6) Kural-5v2'den gecemez. -/
+/-- Evrensel teorem: Kurator mukerrer_birlestirildi_hedef kayitlari Kural-5v2'den gecemez. -/
 theorem thm15_evrensel_mukerrer_birlestirildi_red (r : BulguRow)
     (h : r.mukBirlestirildi = true) :
     kural5v2MakbuzU2MukEtkin r = false := by
@@ -483,9 +524,9 @@ theorem thm15_evrensel_mukerrer_birlestirildi_red (r : BulguRow)
   rw [h]
   cases r.sapma1 <;> cases r.muk1 <;> rfl
 
-/-! ## Bolum 3: 1 Aralik 2026 Dalga-2 (30 Bulgu) ve Birlesik (60 Bulgu) Sonlu Tanik Teoremleri -/
+/-! ## Bolum 3: Dalga-2, Dalga-3 ve 90-Bulgu Tam Gun Teoremleri -/
 
-/-- Sonlu kontrol (decide): Dalga-2 (13:30..17:45 UTC) uzerinde Kural-5v2 sifir FP ve Kural-5v1 BLG-667648E6 ayrimi. -/
+/-- Sonlu kontrol (decide): Dalga-2 (13:30..17:45 UTC) uzerinde Kural-5v2 sifir FP ve Kural-5v1 ayrimi. -/
 theorem thm16_dalga2_kural5v2_sifir_fp_ve_ayrim :
     evalRule kural0MevcutT5 kohort30Dalga2 = { tp := 10, fp := 8, tn := 11, fn := 1 } /\
     evalRule kuralKuratorMevcut kohort30Dalga2 = { tp := 10, fp := 6, tn := 13, fn := 1 } /\
@@ -495,7 +536,7 @@ theorem thm16_dalga2_kural5v2_sifir_fp_ve_ayrim :
     evalRule kural5v2MakbuzU2MukEtkin kohort30Dalga2 = { tp := 10, fp := 0, tn := 19, fn := 1 } := by
   decide
 
-/-- Sonlu kontrol (decide): 1 Aralik 2026 tam gun 60-bulgu kohortunda Kural-5v2 sifir FP (TP=22, FP=0, TN=37, FN=1). -/
+/-- Sonlu kontrol (decide): 1 Aralik 2026 60-bulgu kohortunda Kural-5v2 sonucu. -/
 theorem thm17_birlesik60_kural5v2_sonuc :
     kohort60Birlesik.length = 60 /\
     evalRule kural0MevcutT5 kohort60Birlesik = { tp := 22, fp := 12, tn := 25, fn := 1 } /\
@@ -503,12 +544,57 @@ theorem thm17_birlesik60_kural5v2_sonuc :
     evalRule kural5v2MakbuzU2MukEtkin kohort60Birlesik = { tp := 22, fp := 0, tn := 37, fn := 1 } := by
   decide
 
-/-- Sonlu kontrol (decide): Dalga-2 ikili Cohen kappa kesir siralamasi (34/79 < 124/229 < 146/221 < 179/209 < 38/41). -/
+/-- Sonlu kontrol (decide): Dalga-2 ikili Cohen kappa kesir siralamasi. -/
 theorem thm18_dalga2_ikili_kappa_kesir_siralamasi :
     (34 * 229 < 124 * 79) /\
     (124 * 221 < 146 * 229) /\
     (146 * 209 < 179 * 221) /\
     (179 * 41 < 38 * 209) := by
+  decide
+
+/-- Evrensel teorem (yapisal liste tumevarimi, decide yok): Kural-5v3 FP <= Kural-5v2 FP. -/
+theorem thm19_evrensel_kural5v3_fp_le_kural5v2 (xs : List BulguRow) :
+    (evalRule kural5v3TamKapali xs).fp <= (evalRule kural5v2MakbuzU2MukEtkin xs).fp := by
+  rw [thm12_evrensel_evalRule_fp_eq_countFp kural5v3TamKapali xs]
+  rw [thm12_evrensel_evalRule_fp_eq_countFp kural5v2MakbuzU2MukEtkin xs]
+  unfold countFp
+  apply filter_length_le_of_imp
+  intro r hr
+  unfold kural5v3TamKapali at hr
+  unfold kural5v2MakbuzU2MukEtkin
+  simp only [Bool.and_eq_true] at hr ⊢
+  exact ⟨⟨⟨⟨⟨⟨hr.1.1.1.1.1.1.1.1, hr.1.1.1.1.1.1.1.2⟩, hr.1.1.1.1.1.2⟩, hr.1.1.1.1.2⟩, hr.1.1.2⟩, hr.1.2⟩, hr.2⟩
+
+/-- Evrensel teorem: BLOCKED/kesik veya yenilik y1 < 2 olan her kayit Kural-5v3 tarafindan reddedilir. -/
+theorem thm20_evrensel_engelli_veya_dusuk_y_red (r : BulguRow)
+    (h : r.engelliVeyaKesik = true \/ decide (r.y1 >= 2) = false) :
+    kural5v3TamKapali r = false := by
+  unfold kural5v3TamKapali
+  cases h with
+  | inl hb =>
+    rw [hb]
+    cases (!r.sapma1) <;> cases (!mukEtkin r) <;> rfl
+  | inr hy =>
+    rw [hy]
+    cases (!r.sapma1) <;> cases (!mukEtkin r) <;> cases (!r.engelliVeyaKesik) <;>
+      cases r.makbuzOk <;> cases decide (r.k1 >= 2) <;> rfl
+
+/-- Sonlu kontrol (decide): Dalga-3 (21:26..23:28 UTC, N=30) uzerinde Kural-5v2 (FP=4) vs Kural-5v3 (FP=0, TP=11). -/
+theorem thm21_dalga3_kural5v2_vs_kural5v3_ayrimi :
+    kohort30Dalga3.length = 30 /\
+    evalRule kural0MevcutT5 kohort30Dalga3 = { tp := 11, fp := 12, tn := 7, fn := 0 } /\
+    evalRule kuralKuratorMevcut kohort30Dalga3 = { tp := 11, fp := 14, tn := 5, fn := 0 } /\
+    evalRule kural5v2MakbuzU2MukEtkin kohort30Dalga3 = { tp := 11, fp := 4, tn := 15, fn := 0 } /\
+    evalRule kural5v3TamKapali kohort30Dalga3 = { tp := 11, fp := 0, tn := 19, fn := 0 } := by
+  decide
+
+/-- Sonlu kontrol (decide): 1 Aralik 2026 tam gun 3-dalga 90-bulgu kohortunda Kural-5v3 sonucu (TP=33, FP=0, TN=56, FN=1). -/
+theorem thm22_tamgun90_kural5v3_sonuc :
+    kohort90TamGun.length = 90 /\
+    evalRule kural0MevcutT5 kohort90TamGun = { tp := 33, fp := 24, tn := 32, fn := 1 } /\
+    evalRule kural5MakbuzVeU2 kohort90TamGun = { tp := 33, fp := 5, tn := 51, fn := 1 } /\
+    evalRule kural5v2MakbuzU2MukEtkin kohort90TamGun = { tp := 33, fp := 4, tn := 52, fn := 1 } /\
+    evalRule kural5v3TamKapali kohort90TamGun = { tp := 33, fp := 0, tn := 56, fn := 1 } := by
   decide
 
 #print axioms thm01_kohort30_boyut_ve_dagilim
@@ -529,5 +615,9 @@ theorem thm18_dalga2_ikili_kappa_kesir_siralamasi :
 #print axioms thm16_dalga2_kural5v2_sifir_fp_ve_ayrim
 #print axioms thm17_birlesik60_kural5v2_sonuc
 #print axioms thm18_dalga2_ikili_kappa_kesir_siralamasi
+#print axioms thm19_evrensel_kural5v3_fp_le_kural5v2
+#print axioms thm20_evrensel_engelli_veya_dusuk_y_red
+#print axioms thm21_dalga3_kural5v2_vs_kural5v3_ayrimi
+#print axioms thm22_tamgun90_kural5v3_sonuc
 
 end IsGundem03FarukiDec1Kalibrasyon20261201

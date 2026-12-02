@@ -1,0 +1,23 @@
+command: lake env lean -DwarningAsError=true -o IsGundem03Kural5Mathlib4Soundness.olean IsGundem03Kural5Mathlib4Soundness.lean
+workspace: /home/alp/lean_sandbox (mathlib4, leanprover/lean4:v4.37.0-rc1)
+exit_code: 0
+--- axioms ---
+'IsGundem03Kural5Mathlib4Soundness.cohenKappaQ_self_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsGundem03Kural5Mathlib4Soundness.cohenKappaQ_one_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsGundem03Kural5Mathlib4Soundness.cohenKappaQ_strictMono_po' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsGundem03Kural5Mathlib4Soundness.precisionQ_strict_anti_fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsGundem03Kural5Mathlib4Soundness.f1Q_strict_anti_fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsGundem03Kural5Mathlib4Soundness.allAxesGe2_implies_sumGe6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsGundem03Kural5Mathlib4Soundness.kural5v3_imp_kural5v2' depends on axioms: [propext]
+'IsGundem03Kural5Mathlib4Soundness.kural5v2_imp_kural5' depends on axioms: [propext]
+'IsGundem03Kural5Mathlib4Soundness.kural5v3_rejects_blocked_or_low_novelty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsGundem03Kural5Mathlib4Soundness.evrensel_fp_zinciri_v3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsGundem03Kural5Mathlib4Soundness.tamgun90_rasyonel_kappa_merdiveni' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsGundem03Kural5Mathlib4Soundness.dalga3_kural5v3_kappa_tam_bir' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IsGundem03Kural5Mathlib4Soundness.dalga3_sonlu_fp_ve_tp_kontrolu' does not depend on any axioms

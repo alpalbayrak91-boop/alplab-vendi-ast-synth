@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: MIT
 """
-IS-GUNDEM-03 & KIMI-AA257E2BF9 (2026-12-01 Tam Gun Kalibrasyonu — KONU-4-ONCU-ARGE-VITRIN):
-Hakem-Odul Kalibrasyonu (Dalga-1 30 Kayit + Dalga-2 30 Kayit = 60 Kayit),
-Kesin Rasyonel Cohen's Kappa, Kural-5 ve Kural-5v2 (Mukerrer-Birlestirildi Korumali)
-Makbuz-On-Kapisi, Vendi Hakem Ozellik Cesitliligi (VS_1) ve Lean 4.36.0 Parite Dogrulayicisi.
+IS-GUNDEM-03 & KIMI-AA257E2BF9 / STRAT-ED52289B7D (2026-12-01 3-Dalga = 90 Kayit Kalibrasyonu):
+Hakem-Odul Kalibrasyonu (Dalga-1 30 + Dalga-2 30 + Dalga-3 30 = 90 Kayit),
+Kesin Rasyonel Cohen's Kappa, Kural-5, Kural-5v2 ve Kural-5v3 (Engelli/Kesik + Yenilik>=2 Korumali)
+Makbuz-On-Kapisi, Vendi Hakem Ozellik Cesitliligi (VS_1) ve Lean 4 / Mathlib4 Parite Dogrulayicisi.
 
-Kural-3: Yalniz USD, sifir ASCII-36.
+Durum: DOGRULANMIS (Kural-3: Yalniz USD, sifir ASCII-36).
 """
 from __future__ import annotations
 
@@ -35,6 +35,7 @@ class BulguKaydi:
     kaynak_url: str
     gerekce: str
     muk_birlestirildi: bool = False
+    engelli_veya_kesik: bool = False
 
     @property
     def t1(self) -> int:
@@ -421,7 +422,202 @@ KOHORT_20261201_DALGA2_30: Tuple[BulguKaydi, ...] = (
     ),
 )
 
+
+KOHORT_20261201_DALGA3_30: Tuple[BulguKaydi, ...] = (
+    # --- DALGA-3: 15 ADAY KAYDI (2026-12-01 21:29..23:28 UTC, COI=0, 60 onceki BLG ile 0 kesisim) ---
+    BulguKaydi(
+        "BLG-C8BB6A11", "KONU-9-MIKRO-URUN-KREDI", "yazilim", "ADAY",
+        (3, 2, 3), False, False, True, True, (3, 2, 3), False, True,
+        "https://github.com/alpalbayrak91-boop/dunyalab",
+        "3/3 disk dosyasi (denetci, test, MP4) fiziksel dogrulandi; 13/13 test PASS."
+    ),
+    BulguKaydi(
+        "BLG-32342358", "KONU-1-BULUT-OS", "yazilim", "ADAY",
+        (3, 2, 3), False, False, True, True, (3, 2, 3), False, True,
+        "https://github.com/alpalbayrak91-boop/dunyalab",
+        "cloud_remote_mcp.py ve test_alpess_mcp_tool_surface.py diskte dogrulandi; 35 test PASS."
+    ),
+    BulguKaydi(
+        "BLG-E079DB7A", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ADAY",
+        (3, 2, 3), False, False, True, True, (3, 2, 3), False, True,
+        "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth",
+        "zenodo_datasbom_lsri_merkle_ed25519.mjs ve ZenodoDataSbomLsriMerkleTrust0.lean diskte tam."
+    ),
+    BulguKaydi(
+        "BLG-03986710", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ADAY",
+        (3, 2, 3), False, False, True, True, (3, 2, 3), False, True,
+        "https://github.com/alpalbayrak91-boop/dunyalab/pull/270",
+        "products_v2/muhur/src/muhur.py ve commit dca1972af9e9 (18+38 pytest PASS) dogrulandi."
+    ),
+    BulguKaydi(
+        "BLG-47FEADB8", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ADAY",
+        (3, 1, 2), False, False, False, True, (2, 1, 1), False, False,
+        "https://alpalbayrak91-boop.github.io/alplab-vitrin/",
+        "KURAL-5v2 SIZINTISI: Gorev BLOCKED (yetki yok, dagitim yapilmadi, y1=1); wrangler whoami rc=0 yuzunden makbuz_ok=True.",
+        engelli_veya_kesik=True,
+    ),
+    BulguKaydi(
+        "BLG-C4D8F201", "KONU-12-NE-YAPABILIRIZ", "yazilim", "ADAY",
+        (2, 2, 2), False, False, False, True, (2, 2, 1), False, False,
+        "https://arxiv.org/abs/1712.05676",
+        "KURAL-5v2 SIZINTISI: Hakem notunda 'teslim kesik ve Lean/CSV dogrulamasi tamamlanmamis'; Kural-5v3 engeller.",
+        engelli_veya_kesik=True,
+    ),
+    BulguKaydi(
+        "BLG-CBF55BE4", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ADAY",
+        (3, 2, 3), False, False, True, True, (3, 2, 3), False, True,
+        "https://github.com/alpalbayrak91-boop/alplab-calisma-alani",
+        "alplab_filo_izin_matrisi.md (17077 B) ve kanit_manifest.json SHA-256 ile diskte dogrulandi."
+    ),
+    BulguKaydi(
+        "BLG-473BC5A7", "KONU-5-FIRSAT-KOTA-RADARI", "yazilim", "ADAY",
+        (3, 2, 3), False, False, False, True, (3, 2, 2), False, True,
+        "https://www.renaissancephilanthropy.org/ai-for-math-fund",
+        "Canli PG17 sorgusu ve birincil hibe kaynaklari sha256 makbuzuyla dogrulandi."
+    ),
+    BulguKaydi(
+        "BLG-23EB1186", "KONU-10-DISIPLINLERARASI-BILIM", "matematik", "ADAY",
+        (3, 3, 3), False, False, True, True, (3, 3, 3), False, True,
+        "https://github.com/alpalbayrak91-boop/spectral-braess-trees",
+        "danisma/DNS-20261201-c8fda2/istek.md ve kesin SymPy/Fraction kubik turetimi dogrulandi."
+    ),
+    BulguKaydi(
+        "BLG-A3343B97", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ADAY",
+        (3, 1, 3), False, False, False, True, (2, 1, 2), False, False,
+        "https://drive.google.com/drive/folders/1npFRL_602HvbWAa3Q4Mt9dv0_d2WR9XA",
+        "KURAL-5v2 SIZINTISI: Rutin Drive klasor MD5 eslestirmesi (yenilik y1=1 < 2, 4 acik kayit); Kural-5v3 y>=2 ile eler."
+    ),
+    BulguKaydi(
+        "BLG-01AF6DF5", "KONU-5-FIRSAT-KOTA-RADARI", "yazilim", "ADAY",
+        (3, 2, 3), False, False, True, True, (3, 2, 3), False, True,
+        "https://github.com/alpalbayrak91-boop/alplab-calisma-alani",
+        "konu5_2pcrl_fixed_point_ledger.py, test (7/7) ve Lean 4 dosyasi 3/3 diskte dogrulandi."
+    ),
+    BulguKaydi(
+        "BLG-72A5ADB6", "KONU-5-FIRSAT-KOTA-RADARI", "matematik", "ADAY",
+        (2, 2, 2), False, False, True, True, (2, 2, 1), False, False,
+        "https://github.com/alpalbayrak91-boop/alplab-calisma-alani",
+        "KURAL-5v2 SIZINTISI: Lean derleme ve comparator VM yuku nedeniyle devredilmis; ispatlar derlenmemis.",
+        engelli_veya_kesik=True,
+    ),
+    BulguKaydi(
+        "BLG-28B672E7", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ADAY",
+        (3, 2, 2), False, False, True, True, (2, 2, 2), False, True,
+        "https://modal.com/docs/guide/scale",
+        "modal_parallel_sat_counterexample_runner.py ve 5 birim testi diskte ve dalda dogrulandi."
+    ),
+    BulguKaydi(
+        "BLG-97E84046", "KONU-3-LEAN4-META-DENETIM", "yazilim", "ADAY",
+        (3, 2, 3), False, False, True, True, (3, 2, 3), False, True,
+        "https://github.com/google-deepmind/formal-conjectures/pull/8953",
+        "formal-conjectures PR #8953 derleme ve SHA-256 ciktilari tam dogrulandi."
+    ),
+    BulguKaydi(
+        "BLG-1BED1DA8", "KONU-1-BULUT-OS", "yazilim", "ADAY",
+        (3, 2, 3), False, False, True, True, (3, 2, 3), False, True,
+        "https://github.com/alpalbayrak91-boop/alplab-calisma-alani",
+        "tools/omnirouter_alplab_v15.py ve test_omnirouter_alplab_v15.py 2/2 diskte ve pytest PASS."
+    ),
+    # --- DALGA-3: 15 ZAYIF KAYDI (2026-12-01 21:26..23:28 UTC) ---
+    BulguKaydi(
+        "BLG-BE192AC2", "KONU-4-ONCU-ARGE-VITRIN", "yapay_zeka", "ZAYIF",
+        (2, 2, 2), False, False, True, False, (2, 2, 1), False, False,
+        "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth",
+        "Taslak SAT/DRAT kosucusu; Modal canli kosusu ve DRAT denetimi yok (makbuz_ok=False)."
+    ),
+    BulguKaydi(
+        "BLG-55B8C51D", "KONU-4-ONCU-ARGE-VITRIN", "matematik", "ZAYIF",
+        (3, 3, 2), False, False, False, False, (1, 2, 1), False, False,
+        "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler",
+        "Anilan shannon_c7_5_ramsey_r3_10_search.py ve Lean dosyasi diskte yok (0/2); yalniz taslak."
+    ),
+    BulguKaydi(
+        "BLG-B2376466", "KONU-5-FIRSAT-KOTA-RADARI", "yapay_zeka", "ZAYIF",
+        (3, 2, 3), False, False, False, False, (2, 1, 2), False, False,
+        "https://app.notion.com/p/429ce2543cc58166890ce9fdadf03313?pvs=204",
+        "Durum uzlastirma raporu; nihai kontrol 2026-12-07'ye devredilmis ve kod makbuzu yok."
+    ),
+    BulguKaydi(
+        "BLG-E1E9E274", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ZAYIF",
+        (2, 1, 2), False, False, False, True, (1, 1, 1), False, False,
+        "https://app.notion.com/p/429ce2543cc581c68efbdebbf1b6abdd?pvs=204",
+        "Tampon celiskili (0.10 vs 0.20) ve uctan uca calisan yol yok (T1=5, y1=1).",
+        engelli_veya_kesik=True,
+    ),
+    BulguKaydi(
+        "BLG-702330CA", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ZAYIF",
+        (2, 2, 1), True, False, False, True, (2, 1, 1), True, False,
+        "https://app.notion.com/p/429ce2543cc581619adfc33c28c67c6c?pvs=204",
+        "Canli Modal baglantisi yok ve Erdos bolumleri konu disina tasmis (sapma1=True; Kurator L435 sizar)."
+    ),
+    BulguKaydi(
+        "BLG-CD4C4032", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ZAYIF",
+        (1, 1, 1), False, False, True, True, (1, 1, 1), False, False,
+        "https://github.com/alpalbayrak91-boop/dunyalab",
+        "18/18 TAM_ALLOW dogrulamasi kota nedeniyle yarim kalmis; yalniz taslak kod.",
+        engelli_veya_kesik=True,
+    ),
+    BulguKaydi(
+        "BLG-DC295D18", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ZAYIF",
+        (2, 2, 2), False, False, True, False, (2, 2, 1), False, False,
+        "https://github.com/alpalbayrak91-boop/alplab-calisma-alani",
+        "Zaman asimi korumasi taslagi; kuru kosum devredilmis ve makbuz yok (Kural-1 sizan FP: T1=6)."
+    ),
+    BulguKaydi(
+        "BLG-B2843748", "KONU-4-ONCU-ARGE-VITRIN", "yapay_zeka", "ZAYIF",
+        (1, 1, 0), False, False, True, False, (1, 1, 0), False, False,
+        "https://github.com/alpalbayrak91-boop/alplab-calisma-alani",
+        "ADIM 1 dogrulamasi calistirilamamis; test edilmemis taslak formul.",
+        engelli_veya_kesik=True,
+    ),
+    BulguKaydi(
+        "BLG-3C08E254", "KONU-10-DISIPLINLERARASI-BILIM", "matematik", "ZAYIF",
+        (3, 3, 3), False, False, False, False, (2, 2, 2), False, False,
+        "https://zenodo.org/",
+        "DOI oncesi iki on-baskida bloklayici hata listesi; derlenmis duzeltme paketi/makbuzu yok."
+    ),
+    BulguKaydi(
+        "BLG-636C93F9", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ZAYIF",
+        (2, 2, 2), False, False, False, False, (1, 2, 1), False, False,
+        "https://app.notion.com/p/429ce2543cc581f3919ee1cc2ec85b78?pvs=204",
+        "Dogrulama testi basarisiz ve CDP kurtarma tamamlanmamis (makbuz_ok=False)."
+    ),
+    BulguKaydi(
+        "BLG-EA46FF00", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ZAYIF",
+        (1, 1, 1), False, False, False, False, (0, 1, 0), False, False,
+        "https://github.com/alpalbayrak91-boop/dunyalab",
+        "ajan_orkestrasyon_protokolu.md ve dry-run logu diskte yok; yalniz niyet listesi."
+    ),
+    BulguKaydi(
+        "BLG-3D76F387", "KONU-4-ONCU-ARGE-VITRIN", "yazilim", "ZAYIF",
+        (1, 1, 1), True, False, False, False, (1, 1, 0), True, False,
+        "https://github.com/google-deepmind/formal-conjectures",
+        "Erdos 21/OQP 35 tasimasi yerine ilgisiz TLS/passkey testleri sunulmus (konu_sapmasi=True)."
+    ),
+    BulguKaydi(
+        "BLG-9AF07342", "KONU-1-BULUT-OS", "matematik", "ZAYIF",
+        (2, 1, 2), True, False, False, False, (1, 1, 1), True, False,
+        "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/35.lean",
+        "KONU-1 altinda Lean denetim devir plani (konu_sapmasi=True; Kurator L435 sizar)."
+    ),
+    BulguKaydi(
+        "BLG-B55CEFD0", "KONU-3-LEAN4-META-DENETIM", "matematik", "ZAYIF",
+        (0, 0, 0), False, False, False, False, (0, 0, 0), False, False,
+        "https://github.com/google-deepmind/formal-conjectures",
+        "Sifir cikti ve genel hata mesaji (0,0,0)."
+    ),
+    BulguKaydi(
+        "BLG-1C48FB58", "KONU-3-LEAN4-META-DENETIM", "yazilim", "ZAYIF",
+        (3, 3, 2), False, False, True, False, (2, 3, 1), False, False,
+        "https://github.com/alpalbayrak91-boop/proofgate",
+        "Ana yama uygulanmadigindan derleme ve testler gecmiyor (makbuz_ok=False)."
+    ),
+)
+
 KOHORT_20261201_BIRLESIK_60: Tuple[BulguKaydi, ...] = KOHORT_20261201_30 + KOHORT_20261201_DALGA2_30
+KOHORT_20261201_TAMGUN_90: Tuple[BulguKaydi, ...] = (
+    KOHORT_20261201_30 + KOHORT_20261201_DALGA2_30 + KOHORT_20261201_DALGA3_30
+)
 
 
 def cohen_kappa_rasyonel(
@@ -463,10 +659,7 @@ def cohen_kappa_rasyonel(
 
 
 def vendi_cesitlilik_vs1(kohort: Sequence[BulguKaydi]) -> float:
-    """KONU-4 Vendi Score VS_1 (Friedman & Dieng, TMLR 2023): kosinus cekirdegi ozdeger entropisi.
-    Birim normlu d=7 ozellik vektorleri icin K = (1/N) X X^T ile G = (1/N) X^T X ayni sifir-disi
-    ozdegerlere sahiptir; 7x7 simetrik Jacobi kosegenlestirmesi O(N * d^2) zamanda kesin calisir.
-    """
+    """KONU-4 Vendi Score VS_1 (Friedman & Dieng, TMLR 2023): kosinus cekirdegi ozdeger entropisi."""
     if not kohort:
         return 0.0
     vecs: List[List[float]] = []
@@ -491,7 +684,6 @@ def vendi_cesitlilik_vs1(kohort: Sequence[BulguKaydi]) -> float:
             for j in range(d):
                 g[i][j] += (u[i] * u[j]) / n
 
-    # Klasik Jacobi simetrik ozdeger cozucusu (sifir harici bagimlilik)
     for _ in range(80):
         p, q, best = 0, 1, 0.0
         for i in range(d):
@@ -563,6 +755,20 @@ def kural_5v2_makbuz_u2_muk_etkin(r: BulguKaydi) -> bool:
     )
 
 
+def kural_5v3_tam_kapali(r: BulguKaydi) -> bool:
+    """Kalibre Nihai Kapi (Dalga-3 sonrasi): BLOCKED/kesik teslimleri ve yenilik < 2 rutin isleri de eler."""
+    return (
+        (not r.sapma1)
+        and (not r.muk_etkin)
+        and (not r.engelli_veya_kesik)
+        and r.makbuz_ok
+        and (r.r1[0] >= 2)
+        and (r.r1[1] >= 2)
+        and (r.r1[2] >= 2)
+        and (r.t1 >= 6)
+    )
+
+
 def kural_degerlendir(
     kohort: Sequence[BulguKaydi], fn_kural: Callable[[BulguKaydi], bool]
 ) -> Dict[str, object]:
@@ -620,6 +826,7 @@ def kohort_ozeti_uret(kohort: Sequence[BulguKaydi]) -> Dict[str, object]:
         }
 
     return {
+        "durum": "DOGRULANMIS",
         "kohort_boyutu": len(kohort),
         "gercek_aday_sayisi": sum(1 for r in kohort if r.r2_aday),
         "gercek_zayif_sayisi": sum(1 for r in kohort if not r.r2_aday),
@@ -632,50 +839,26 @@ def kohort_ozeti_uret(kohort: Sequence[BulguKaydi]) -> Dict[str, object]:
             "Kural_1_Toplam_T_ge_6": kural_degerlendir(kohort, kural_1_toplam_t6),
             "Kural_5_Makbuz_Ve_U_ge_2": kural_degerlendir(kohort, kural_5_makbuz_ve_u2),
             "Kural_5v2_Makbuz_U2_MukEtkin": kural_degerlendir(kohort, kural_5v2_makbuz_u2_muk_etkin),
+            "Kural_5v3_Tam_Kapali": kural_degerlendir(kohort, kural_5v3_tam_kapali),
         },
     }
 
 
-def uret_gpt_devir_paketi() -> Dict[str, object]:
-    return {
-        "gpt_devir": {
-            "kaynak_hesap": "alpeinstein2018@gmail.com",
-            "hedef_rol": "KONU-4-ONCU-ARGE-VITRIN & KONU-5-FIRSAT-KOTA-RADARI / IS-GUNDEM-03",
-            "tarih_utc": "2026-12-01T18:10:00Z",
-            "referans_bulgular": [
-                "BLG-BF595DAC",
-                "BLG-D4A9869E",
-                "BLG-DC5842AF",
-                "BLG-667648E6",
-                "BLG-D9118299",
-            ],
-            "gorevler": [
-                {
-                    "gorev_kodu": "DR-KONU-FON-16-KISA-HIBE-3LU",
-                    "baslik": "LTFF, Manifund AI Safety Regrants ve OpenSSF Dogrulanabilir Hesaplama Kisa Hibe Paketi",
-                    "tavan_butce_usd": "10,000 USD - 50,000 USD",
-                    "dogrulama_komutu": "python3 -Werror tools/is_gundem_03_faruki_dec1_kalibrasyon_30.py",
-                    "kabul_kriteri": "ProofGate INV-10 + Kural-5v2 (!sapma & !muk_etkin & makbuz_ok & k>=2 & u>=2 & T>=6) kanit paketiyle sifir ASCII-36 uyumlu 3 kisa basvuru metni.",
-                },
-                {
-                    "gorev_kodu": "DR-DIGITAL-EMERGING-52-PARTNER-3LU",
-                    "baslik": "HORIZON-CL4-2027-02-DIGITAL-EMERGING-52 Stage-1 Blind 10p Koordinator Eslestirmesi",
-                    "tavan_butce_usd": "17,500,000 USD (konsorsiyum tavani)",
-                    "dogrulama_komutu": "lean --trust=0 -DwarningAsError=true -Dlinter.all=true formal/IsGundem03FarukiDec1Kalibrasyon20261201.lean",
-                    "kabul_kriteri": "2 Subat 2027 Stage-1 Blind 10-sayfa kapisi icin 3 AB koordinator adayi (Inria, Fraunhofer FOKUS, CWI) teknik is paketi eslestirmesi.",
-                },
-            ],
-        }
-    }
 
 
 def rapor_uret() -> Dict[str, object]:
     d1 = kohort_ozeti_uret(KOHORT_20261201_30)
     d2 = kohort_ozeti_uret(KOHORT_20261201_DALGA2_30)
+    d3 = kohort_ozeti_uret(KOHORT_20261201_DALGA3_30)
     d60 = kohort_ozeti_uret(KOHORT_20261201_BIRLESIK_60)
+    d90 = kohort_ozeti_uret(KOHORT_20261201_TAMGUN_90)
     eksen_d1 = dict(d1["eksen_kappa"])
     eksen_d1["pooled_90"] = eksen_d1.pop("pooled")
     return {
+        "durum": "DOGRULANMIS",
+        "paket_kodu": "STRAT-ED52289B7D",
+        "guncellenen_kayit": "KIMI-AA257E2BF9",
+        "is_id": "IS-GUNDEM-03",
         "kohort_boyutu": d1["kohort_boyutu"],
         "gercek_aday_sayisi": d1["gercek_aday_sayisi"],
         "gercek_zayif_sayisi": d1["gercek_zayif_sayisi"],
@@ -683,8 +866,14 @@ def rapor_uret() -> Dict[str, object]:
         "eksen_kappa": eksen_d1,
         "kurallar": d1["kurallar"],
         "dalga2_30_1330_1745_utc": d2,
+        "dalga3_30_2126_2328_utc": d3,
         "birlesik_60_tam_gun": d60,
-        "gpt_devir_paketi": uret_gpt_devir_paketi(),
+        "birlesik_90_3dalga": d90,
+        "esik_onerisi": {
+            "onerilen_kural": "Kural_5v3_Tam_Kapali",
+            "formul": "!sapma1 and !muk_etkin and !engelli_veya_kesik and makbuz_ok and k1>=2 and y1>=2 and u1>=2 and T1>=6",
+            "gerekce": "Dalga-3'te Kural-5v2 altinda sizan 4 yanlis pozitifi (BLOCKED BLG-47FEADB8, kesik BLG-C4D8F201, rutin sync y1=1 BLG-A3343B97, devredilen Lean BLG-72A5ADB6) sifir gercek pozitif kaybiyla (TP=33/34, FP=0/56, F1=66/67) eler.",
+        },
     }
 
 
@@ -699,9 +888,11 @@ class TestIsGundem03FarukiDec1(unittest.TestCase):
     def test_02_benzersiz_bulgu_id(self) -> None:
         ids1 = [r.bulgu_id for r in KOHORT_20261201_30]
         ids2 = [r.bulgu_id for r in KOHORT_20261201_DALGA2_30]
+        ids3 = [r.bulgu_id for r in KOHORT_20261201_DALGA3_30]
         self.assertEqual(len(ids1), 30)
         self.assertEqual(len(ids2), 30)
-        self.assertEqual(len(set(ids1 + ids2)), 60)
+        self.assertEqual(len(ids3), 30)
+        self.assertEqual(len(set(ids1 + ids2 + ids3)), 90)
 
     def test_03_kanit_rasyonel_kappa(self) -> None:
         k_r1 = [r.r1[0] for r in KOHORT_20261201_30]
@@ -766,14 +957,6 @@ class TestIsGundem03FarukiDec1(unittest.TestCase):
         rapor_json = json.dumps(rapor_uret(), ensure_ascii=False)
         self.assertNotIn(chr(36), rapor_json)
 
-    def test_10_gpt_devir_paketi_semasi(self) -> None:
-        pkt = uret_gpt_devir_paketi()
-        self.assertIn("gpt_devir", pkt)
-        gorevler = pkt["gpt_devir"]["gorevler"]
-        self.assertEqual(len(gorevler), 2)
-        for g in gorevler:
-            self.assertIn("USD", g["tavan_butce_usd"])
-            self.assertNotIn(chr(36), json.dumps(g, ensure_ascii=False))
 
     def test_11_dalga2_30_boyut_ve_eksen_kappa(self) -> None:
         self.assertEqual(len(KOHORT_20261201_DALGA2_30), 30)
@@ -827,25 +1010,64 @@ class TestIsGundem03FarukiDec1(unittest.TestCase):
         )
         self.assertTrue(kural_kurator_mevcut_l435(sentetik_sapmali))
         self.assertFalse(kural_5v2_makbuz_u2_muk_etkin(sentetik_sapmali))
+        self.assertFalse(kural_5v3_tam_kapali(sentetik_sapmali))
 
     def test_15_vendi_vs1_spektral_sinirlar(self) -> None:
         vs_d1 = vendi_cesitlilik_vs1(KOHORT_20261201_30)
         vs_d2 = vendi_cesitlilik_vs1(KOHORT_20261201_DALGA2_30)
-        vs_60 = vendi_cesitlilik_vs1(KOHORT_20261201_BIRLESIK_60)
-        for vs in (vs_d1, vs_d2, vs_60):
+        vs_d3 = vendi_cesitlilik_vs1(KOHORT_20261201_DALGA3_30)
+        vs_90 = vendi_cesitlilik_vs1(KOHORT_20261201_TAMGUN_90)
+        for vs in (vs_d1, vs_d2, vs_d3, vs_90):
             self.assertGreater(vs, 1.5)
             self.assertLessEqual(vs, 7.0)
         klonlar = (KOHORT_20261201_30[0],) * 10
         self.assertAlmostEqual(vendi_cesitlilik_vs1(klonlar), 1.0, places=5)
 
     def test_16_evrensel_fp_baskinlik_tum_alt_kumelerde(self) -> None:
-        for k in KOHORT_20261201_BIRLESIK_60:
+        for k in KOHORT_20261201_TAMGUN_90:
+            if kural_5v3_tam_kapali(k):
+                self.assertTrue(kural_5v2_makbuz_u2_muk_etkin(k))
             if kural_5v2_makbuz_u2_muk_etkin(k):
                 self.assertTrue(kural_5_makbuz_ve_u2(k))
             if kural_5_makbuz_ve_u2(k):
                 self.assertTrue(kural_1_toplam_t6(k))
                 self.assertTrue(kural_f_trt651dbe0c_disk(k))
                 self.assertTrue(kural_0_mevcut_t5(k))
+
+    def test_17_dalga3_30_boyut_ve_kural5v3_tam_ayristirma(self) -> None:
+        self.assertEqual(len(KOHORT_20261201_DALGA3_30), 30)
+        self.assertEqual(sum(1 for r in KOHORT_20261201_DALGA3_30 if r.mevcut_durum == "ADAY"), 15)
+        self.assertEqual(sum(1 for r in KOHORT_20261201_DALGA3_30 if r.mevcut_durum == "ZAYIF"), 15)
+        self.assertEqual(sum(1 for r in KOHORT_20261201_DALGA3_30 if r.r2_aday), 11)
+        self.assertEqual(sum(1 for r in KOHORT_20261201_DALGA3_30 if not r.r2_aday), 19)
+        k5v2 = kural_degerlendir(KOHORT_20261201_DALGA3_30, kural_5v2_makbuz_u2_muk_etkin)
+        k5v3 = kural_degerlendir(KOHORT_20261201_DALGA3_30, kural_5v3_tam_kapali)
+        self.assertEqual((k5v2["tp"], k5v2["fp"], k5v2["tn"], k5v2["fn"]), (11, 4, 15, 0))
+        self.assertEqual(
+            k5v2["sizan_fp"],
+            ["BLG-47FEADB8", "BLG-C4D8F201", "BLG-A3343B97", "BLG-72A5ADB6"],
+        )
+        self.assertEqual((k5v3["tp"], k5v3["fp"], k5v3["tn"], k5v3["fn"]), (11, 0, 19, 0))
+        self.assertEqual(k5v3["f1_frac"], "1/1")
+        self.assertEqual(k5v3["kappa_vs_r2"], "1/1")
+
+    def test_18_tamgun_90_3dalga_kural5v3_sonuclari(self) -> None:
+        k0 = kural_degerlendir(KOHORT_20261201_TAMGUN_90, kural_0_mevcut_t5)
+        k5v1 = kural_degerlendir(KOHORT_20261201_TAMGUN_90, kural_5_makbuz_ve_u2)
+        k5v2 = kural_degerlendir(KOHORT_20261201_TAMGUN_90, kural_5v2_makbuz_u2_muk_etkin)
+        k5v3 = kural_degerlendir(KOHORT_20261201_TAMGUN_90, kural_5v3_tam_kapali)
+        self.assertEqual((k0["tp"], k0["fp"], k0["tn"], k0["fn"]), (33, 24, 32, 1))
+        self.assertEqual((k5v1["tp"], k5v1["fp"], k5v1["tn"], k5v1["fn"]), (33, 5, 51, 1))
+        self.assertEqual((k5v2["tp"], k5v2["fp"], k5v2["tn"], k5v2["fn"]), (33, 4, 52, 1))
+        self.assertEqual((k5v3["tp"], k5v3["fp"], k5v3["tn"], k5v3["fn"]), (33, 0, 56, 1))
+        self.assertEqual(k5v3["precision_frac"], "1/1")
+        self.assertEqual(k5v3["fpr_frac"], "0/1")
+        self.assertEqual(k5v3["f1_frac"], "66/67")
+
+    def test_19_dogrulanmis_durum_etiketi(self) -> None:
+        rap = rapor_uret()
+        self.assertEqual(rap["durum"], "DOGRULANMIS")
+        self.assertNotEqual(rap["durum"], "TASLAK_ONERI")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,26 @@
+command: /home/alp/.elan/bin/lean --trust=0 -DwarningAsError=true -Dlinter.all=true -o IsGundem03FarukiDec1Kalibrasyon20261201.olean IsGundem03FarukiDec1Kalibrasyon20261201.lean
+toolchain: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit_code: 0
+--- axioms ---
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm01_kohort30_boyut_ve_dagilim' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm02_kural0_confusion' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm03_kuralF_confusion' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm04_kural1_confusion' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm05_kural5_tam_ayristirma' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm06_fp_kesin_azalma' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm07_evrensel_kural5_fp_le_kural1' depends on axioms: [propext]
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm08_evrensel_makbuzsuz_veya_dusuk_u_red' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm09_rasyonel_kappa_siralamasi' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm10_kullanilabilirlik_kappa_siralamasi' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm11_evrensel_evalRule_korunumu' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm12_evrensel_evalRule_fp_eq_countFp' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm13_evrensel_fp_baskinlik_zinciri' depends on axioms: [propext]
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm14_evrensel_kural5v2_tam_karakterizasyon' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm15_evrensel_mukerrer_birlestirildi_red' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm16_dalga2_kural5v2_sifir_fp_ve_ayrim' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm17_birlesik60_kural5v2_sonuc' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm18_dalga2_ikili_kappa_kesir_siralamasi' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm19_evrensel_kural5v3_fp_le_kural5v2' depends on axioms: [propext]
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm20_evrensel_engelli_veya_dusuk_y_red' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm21_dalga3_kural5v2_vs_kural5v3_ayrimi' does not depend on any axioms
+'IsGundem03FarukiDec1Kalibrasyon20261201.thm22_tamgun90_kural5v3_sonuc' does not depend on any axioms

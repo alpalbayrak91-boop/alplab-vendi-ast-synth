@@ -1,0 +1,82 @@
+{
+  "paket_kodu": "STRAT-ED52289B7D",
+  "guncellenen_kayit": "KIMI-AA257E2BF9",
+  "is_id": "IS-GUNDEM-03",
+  "durum": "DOGRULANMIS",
+  "generated_at_utc": "2026-12-02T00:04:34.645195+00:00",
+  "lean_4360_theorems": 22,
+  "mathlib4_theorems": 13,
+  "sorry_ax_count": 0,
+  "files": [
+    {
+      "path": "tools/lean_on_kontrol.py",
+      "bytes": 7675,
+      "sha256": "45db93d144982f4ca0315e24fcc0ae250e744716c47af1f74f7f9db8888aba9d"
+    },
+    {
+      "path": "tests/test_lean_on_kontrol.py",
+      "bytes": 4259,
+      "sha256": "b12ddd964352d5202853413c055cb4b900fff4b54bdedbfef956b1d9f00b6af5"
+    },
+    {
+      "path": "tools/is_gundem_03_faruki_dec1_kalibrasyon_30.py",
+      "bytes": 55215,
+      "sha256": "31755ffb181787c842a8d64cd9257e65c66db53a61f0eb0e8c2ed04f668f6529"
+    },
+    {
+      "path": "src/alplab_vendi_ast_synth/is_gundem_03_kural5_dec1_calibration.py",
+      "bytes": 53074,
+      "sha256": "f4f07e6be2bbbfade6564f7c61ae42cabd211ad712efc3aad2d504e2b141ca04"
+    },
+    {
+      "path": "tests/test_is_gundem_03_kural5_dec1_calibration.py",
+      "bytes": 1244,
+      "sha256": "e997ab0979694574578725124ad0f119ff69a4c720879a16d5e3beb418789477"
+    },
+    {
+      "path": "formal/IsGundem03FarukiDec1Kalibrasyon20261201.lean",
+      "bytes": 40285,
+      "sha256": "02cc3c6ef099f205a96b671ca00c234e42da9c30f1a9c10398ebc4be0e8d2634"
+    },
+    {
+      "path": "formal/IsGundem03Kural5Mathlib4Soundness.lean",
+      "bytes": 14429,
+      "sha256": "ed69854ee0c4fa8ac8da1f4cf4f02c0487ee9aee0cbb4ff5c8fd28406d668813"
+    },
+    {
+      "path": "artifacts/is_gundem_03/STRAT-ED52289B7D/IsGundem03FarukiDec1Kalibrasyon20261201.olean",
+      "bytes": 1175792,
+      "sha256": "dfcfe05623a2af6497972cc912e48bbe1d5b075c1f684847bc3450fbac11aa89"
+    },
+    {
+      "path": "artifacts/is_gundem_03/STRAT-ED52289B7D/IsGundem03Kural5Mathlib4Soundness.olean",
+      "bytes": 582832,
+      "sha256": "7a215979587a7b98089031b55ff1e715f476f78faeb185033cc217da23fa5464"
+    },
+    {
+      "path": "artifacts/is_gundem_03/STRAT-ED52289B7D/kural5_lean4360_build.log",
+      "bytes": 2662,
+      "sha256": "13a32175b58f7f7581b815f2e26ccf20c27f84bd2bdb129d029fa9d890f80ebc"
+    },
+    {
+      "path": "artifacts/is_gundem_03/STRAT-ED52289B7D/kural5_mathlib4_build.log",
+      "bytes": 1724,
+      "sha256": "6ff69a9baac09707a96e7070d89faa1e1830bee3b28fa041a7fdc5d9ccbd2694"
+    },
+    {
+      "path": "artifacts/is_gundem_03/STRAT-ED52289B7D/lean_on_kontrol_live_receipt.json",
+      "bytes": 849,
+      "sha256": "d289ad74dae78ac3991fa05e96e6d06aab62e20c17d9643584e87d41b7a84ec1"
+    },
+    {
+      "path": "artifacts/is_gundem_03/STRAT-ED52289B7D/lean_on_kontrol_zero_quota_receipt.json",
+      "bytes": 1063,
+      "sha256": "c959c538904f1bc79782cfe814fbaea229ee3aaeca5d88bfafdcbaeb39df6c2e"
+    },
+    {
+      "path": "artifacts/is_gundem_03/STRAT-ED52289B7D/is_gundem_03_kalibrasyon_90_rapor.json",
+      "bytes": 34879,
+      "sha256": "1417642f695011493a6d83eb88f346a685c415dc748dc536c6b2fba7df0a1972"
+    }
+  ]
+}

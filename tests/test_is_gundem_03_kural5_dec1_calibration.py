@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Discoverable unit test suite for IS-GUNDEM-03 1 Dec 2026 Kural-5 & Kural-5v2 Calibration."""
+"""Discoverable unit test suite for IS-GUNDEM-03 1 Dec 2026 3-Wave (90-Finding) Calibration."""
 from __future__ import annotations
 
 import importlib.util
@@ -13,7 +13,6 @@ def _load_calibration_module():
     candidates = [
         root / "src" / "alplab_vendi_ast_synth" / "is_gundem_03_kural5_dec1_calibration.py",
         root / "tools" / "is_gundem_03_faruki_dec1_kalibrasyon_30.py",
-        pathlib.Path(__file__).resolve().parent / "is_gundem_03_faruki_dec1_kalibrasyon_30.py",
     ]
     for cand in candidates:
         if cand.is_file():
@@ -30,7 +29,7 @@ _MOD = _load_calibration_module()
 
 
 class TestIsGundem03Kural5Dec1Suite(_MOD.TestIsGundem03FarukiDec1):
-    """Runs all 16 calibration, Cohen kappa, Kural-5v2, and Vendi VS_1 tests via unittest discover."""
+    """Runs all 3-wave calibration, Cohen kappa, Kural-5v2/v3, and Vendi VS_1 tests via unittest discover."""
 
 
 if __name__ == "__main__":

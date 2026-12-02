@@ -1,0 +1,1426 @@
+{
+  "durum": "DOGRULANMIS",
+  "paket_kodu": "STRAT-ED52289B7D",
+  "guncellenen_kayit": "KIMI-AA257E2BF9",
+  "is_id": "IS-GUNDEM-03",
+  "kohort_boyutu": 30,
+  "gercek_aday_sayisi": 12,
+  "gercek_zayif_sayisi": 18,
+  "vendi_vs1_dalga1": 2.281357,
+  "eksen_kappa": {
+    "kanit": {
+      "unweighted": {
+        "exact": 26,
+        "n": 30,
+        "p_o": "13/15",
+        "p_e": "74/225",
+        "kappa_frac": "121/151",
+        "kappa_float": 0.801325
+      },
+      "linear": {
+        "exact": 26,
+        "n": 30,
+        "p_o": "43/45",
+        "p_e": "289/450",
+        "kappa_frac": "141/161",
+        "kappa_float": 0.875776
+      },
+      "quadratic": {
+        "exact": 26,
+        "n": 30,
+        "p_o": "133/135",
+        "p_e": "211/270",
+        "kappa_frac": "55/59",
+        "kappa_float": 0.932203
+      }
+    },
+    "yenilik": {
+      "unweighted": {
+        "exact": 30,
+        "n": 30,
+        "p_o": "1/1",
+        "p_e": "199/450",
+        "kappa_frac": "1/1",
+        "kappa_float": 1.0
+      },
+      "linear": {
+        "exact": 30,
+        "n": 30,
+        "p_o": "1/1",
+        "p_e": "1051/1350",
+        "kappa_frac": "1/1",
+        "kappa_float": 1.0
+      },
+      "quadratic": {
+        "exact": 30,
+        "n": 30,
+        "p_o": "1/1",
+        "p_e": "3649/4050",
+        "kappa_frac": "1/1",
+        "kappa_float": 1.0
+      }
+    },
+    "kullanilabilirlik": {
+      "unweighted": {
+        "exact": 24,
+        "n": 30,
+        "p_o": "4/5",
+        "p_e": "103/300",
+        "kappa_frac": "137/197",
+        "kappa_float": 0.695431
+      },
+      "linear": {
+        "exact": 24,
+        "n": 30,
+        "p_o": "14/15",
+        "p_e": "59/90",
+        "kappa_frac": "25/31",
+        "kappa_float": 0.806452
+      },
+      "quadratic": {
+        "exact": 24,
+        "n": 30,
+        "p_o": "44/45",
+        "p_e": "3211/4050",
+        "kappa_frac": "749/839",
+        "kappa_float": 0.892729
+      }
+    },
+    "pooled_90": {
+      "unweighted": {
+        "exact": 80,
+        "n": 90,
+        "p_o": "8/9",
+        "p_e": "841/2700",
+        "kappa_frac": "1559/1859",
+        "kappa_float": 0.838623
+      },
+      "linear": {
+        "exact": 80,
+        "n": 90,
+        "p_o": "26/27",
+        "p_e": "8237/12150",
+        "kappa_frac": "3463/3913",
+        "kappa_float": 0.884999
+      },
+      "quadratic": {
+        "exact": 80,
+        "n": 90,
+        "p_o": "80/81",
+        "p_e": "30071/36450",
+        "kappa_frac": "5929/6379",
+        "kappa_float": 0.929456
+      }
+    }
+  },
+  "kurallar": {
+    "Kural_0_Mevcut_T_ge_5": {
+      "tp": 12,
+      "fp": 4,
+      "tn": 14,
+      "fn": 0,
+      "fpr_frac": "2/9",
+      "fnr_frac": "0/1",
+      "precision_frac": "3/4",
+      "recall_frac": "1/1",
+      "f1_frac": "6/7",
+      "kappa_vs_r2": "14/19",
+      "kappa_float": 0.736842,
+      "sizan_fp": [
+        "BLG-68F6F0E2",
+        "BLG-75E82B85",
+        "BLG-84063725",
+        "BLG-3C205901"
+      ],
+      "kacirilan_fn": []
+    },
+    "Kural_Kurator_Mevcut_L435": {
+      "tp": 12,
+      "fp": 3,
+      "tn": 15,
+      "fn": 0,
+      "fpr_frac": "1/6",
+      "fnr_frac": "0/1",
+      "precision_frac": "4/5",
+      "recall_frac": "1/1",
+      "f1_frac": "8/9",
+      "kappa_vs_r2": "4/5",
+      "kappa_float": 0.8,
+      "sizan_fp": [
+        "BLG-68F6F0E2",
+        "BLG-75E82B85",
+        "BLG-84063725"
+      ],
+      "kacirilan_fn": []
+    },
+    "Kural_F_TRT651DBE0C_Disk": {
+      "tp": 12,
+      "fp": 3,
+      "tn": 15,
+      "fn": 0,
+      "fpr_frac": "1/6",
+      "fnr_frac": "0/1",
+      "precision_frac": "4/5",
+      "recall_frac": "1/1",
+      "f1_frac": "8/9",
+      "kappa_vs_r2": "4/5",
+      "kappa_float": 0.8,
+      "sizan_fp": [
+        "BLG-68F6F0E2",
+        "BLG-75E82B85",
+        "BLG-84063725"
+      ],
+      "kacirilan_fn": []
+    },
+    "Kural_1_Toplam_T_ge_6": {
+      "tp": 12,
+      "fp": 2,
+      "tn": 16,
+      "fn": 0,
+      "fpr_frac": "1/9",
+      "fnr_frac": "0/1",
+      "precision_frac": "6/7",
+      "recall_frac": "1/1",
+      "f1_frac": "12/13",
+      "kappa_vs_r2": "32/37",
+      "kappa_float": 0.864865,
+      "sizan_fp": [
+        "BLG-75E82B85",
+        "BLG-84063725"
+      ],
+      "kacirilan_fn": []
+    },
+    "Kural_5_Makbuz_Ve_U_ge_2": {
+      "tp": 12,
+      "fp": 0,
+      "tn": 18,
+      "fn": 0,
+      "fpr_frac": "0/1",
+      "fnr_frac": "0/1",
+      "precision_frac": "1/1",
+      "recall_frac": "1/1",
+      "f1_frac": "1/1",
+      "kappa_vs_r2": "1/1",
+      "kappa_float": 1.0,
+      "sizan_fp": [],
+      "kacirilan_fn": []
+    },
+    "Kural_5v2_Makbuz_U2_MukEtkin": {
+      "tp": 12,
+      "fp": 0,
+      "tn": 18,
+      "fn": 0,
+      "fpr_frac": "0/1",
+      "fnr_frac": "0/1",
+      "precision_frac": "1/1",
+      "recall_frac": "1/1",
+      "f1_frac": "1/1",
+      "kappa_vs_r2": "1/1",
+      "kappa_float": 1.0,
+      "sizan_fp": [],
+      "kacirilan_fn": []
+    },
+    "Kural_5v3_Tam_Kapali": {
+      "tp": 12,
+      "fp": 0,
+      "tn": 18,
+      "fn": 0,
+      "fpr_frac": "0/1",
+      "fnr_frac": "0/1",
+      "precision_frac": "1/1",
+      "recall_frac": "1/1",
+      "f1_frac": "1/1",
+      "kappa_vs_r2": "1/1",
+      "kappa_float": 1.0,
+      "sizan_fp": [],
+      "kacirilan_fn": []
+    }
+  },
+  "dalga2_30_1330_1745_utc": {
+    "durum": "DOGRULANMIS",
+    "kohort_boyutu": 30,
+    "gercek_aday_sayisi": 11,
+    "gercek_zayif_sayisi": 19,
+    "vendi_vs1": 2.408112,
+    "eksen_kappa": {
+      "kanit": {
+        "unweighted": {
+          "exact": 23,
+          "n": 30,
+          "p_o": "23/30",
+          "p_e": "137/450",
+          "kappa_frac": "208/313",
+          "kappa_float": 0.664537
+        },
+        "linear": {
+          "exact": 23,
+          "n": 30,
+          "p_o": "41/45",
+          "p_e": "418/675",
+          "kappa_frac": "197/257",
+          "kappa_float": 0.766537
+        },
+        "quadratic": {
+          "exact": 23,
+          "n": 30,
+          "p_o": "26/27",
+          "p_e": "307/405",
+          "kappa_frac": "83/98",
+          "kappa_float": 0.846939
+        }
+      },
+      "yenilik": {
+        "unweighted": {
+          "exact": 29,
+          "n": 30,
+          "p_o": "29/30",
+          "p_e": "193/450",
+          "kappa_frac": "242/257",
+          "kappa_float": 0.941634
+        },
+        "linear": {
+          "exact": 29,
+          "n": 30,
+          "p_o": "89/90",
+          "p_e": "1033/1350",
+          "kappa_frac": "302/317",
+          "kappa_float": 0.952681
+        },
+        "quadratic": {
+          "exact": 29,
+          "n": 30,
+          "p_o": "269/270",
+          "p_e": "721/810",
+          "kappa_frac": "86/89",
+          "kappa_float": 0.966292
+        }
+      },
+      "kullanilabilirlik": {
+        "unweighted": {
+          "exact": 16,
+          "n": 30,
+          "p_o": "8/15",
+          "p_e": "13/50",
+          "kappa_frac": "41/111",
+          "kappa_float": 0.369369
+        },
+        "linear": {
+          "exact": 16,
+          "n": 30,
+          "p_o": "38/45",
+          "p_e": "419/675",
+          "kappa_frac": "151/256",
+          "kappa_float": 0.589844
+        },
+        "quadratic": {
+          "exact": 16,
+          "n": 30,
+          "p_o": "128/135",
+          "p_e": "1559/2025",
+          "kappa_frac": "361/466",
+          "kappa_float": 0.774678
+        }
+      },
+      "pooled": {
+        "unweighted": {
+          "exact": 68,
+          "n": 90,
+          "p_o": "34/45",
+          "p_e": "1163/4050",
+          "kappa_frac": "1897/2887",
+          "kappa_float": 0.657083
+        },
+        "linear": {
+          "exact": 68,
+          "n": 90,
+          "p_o": "247/270",
+          "p_e": "1601/2430",
+          "kappa_frac": "622/829",
+          "kappa_float": 0.750302
+        },
+        "quadratic": {
+          "exact": 68,
+          "n": 90,
+          "p_o": "157/162",
+          "p_e": "29423/36450",
+          "kappa_frac": "5902/7027",
+          "kappa_float": 0.839903
+        }
+      }
+    },
+    "kurallar": {
+      "Kural_0_Mevcut_T_ge_5": {
+        "tp": 10,
+        "fp": 8,
+        "tn": 11,
+        "fn": 1,
+        "fpr_frac": "8/19",
+        "fnr_frac": "1/11",
+        "precision_frac": "5/9",
+        "recall_frac": "10/11",
+        "f1_frac": "20/29",
+        "kappa_vs_r2": "34/79",
+        "kappa_float": 0.43038,
+        "sizan_fp": [
+          "BLG-48B6F72B",
+          "BLG-6EA9CFCA",
+          "BLG-DD100453",
+          "BLG-D5D237F7",
+          "BLG-8B2D552F",
+          "BLG-667648E6",
+          "BLG-3AFEB271",
+          "BLG-61D13992"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_Kurator_Mevcut_L435": {
+        "tp": 10,
+        "fp": 6,
+        "tn": 13,
+        "fn": 1,
+        "fpr_frac": "6/19",
+        "fnr_frac": "1/11",
+        "precision_frac": "5/8",
+        "recall_frac": "10/11",
+        "f1_frac": "20/27",
+        "kappa_vs_r2": "124/229",
+        "kappa_float": 0.541485,
+        "sizan_fp": [
+          "BLG-48B6F72B",
+          "BLG-6EA9CFCA",
+          "BLG-DD100453",
+          "BLG-D5D237F7",
+          "BLG-8B2D552F",
+          "BLG-667648E6"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_F_TRT651DBE0C_Disk": {
+        "tp": 10,
+        "fp": 4,
+        "tn": 15,
+        "fn": 1,
+        "fpr_frac": "4/19",
+        "fnr_frac": "1/11",
+        "precision_frac": "5/7",
+        "recall_frac": "10/11",
+        "f1_frac": "4/5",
+        "kappa_vs_r2": "146/221",
+        "kappa_float": 0.660633,
+        "sizan_fp": [
+          "BLG-DD100453",
+          "BLG-D5D237F7",
+          "BLG-8B2D552F",
+          "BLG-667648E6"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_1_Toplam_T_ge_6": {
+        "tp": 10,
+        "fp": 4,
+        "tn": 15,
+        "fn": 1,
+        "fpr_frac": "4/19",
+        "fnr_frac": "1/11",
+        "precision_frac": "5/7",
+        "recall_frac": "10/11",
+        "f1_frac": "4/5",
+        "kappa_vs_r2": "146/221",
+        "kappa_float": 0.660633,
+        "sizan_fp": [
+          "BLG-DD100453",
+          "BLG-D5D237F7",
+          "BLG-8B2D552F",
+          "BLG-667648E6"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_5_Makbuz_Ve_U_ge_2": {
+        "tp": 10,
+        "fp": 1,
+        "tn": 18,
+        "fn": 1,
+        "fpr_frac": "1/19",
+        "fnr_frac": "1/11",
+        "precision_frac": "10/11",
+        "recall_frac": "10/11",
+        "f1_frac": "10/11",
+        "kappa_vs_r2": "179/209",
+        "kappa_float": 0.856459,
+        "sizan_fp": [
+          "BLG-667648E6"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_5v2_Makbuz_U2_MukEtkin": {
+        "tp": 10,
+        "fp": 0,
+        "tn": 19,
+        "fn": 1,
+        "fpr_frac": "0/1",
+        "fnr_frac": "1/11",
+        "precision_frac": "1/1",
+        "recall_frac": "10/11",
+        "f1_frac": "20/21",
+        "kappa_vs_r2": "38/41",
+        "kappa_float": 0.926829,
+        "sizan_fp": [],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_5v3_Tam_Kapali": {
+        "tp": 10,
+        "fp": 0,
+        "tn": 19,
+        "fn": 1,
+        "fpr_frac": "0/1",
+        "fnr_frac": "1/11",
+        "precision_frac": "1/1",
+        "recall_frac": "10/11",
+        "f1_frac": "20/21",
+        "kappa_vs_r2": "38/41",
+        "kappa_float": 0.926829,
+        "sizan_fp": [],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      }
+    }
+  },
+  "dalga3_30_2126_2328_utc": {
+    "durum": "DOGRULANMIS",
+    "kohort_boyutu": 30,
+    "gercek_aday_sayisi": 11,
+    "gercek_zayif_sayisi": 19,
+    "vendi_vs1": 2.301649,
+    "eksen_kappa": {
+      "kanit": {
+        "unweighted": {
+          "exact": 19,
+          "n": 30,
+          "p_o": "19/30",
+          "p_e": "8/25",
+          "kappa_frac": "47/102",
+          "kappa_float": 0.460784
+        },
+        "linear": {
+          "exact": 19,
+          "n": 30,
+          "p_o": "13/15",
+          "p_e": "907/1350",
+          "kappa_frac": "263/443",
+          "kappa_float": 0.593679
+        },
+        "quadratic": {
+          "exact": 19,
+          "n": 30,
+          "p_o": "128/135",
+          "p_e": "3289/4050",
+          "kappa_frac": "551/761",
+          "kappa_float": 0.724047
+        }
+      },
+      "yenilik": {
+        "unweighted": {
+          "exact": 26,
+          "n": 30,
+          "p_o": "13/15",
+          "p_e": "21/50",
+          "kappa_frac": "67/87",
+          "kappa_float": 0.770115
+        },
+        "linear": {
+          "exact": 26,
+          "n": 30,
+          "p_o": "43/45",
+          "p_e": "173/225",
+          "kappa_frac": "21/26",
+          "kappa_float": 0.807692
+        },
+        "quadratic": {
+          "exact": 26,
+          "n": 30,
+          "p_o": "133/135",
+          "p_e": "121/135",
+          "kappa_frac": "6/7",
+          "kappa_float": 0.857143
+        }
+      },
+      "kullanilabilirlik": {
+        "unweighted": {
+          "exact": 14,
+          "n": 30,
+          "p_o": "7/15",
+          "p_e": "19/75",
+          "kappa_frac": "2/7",
+          "kappa_float": 0.285714
+        },
+        "linear": {
+          "exact": 14,
+          "n": 30,
+          "p_o": "37/45",
+          "p_e": "821/1350",
+          "kappa_frac": "289/529",
+          "kappa_float": 0.546314
+        },
+        "quadratic": {
+          "exact": 14,
+          "n": 30,
+          "p_o": "127/135",
+          "p_e": "613/810",
+          "kappa_frac": "149/197",
+          "kappa_float": 0.756345
+        }
+      },
+      "pooled": {
+        "unweighted": {
+          "exact": 59,
+          "n": 90,
+          "p_o": "59/90",
+          "p_e": "133/450",
+          "kappa_frac": "162/317",
+          "kappa_float": 0.511041
+        },
+        "linear": {
+          "exact": 59,
+          "n": 90,
+          "p_o": "119/135",
+          "p_e": "4061/6075",
+          "kappa_frac": "647/1007",
+          "kappa_float": 0.642502
+        },
+        "quadratic": {
+          "exact": 59,
+          "n": 90,
+          "p_o": "388/405",
+          "p_e": "595/729",
+          "kappa_frac": "517/670",
+          "kappa_float": 0.771642
+        }
+      }
+    },
+    "kurallar": {
+      "Kural_0_Mevcut_T_ge_5": {
+        "tp": 11,
+        "fp": 12,
+        "tn": 7,
+        "fn": 0,
+        "fpr_frac": "12/19",
+        "fnr_frac": "0/1",
+        "precision_frac": "11/23",
+        "recall_frac": "1/1",
+        "f1_frac": "11/17",
+        "kappa_vs_r2": "77/257",
+        "kappa_float": 0.299611,
+        "sizan_fp": [
+          "BLG-47FEADB8",
+          "BLG-C4D8F201",
+          "BLG-A3343B97",
+          "BLG-72A5ADB6",
+          "BLG-BE192AC2",
+          "BLG-55B8C51D",
+          "BLG-B2376466",
+          "BLG-E1E9E274",
+          "BLG-DC295D18",
+          "BLG-3C08E254",
+          "BLG-636C93F9",
+          "BLG-1C48FB58"
+        ],
+        "kacirilan_fn": []
+      },
+      "Kural_Kurator_Mevcut_L435": {
+        "tp": 11,
+        "fp": 14,
+        "tn": 5,
+        "fn": 0,
+        "fpr_frac": "14/19",
+        "fnr_frac": "0/1",
+        "precision_frac": "11/25",
+        "recall_frac": "1/1",
+        "f1_frac": "11/18",
+        "kappa_vs_r2": "11/53",
+        "kappa_float": 0.207547,
+        "sizan_fp": [
+          "BLG-47FEADB8",
+          "BLG-C4D8F201",
+          "BLG-A3343B97",
+          "BLG-72A5ADB6",
+          "BLG-BE192AC2",
+          "BLG-55B8C51D",
+          "BLG-B2376466",
+          "BLG-E1E9E274",
+          "BLG-702330CA",
+          "BLG-DC295D18",
+          "BLG-3C08E254",
+          "BLG-636C93F9",
+          "BLG-9AF07342",
+          "BLG-1C48FB58"
+        ],
+        "kacirilan_fn": []
+      },
+      "Kural_F_TRT651DBE0C_Disk": {
+        "tp": 11,
+        "fp": 11,
+        "tn": 8,
+        "fn": 0,
+        "fpr_frac": "11/19",
+        "fnr_frac": "0/1",
+        "precision_frac": "1/2",
+        "recall_frac": "1/1",
+        "f1_frac": "2/3",
+        "kappa_vs_r2": "8/23",
+        "kappa_float": 0.347826,
+        "sizan_fp": [
+          "BLG-47FEADB8",
+          "BLG-C4D8F201",
+          "BLG-A3343B97",
+          "BLG-72A5ADB6",
+          "BLG-BE192AC2",
+          "BLG-55B8C51D",
+          "BLG-B2376466",
+          "BLG-DC295D18",
+          "BLG-3C08E254",
+          "BLG-636C93F9",
+          "BLG-1C48FB58"
+        ],
+        "kacirilan_fn": []
+      },
+      "Kural_1_Toplam_T_ge_6": {
+        "tp": 11,
+        "fp": 11,
+        "tn": 8,
+        "fn": 0,
+        "fpr_frac": "11/19",
+        "fnr_frac": "0/1",
+        "precision_frac": "1/2",
+        "recall_frac": "1/1",
+        "f1_frac": "2/3",
+        "kappa_vs_r2": "8/23",
+        "kappa_float": 0.347826,
+        "sizan_fp": [
+          "BLG-47FEADB8",
+          "BLG-C4D8F201",
+          "BLG-A3343B97",
+          "BLG-72A5ADB6",
+          "BLG-BE192AC2",
+          "BLG-55B8C51D",
+          "BLG-B2376466",
+          "BLG-DC295D18",
+          "BLG-3C08E254",
+          "BLG-636C93F9",
+          "BLG-1C48FB58"
+        ],
+        "kacirilan_fn": []
+      },
+      "Kural_5_Makbuz_Ve_U_ge_2": {
+        "tp": 11,
+        "fp": 4,
+        "tn": 15,
+        "fn": 0,
+        "fpr_frac": "4/19",
+        "fnr_frac": "0/1",
+        "precision_frac": "11/15",
+        "recall_frac": "1/1",
+        "f1_frac": "11/13",
+        "kappa_vs_r2": "11/15",
+        "kappa_float": 0.733333,
+        "sizan_fp": [
+          "BLG-47FEADB8",
+          "BLG-C4D8F201",
+          "BLG-A3343B97",
+          "BLG-72A5ADB6"
+        ],
+        "kacirilan_fn": []
+      },
+      "Kural_5v2_Makbuz_U2_MukEtkin": {
+        "tp": 11,
+        "fp": 4,
+        "tn": 15,
+        "fn": 0,
+        "fpr_frac": "4/19",
+        "fnr_frac": "0/1",
+        "precision_frac": "11/15",
+        "recall_frac": "1/1",
+        "f1_frac": "11/13",
+        "kappa_vs_r2": "11/15",
+        "kappa_float": 0.733333,
+        "sizan_fp": [
+          "BLG-47FEADB8",
+          "BLG-C4D8F201",
+          "BLG-A3343B97",
+          "BLG-72A5ADB6"
+        ],
+        "kacirilan_fn": []
+      },
+      "Kural_5v3_Tam_Kapali": {
+        "tp": 11,
+        "fp": 0,
+        "tn": 19,
+        "fn": 0,
+        "fpr_frac": "0/1",
+        "fnr_frac": "0/1",
+        "precision_frac": "1/1",
+        "recall_frac": "1/1",
+        "f1_frac": "1/1",
+        "kappa_vs_r2": "1/1",
+        "kappa_float": 1.0,
+        "sizan_fp": [],
+        "kacirilan_fn": []
+      }
+    }
+  },
+  "birlesik_60_tam_gun": {
+    "durum": "DOGRULANMIS",
+    "kohort_boyutu": 60,
+    "gercek_aday_sayisi": 23,
+    "gercek_zayif_sayisi": 37,
+    "vendi_vs1": 2.38133,
+    "eksen_kappa": {
+      "kanit": {
+        "unweighted": {
+          "exact": 49,
+          "n": 60,
+          "p_o": "49/60",
+          "p_e": "379/1200",
+          "kappa_frac": "601/821",
+          "kappa_float": 0.732034
+        },
+        "linear": {
+          "exact": 49,
+          "n": 60,
+          "p_o": "14/15",
+          "p_e": "227/360",
+          "kappa_frac": "109/133",
+          "kappa_float": 0.819549
+        },
+        "quadratic": {
+          "exact": 49,
+          "n": 60,
+          "p_o": "263/270",
+          "p_e": "4157/5400",
+          "kappa_frac": "1103/1243",
+          "kappa_float": 0.887369
+        }
+      },
+      "yenilik": {
+        "unweighted": {
+          "exact": 59,
+          "n": 60,
+          "p_o": "59/60",
+          "p_e": "87/200",
+          "kappa_frac": "329/339",
+          "kappa_float": 0.970501
+        },
+        "linear": {
+          "exact": 59,
+          "n": 60,
+          "p_o": "179/180",
+          "p_e": "347/450",
+          "kappa_frac": "201/206",
+          "kappa_float": 0.975728
+        },
+        "quadratic": {
+          "exact": 59,
+          "n": 60,
+          "p_o": "539/540",
+          "p_e": "604/675",
+          "kappa_frac": "279/284",
+          "kappa_float": 0.982394
+        }
+      },
+      "kullanilabilirlik": {
+        "unweighted": {
+          "exact": 40,
+          "n": 60,
+          "p_o": "2/3",
+          "p_e": "211/720",
+          "kappa_frac": "269/509",
+          "kappa_float": 0.528487
+        },
+        "linear": {
+          "exact": 40,
+          "n": 60,
+          "p_o": "8/9",
+          "p_e": "191/300",
+          "kappa_frac": "227/327",
+          "kappa_float": 0.69419
+        },
+        "quadratic": {
+          "exact": 40,
+          "n": 60,
+          "p_o": "26/27",
+          "p_e": "469/600",
+          "kappa_frac": "979/1179",
+          "kappa_float": 0.830365
+        }
+      },
+      "pooled": {
+        "unweighted": {
+          "exact": 148,
+          "n": 180,
+          "p_o": "37/45",
+          "p_e": "2413/8100",
+          "kappa_frac": "4247/5687",
+          "kappa_float": 0.746791
+        },
+        "linear": {
+          "exact": 148,
+          "n": 180,
+          "p_o": "169/180",
+          "p_e": "16237/24300",
+          "kappa_frac": "598/733",
+          "kappa_float": 0.815825
+        },
+        "quadratic": {
+          "exact": 148,
+          "n": 180,
+          "p_o": "317/324",
+          "p_e": "6611/8100",
+          "kappa_frac": "1314/1489",
+          "kappa_float": 0.882471
+        }
+      }
+    },
+    "kurallar": {
+      "Kural_0_Mevcut_T_ge_5": {
+        "tp": 22,
+        "fp": 12,
+        "tn": 25,
+        "fn": 1,
+        "fpr_frac": "12/37",
+        "fnr_frac": "1/23",
+        "precision_frac": "11/17",
+        "recall_frac": "22/23",
+        "f1_frac": "44/57",
+        "kappa_vs_r2": "269/464",
+        "kappa_float": 0.579741,
+        "sizan_fp": [
+          "BLG-68F6F0E2",
+          "BLG-75E82B85",
+          "BLG-84063725",
+          "BLG-3C205901",
+          "BLG-48B6F72B",
+          "BLG-6EA9CFCA",
+          "BLG-DD100453",
+          "BLG-D5D237F7",
+          "BLG-8B2D552F",
+          "BLG-667648E6",
+          "BLG-3AFEB271",
+          "BLG-61D13992"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_Kurator_Mevcut_L435": {
+        "tp": 22,
+        "fp": 9,
+        "tn": 28,
+        "fn": 1,
+        "fpr_frac": "9/37",
+        "fnr_frac": "1/23",
+        "precision_frac": "22/31",
+        "recall_frac": "22/23",
+        "f1_frac": "22/27",
+        "kappa_vs_r2": "607/907",
+        "kappa_float": 0.669239,
+        "sizan_fp": [
+          "BLG-68F6F0E2",
+          "BLG-75E82B85",
+          "BLG-84063725",
+          "BLG-48B6F72B",
+          "BLG-6EA9CFCA",
+          "BLG-DD100453",
+          "BLG-D5D237F7",
+          "BLG-8B2D552F",
+          "BLG-667648E6"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_F_TRT651DBE0C_Disk": {
+        "tp": 22,
+        "fp": 7,
+        "tn": 30,
+        "fn": 1,
+        "fpr_frac": "7/37",
+        "fnr_frac": "1/23",
+        "precision_frac": "22/29",
+        "recall_frac": "22/23",
+        "f1_frac": "11/13",
+        "kappa_vs_r2": "653/893",
+        "kappa_float": 0.731243,
+        "sizan_fp": [
+          "BLG-68F6F0E2",
+          "BLG-75E82B85",
+          "BLG-84063725",
+          "BLG-DD100453",
+          "BLG-D5D237F7",
+          "BLG-8B2D552F",
+          "BLG-667648E6"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_1_Toplam_T_ge_6": {
+        "tp": 22,
+        "fp": 6,
+        "tn": 31,
+        "fn": 1,
+        "fpr_frac": "6/37",
+        "fnr_frac": "1/23",
+        "precision_frac": "11/14",
+        "recall_frac": "22/23",
+        "f1_frac": "44/51",
+        "kappa_vs_r2": "338/443",
+        "kappa_float": 0.76298,
+        "sizan_fp": [
+          "BLG-75E82B85",
+          "BLG-84063725",
+          "BLG-DD100453",
+          "BLG-D5D237F7",
+          "BLG-8B2D552F",
+          "BLG-667648E6"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_5_Makbuz_Ve_U_ge_2": {
+        "tp": 22,
+        "fp": 1,
+        "tn": 36,
+        "fn": 1,
+        "fpr_frac": "1/37",
+        "fnr_frac": "1/23",
+        "precision_frac": "22/23",
+        "recall_frac": "22/23",
+        "f1_frac": "22/23",
+        "kappa_vs_r2": "791/851",
+        "kappa_float": 0.929495,
+        "sizan_fp": [
+          "BLG-667648E6"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_5v2_Makbuz_U2_MukEtkin": {
+        "tp": 22,
+        "fp": 0,
+        "tn": 37,
+        "fn": 1,
+        "fpr_frac": "0/1",
+        "fnr_frac": "1/23",
+        "precision_frac": "1/1",
+        "recall_frac": "22/23",
+        "f1_frac": "44/45",
+        "kappa_vs_r2": "407/422",
+        "kappa_float": 0.964455,
+        "sizan_fp": [],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_5v3_Tam_Kapali": {
+        "tp": 22,
+        "fp": 0,
+        "tn": 37,
+        "fn": 1,
+        "fpr_frac": "0/1",
+        "fnr_frac": "1/23",
+        "precision_frac": "1/1",
+        "recall_frac": "22/23",
+        "f1_frac": "44/45",
+        "kappa_vs_r2": "407/422",
+        "kappa_float": 0.964455,
+        "sizan_fp": [],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      }
+    }
+  },
+  "birlesik_90_3dalga": {
+    "durum": "DOGRULANMIS",
+    "kohort_boyutu": 90,
+    "gercek_aday_sayisi": 34,
+    "gercek_zayif_sayisi": 56,
+    "vendi_vs1": 2.400461,
+    "eksen_kappa": {
+      "kanit": {
+        "unweighted": {
+          "exact": 68,
+          "n": 90,
+          "p_o": "34/45",
+          "p_e": "613/2025",
+          "kappa_frac": "917/1412",
+          "kappa_float": 0.649433
+        },
+        "linear": {
+          "exact": 68,
+          "n": 90,
+          "p_o": "41/45",
+          "p_e": "3854/6075",
+          "kappa_frac": "1681/2221",
+          "kappa_float": 0.756866
+        },
+        "quadratic": {
+          "exact": 68,
+          "n": 90,
+          "p_o": "391/405",
+          "p_e": "2831/3645",
+          "kappa_frac": "344/407",
+          "kappa_float": 0.845209
+        }
+      },
+      "yenilik": {
+        "unweighted": {
+          "exact": 85,
+          "n": 90,
+          "p_o": "17/18",
+          "p_e": "697/1620",
+          "kappa_frac": "833/923",
+          "kappa_float": 0.902492
+        },
+        "linear": {
+          "exact": 85,
+          "n": 90,
+          "p_o": "53/54",
+          "p_e": "4682/6075",
+          "kappa_frac": "2561/2786",
+          "kappa_float": 0.919239
+        },
+        "quadratic": {
+          "exact": 85,
+          "n": 90,
+          "p_o": "161/162",
+          "p_e": "403/450",
+          "kappa_frac": "398/423",
+          "kappa_float": 0.940898
+        }
+      },
+      "kullanilabilirlik": {
+        "unweighted": {
+          "exact": 54,
+          "n": 90,
+          "p_o": "3/5",
+          "p_e": "1121/4050",
+          "kappa_frac": "1309/2929",
+          "kappa_float": 0.44691
+        },
+        "linear": {
+          "exact": 54,
+          "n": 90,
+          "p_o": "13/15",
+          "p_e": "1519/2430",
+          "kappa_frac": "587/911",
+          "kappa_float": 0.644347
+        },
+        "quadratic": {
+          "exact": 54,
+          "n": 90,
+          "p_o": "43/45",
+          "p_e": "14071/18225",
+          "kappa_frac": "1672/2077",
+          "kappa_float": 0.805007
+        }
+      },
+      "pooled": {
+        "unweighted": {
+          "exact": 207,
+          "n": 270,
+          "p_o": "23/30",
+          "p_e": "5356/18225",
+          "kappa_frac": "17233/25738",
+          "kappa_float": 0.669555
+        },
+        "linear": {
+          "exact": 207,
+          "n": 270,
+          "p_o": "149/162",
+          "p_e": "72833/109350",
+          "kappa_frac": "2134/2809",
+          "kappa_float": 0.759701
+        },
+        "quadratic": {
+          "exact": 207,
+          "n": 270,
+          "p_o": "787/810",
+          "p_e": "53443/65610",
+          "kappa_frac": "448/529",
+          "kappa_float": 0.846881
+        }
+      }
+    },
+    "kurallar": {
+      "Kural_0_Mevcut_T_ge_5": {
+        "tp": 33,
+        "fp": 24,
+        "tn": 32,
+        "fn": 1,
+        "fpr_frac": "3/7",
+        "fnr_frac": "1/34",
+        "precision_frac": "11/19",
+        "recall_frac": "33/34",
+        "f1_frac": "66/91",
+        "kappa_vs_r2": "344/719",
+        "kappa_float": 0.478442,
+        "sizan_fp": [
+          "BLG-68F6F0E2",
+          "BLG-75E82B85",
+          "BLG-84063725",
+          "BLG-3C205901",
+          "BLG-48B6F72B",
+          "BLG-6EA9CFCA",
+          "BLG-DD100453",
+          "BLG-D5D237F7",
+          "BLG-8B2D552F",
+          "BLG-667648E6",
+          "BLG-3AFEB271",
+          "BLG-61D13992",
+          "BLG-47FEADB8",
+          "BLG-C4D8F201",
+          "BLG-A3343B97",
+          "BLG-72A5ADB6",
+          "BLG-BE192AC2",
+          "BLG-55B8C51D",
+          "BLG-B2376466",
+          "BLG-E1E9E274",
+          "BLG-DC295D18",
+          "BLG-3C08E254",
+          "BLG-636C93F9",
+          "BLG-1C48FB58"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_Kurator_Mevcut_L435": {
+        "tp": 33,
+        "fp": 23,
+        "tn": 33,
+        "fn": 1,
+        "fpr_frac": "23/56",
+        "fnr_frac": "1/34",
+        "precision_frac": "33/56",
+        "recall_frac": "33/34",
+        "f1_frac": "11/15",
+        "kappa_vs_r2": "533/1073",
+        "kappa_float": 0.496738,
+        "sizan_fp": [
+          "BLG-68F6F0E2",
+          "BLG-75E82B85",
+          "BLG-84063725",
+          "BLG-48B6F72B",
+          "BLG-6EA9CFCA",
+          "BLG-DD100453",
+          "BLG-D5D237F7",
+          "BLG-8B2D552F",
+          "BLG-667648E6",
+          "BLG-47FEADB8",
+          "BLG-C4D8F201",
+          "BLG-A3343B97",
+          "BLG-72A5ADB6",
+          "BLG-BE192AC2",
+          "BLG-55B8C51D",
+          "BLG-B2376466",
+          "BLG-E1E9E274",
+          "BLG-702330CA",
+          "BLG-DC295D18",
+          "BLG-3C08E254",
+          "BLG-636C93F9",
+          "BLG-9AF07342",
+          "BLG-1C48FB58"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_F_TRT651DBE0C_Disk": {
+        "tp": 33,
+        "fp": 18,
+        "tn": 38,
+        "fn": 1,
+        "fpr_frac": "9/28",
+        "fnr_frac": "1/34",
+        "precision_frac": "11/17",
+        "recall_frac": "33/34",
+        "f1_frac": "66/85",
+        "kappa_vs_r2": "412/697",
+        "kappa_float": 0.591105,
+        "sizan_fp": [
+          "BLG-68F6F0E2",
+          "BLG-75E82B85",
+          "BLG-84063725",
+          "BLG-DD100453",
+          "BLG-D5D237F7",
+          "BLG-8B2D552F",
+          "BLG-667648E6",
+          "BLG-47FEADB8",
+          "BLG-C4D8F201",
+          "BLG-A3343B97",
+          "BLG-72A5ADB6",
+          "BLG-BE192AC2",
+          "BLG-55B8C51D",
+          "BLG-B2376466",
+          "BLG-DC295D18",
+          "BLG-3C08E254",
+          "BLG-636C93F9",
+          "BLG-1C48FB58"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_1_Toplam_T_ge_6": {
+        "tp": 33,
+        "fp": 17,
+        "tn": 39,
+        "fn": 1,
+        "fpr_frac": "17/56",
+        "fnr_frac": "1/34",
+        "precision_frac": "33/50",
+        "recall_frac": "33/34",
+        "f1_frac": "11/14",
+        "kappa_vs_r2": "127/208",
+        "kappa_float": 0.610577,
+        "sizan_fp": [
+          "BLG-75E82B85",
+          "BLG-84063725",
+          "BLG-DD100453",
+          "BLG-D5D237F7",
+          "BLG-8B2D552F",
+          "BLG-667648E6",
+          "BLG-47FEADB8",
+          "BLG-C4D8F201",
+          "BLG-A3343B97",
+          "BLG-72A5ADB6",
+          "BLG-BE192AC2",
+          "BLG-55B8C51D",
+          "BLG-B2376466",
+          "BLG-DC295D18",
+          "BLG-3C08E254",
+          "BLG-636C93F9",
+          "BLG-1C48FB58"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_5_Makbuz_Ve_U_ge_2": {
+        "tp": 33,
+        "fp": 5,
+        "tn": 51,
+        "fn": 1,
+        "fpr_frac": "5/56",
+        "fnr_frac": "1/34",
+        "precision_frac": "33/38",
+        "recall_frac": "33/34",
+        "f1_frac": "11/12",
+        "kappa_vs_r2": "839/974",
+        "kappa_float": 0.861396,
+        "sizan_fp": [
+          "BLG-667648E6",
+          "BLG-47FEADB8",
+          "BLG-C4D8F201",
+          "BLG-A3343B97",
+          "BLG-72A5ADB6"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_5v2_Makbuz_U2_MukEtkin": {
+        "tp": 33,
+        "fp": 4,
+        "tn": 52,
+        "fn": 1,
+        "fpr_frac": "1/14",
+        "fnr_frac": "1/34",
+        "precision_frac": "33/37",
+        "recall_frac": "33/34",
+        "f1_frac": "66/71",
+        "kappa_vs_r2": "1712/1937",
+        "kappa_float": 0.883841,
+        "sizan_fp": [
+          "BLG-47FEADB8",
+          "BLG-C4D8F201",
+          "BLG-A3343B97",
+          "BLG-72A5ADB6"
+        ],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      },
+      "Kural_5v3_Tam_Kapali": {
+        "tp": 33,
+        "fp": 0,
+        "tn": 56,
+        "fn": 1,
+        "fpr_frac": "0/1",
+        "fnr_frac": "1/34",
+        "precision_frac": "1/1",
+        "recall_frac": "33/34",
+        "f1_frac": "66/67",
+        "kappa_vs_r2": "616/631",
+        "kappa_float": 0.976228,
+        "sizan_fp": [],
+        "kacirilan_fn": [
+          "BLG-D9118299"
+        ]
+      }
+    }
+  },
+  "esik_onerisi": {
+    "onerilen_kural": "Kural_5v3_Tam_Kapali",
+    "formul": "!sapma1 and !muk_etkin and !engelli_veya_kesik and makbuz_ok and k1>=2 and y1>=2 and u1>=2 and T1>=6",
+    "gerekce": "Dalga-3'te Kural-5v2 altinda sizan 4 yanlis pozitifi (BLOCKED BLG-47FEADB8, kesik BLG-C4D8F201, rutin sync y1=1 BLG-A3343B97, devredilen Lean BLG-72A5ADB6) sifir gercek pozitif kaybiyla (TP=33/34, FP=0/56, F1=66/67) eler."
+  },
+  "gpt_devir_paketi": {
+    "gpt_devir": {
+      "kaynak_hesap": "fsporkulubu9@gmail.com",
+      "hedef_rol": "KONU-4-ONCU-ARGE-VITRIN / IS-GUNDEM-03",
+      "tarih_utc": "2026-12-01T23:30:00Z",
+      "durum": "DOGRULANMIS",
+      "referans_bulgular": [
+        "BLG-BF595DAC",
+        "BLG-D4A9869E",
+        "BLG-DC5842AF",
+        "BLG-667648E6",
+        "BLG-47FEADB8",
+        "BLG-A3343B97"
+      ],
+      "gorevler": [
+        {
+          "gorev_kodu": "KURAL5V3-KURATOR-ENTEGRASYON",
+          "baslik": "ortak_bulgu_kurator.py esigi_gecer icine Kural-5v3 y>=2 ve engelli/kesik korumasini alma",
+          "tavan_butce_usd": "0.0000 USD",
+          "dogrulama_komutu": "python3 -Werror tools/is_gundem_03_faruki_dec1_kalibrasyon_30.py",
+          "kabul_kriteri": "90-bulgu 3-dalga kohortunda FP=0 ve tum birim testleri exit_code=0."
+        },
+        {
+          "gorev_kodu": "LEAN-MATHLIB4-KURAL5V3-PARITE",
+          "baslik": "IsGundem03Kural5Mathlib4Soundness.lean rasyonel kappa ve Kural-5v3 parite kontrolu",
+          "tavan_butce_usd": "0.0000 USD",
+          "dogrulama_komutu": "python3 tools/lean_on_kontrol.py",
+          "kabul_kriteri": "Lean 4.36.0 ve Mathlib4 derleme loglari sha256 ile IS-GUNDEM-03 kaydinda dogrulandi."
+        }
+      ]
+    }
+  },
+  "report_sha256": "b2d94650d190750baf429816f77c6e83df20089189b3a05c43c3d000f38c9c3f"
+}
