@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Comprehensive stdlib unittest suite for renyi_vendi_alpha_ast_splicer."""
 
 import ast
