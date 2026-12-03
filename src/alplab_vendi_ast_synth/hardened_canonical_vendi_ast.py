@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Hardened Canonical Vendi-AST Engine (Zero External Dependencies, Python stdlib only).
 
 Closes all 6 vulnerabilities documented in:

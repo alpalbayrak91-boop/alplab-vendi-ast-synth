@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Comprehensive unittest & red-team adversarial suite for hardened_canonical_vendi_ast.
 
 Closes all 6 counterexamples in DEADEND-K4-NAIVE-VENDI-AST-ALPHA-DEADCODE-JACOBI-SPECGAMING-20261202
