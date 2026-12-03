@@ -1,0 +1,84 @@
+name: ProofGate Gate 6.9 SARIF v2.1.0 Code Scanning
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+    paths:
+      - "tools/alplab_vendi_ast_synth_g69_cli_fastapi.py"
+      - "tests/test_alplab_vendi_ast_synth_g69_cli_fastapi.py"
+      - "formal/ProofGateG69*.lean"
+      - "alpess/**"
+      - ".github/workflows/ci_proofgate_g69_sarif_code_scanning.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "tools/alplab_vendi_ast_synth_g69_cli_fastapi.py"
+      - "tests/test_alplab_vendi_ast_synth_g69_cli_fastapi.py"
+      - "formal/ProofGateG69*.lean"
+      - "alpess/**"
+      - ".github/workflows/ci_proofgate_g69_sarif_code_scanning.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+concurrency:
+  group: proofgate-g69-sarif-ci
+  cancel-in-progress: true
+
+jobs:
+  proofgate-g69-sarif-gate:
+    name: ProofGate G69 v2.1 PDG+Schur-PSD Vendi & SARIF v2.1.0
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run ProofGate Gate 6.9 v2.1 unit & adversarial regression tests
+        run: |
+          python3 -m unittest -v tests/test_alplab_vendi_ast_synth_g69_cli_fastapi.py
+
+      - name: Generate OASIS SARIF v2.1.0 report & PR annotations (Alpess/BorsaLab AST Pool)
+        id: g69_verify
+        run: |
+          mkdir -p artifacts
+          python3 tools/alplab_vendi_ast_synth_g69_cli_fastapi.py gate69-verify \
+            --export-bundle-out artifacts/alpess_borsalab_pool.json \
+            --sarif-out artifacts/g69.sarif \
+            --step-summary-out artifacts/g69_step_summary.md \
+            --gh-annotations \
+            --strict \
+            --tau-q1 3.00 \
+            --tau-q2 2.50 \
+            --rho-min 0.35 \
+            --format json > artifacts/g69_report.json
+
+      - name: Upload g69.sarif to GitHub Code Scanning (PR diff annotations)
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: artifacts/g69.sarif
+          category: proofgate-g69-v21-alpess-borsalab
+
+      - name: Archive g69.sarif & RFC 8785 JCS proof report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proofgate-g69-sarif-bundle
+          path: |
+            artifacts/g69.sarif
+            artifacts/g69_report.json
+            artifacts/g69_step_summary.md
+            artifacts/alpess_borsalab_pool.json
+          retention-days: 30
