@@ -67,9 +67,9 @@ export async function generateAgentHashes(count: number): Promise<{ agentIds: st
   const agentIds: string[] = new Array(count);
   const promises: Promise<Uint8Array>[] = new Array(count);
   for (let i = 0; i < count; i++) {
-    const id = `ai-agent-${String(i).padStart(4, "0")}`;
+    const id = "ai-agent-" + String(i).padStart(4, "0");
     agentIds[i] = id;
-    const payload = enc.encode(`alplab-v15|KONU-4|${id}|epoch-20261203`);
+    const payload = enc.encode("alplab-v15|KONU-4|" + id + "|epoch-20261203");
     promises[i] = sha256(payload);
   }
   const hashes = await Promise.all(promises);
@@ -172,7 +172,7 @@ async function main(): Promise<void> {
     const t3 = performance.now();
     const leafOk = await verifyLeafInclusion(getInclusionProof(tree, agentIds, hashes, (r * 67) % N), tree.rootHex);
     const t4 = performance.now();
-    if (!rootOk || !leafOk) throw new Error(`Verification failed on run ${r}`);
+    if (!rootOk || !leafOk) throw new Error("Verification failed on run " + String(r));
     buildMs.push(t1 - t0); signMs.push(t2 - t1); rootVerifyMs.push(t3 - t2); leafVerifyMs.push(t4 - t3); totalMs.push(t4 - t0);
     finalTree = tree; finalSig = signed;
   }
