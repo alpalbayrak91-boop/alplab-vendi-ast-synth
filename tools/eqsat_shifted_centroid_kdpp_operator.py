@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Shifted-Cosine Moving-Centroid Lazy-Kernel MAP k-DPP AST Operator.
 
 KONU-4-ONCU-ARGE-VITRIN / KOMUTAN-DALGA-20261203-12-keremp309.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Independent unit test suite for Shifted-Cosine + Moving-Centroid k-DPP AST Operator.
 
 KONU-4-ONCU-ARGE-VITRIN / KOMUTAN-DALGA-20261203-12-keremp309.

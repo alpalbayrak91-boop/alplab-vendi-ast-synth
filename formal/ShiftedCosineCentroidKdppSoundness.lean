@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
 Shifted-Cosine PSD Kernel + Moving-Centroid Residual MAP k-DPP Soundness
 AlpLab Bulut v15 | Paket: KOMUTAN-DALGA-20261203-12-keremp309 | Konu: KONU-4-ONCU-ARGE-VITRIN

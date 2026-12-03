@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Residual-Edit-Footprint Lazy-Kernel MAP k-DPP AST Operator for Bounded EqSat.
 
 KONU-4-ONCU-ARGE-VITRIN / IS-KESIF-01 reproducible experiment.
