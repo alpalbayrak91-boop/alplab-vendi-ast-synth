@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Zero-dependency Pure Rust RFC 6234 SHA-256/SHA-512 + RFC 8032 Ed25519 + RFC 9162 Merkle Verifier
 // Paket: HIBRIT-KESIF-202612030135-B5C823 | Konu: KONU-4-ONCU-ARGE-VITRIN
 
