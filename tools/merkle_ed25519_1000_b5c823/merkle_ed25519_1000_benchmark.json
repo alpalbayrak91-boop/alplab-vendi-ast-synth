@@ -1,0 +1,55 @@
+{
+  "paket_kodu": "HIBRIT-KESIF-202612030135-B5C823",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "veira8897",
+  "cost_usd": 0.0,
+  "spec": {
+    "node_count": 1000,
+    "tree_height": 11,
+    "hash_algorithm": "W3C WebCrypto SHA-256 (RFC 6234)",
+    "merkle_domain_separation": "RFC 9162 (0x00 || leaf32, 0x01 || left32 || right32, odd-node promotion)",
+    "signature_algorithm": "W3C WebCrypto Ed25519 / Pure Rust RFC 8032",
+    "latency_sla_ms": 50.0
+  },
+  "cryptographic_artifacts": {
+    "merkle_root_hex": "a70b6d350950fdcc15b358d80fa3ee95b504e322e403c97150940c17943fdead",
+    "ed25519_public_key_hex": "88b3c19ff2dd63a8009d72014ea44f11b983875a2746ae481f4698de89bceb6c",
+    "ed25519_signature_hex": "1208483e7c5340c3c4ac42354f78478c5de95d81c10475764915a2398040bc6236c0400eea7ef489d94d84b24a02d9b0e8b9a5fd8588d43e25f84bd5baba6108"
+  },
+  "cross_language_interop": {
+    "ts_webcrypto_root_hex": "a70b6d350950fdcc15b358d80fa3ee95b504e322e403c97150940c17943fdead",
+    "rust_recomputed_root_hex": "a70b6d350950fdcc15b358d80fa3ee95b504e322e403c97150940c17943fdead",
+    "root_bit_exact_match": true,
+    "webcrypto_sig_verified_in_rust": true,
+    "all_1000_leaves_verified_ts": true,
+    "all_1000_leaves_verified_rust": true
+  },
+  "benchmarks_1000_nodes": {
+    "typescript_webcrypto": {
+      "runs": 15,
+      "node_version": "v18.20.4",
+      "merkle_build_1000_ms": {"min": 21.068, "p50": 25.425, "p95": 37.015, "max": 37.015},
+      "ed25519_keygen_and_sign_ms": {"min": 0.606, "p50": 0.666, "p95": 3.446},
+      "ed25519_root_verify_ms": {"min": 0.308, "p50": 0.356, "p95": 0.564},
+      "single_leaf_verify_ms": {"min": 0.359, "p50": 0.455, "p95": 2.455},
+      "total_pipeline_1000_ms": {"min": 22.402, "p50": 27.096, "p95": 38.551, "max": 38.551},
+      "batch_all_1000_leaf_verify_ms": 274.951,
+      "all_1000_leaves_verified": true,
+      "under_50ms_sla_met": true,
+      "tamper_checks": {"tampered_root_rejected": true, "tampered_signature_rejected": true, "tampered_leaf_rejected": true}
+    },
+    "rust_zero_dep_release": {
+      "compiler": "rustc 1.63.0 -O",
+      "latency_ms": {
+        "merkle_build_1000_p50": 0.898, "merkle_build_1000_p95": 1.024,
+        "ed25519_root_verify_p50": 0.217, "ed25519_root_verify_p95": 0.227,
+        "single_leaf_verify_p50": 0.007, "single_leaf_verify_p95": 0.012,
+        "batch_all_1000_leaf_verify_p50": 6.357, "batch_all_1000_leaf_verify_p95": 6.541,
+        "total_build_sig_and_all_1000_verify_p50": 7.481, "total_build_sig_and_all_1000_verify_p95": 7.694
+      },
+      "tamper_checks": {"tampered_root_rejected": true, "tampered_signature_rejected": true, "tampered_leaf_rejected": true},
+      "under_50ms_sla_met": true
+    }
+  },
+  "overall_sla_pass": true
+}
