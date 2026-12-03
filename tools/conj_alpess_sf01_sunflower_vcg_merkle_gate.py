@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 KONU-4-ONCU-ARGE-VITRIN | HIBRIT-KESIF-202612031037-64F3B8 | IS-AALPESS-F3A112
 CONJ-ALPESS-SF-01: 3-Bacakli Navlun Paketlerinde Aycicegi Klik Baskilama,

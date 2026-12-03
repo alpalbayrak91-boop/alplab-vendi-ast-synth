@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 Unit tests for CONJ-ALPESS-SF-01 Sunflower Core-Dominance Pruning,
 Exact WDP + VCG-Clarke DSIC/IR invariance, OEIS-free non-empty-core 3-sunflower
