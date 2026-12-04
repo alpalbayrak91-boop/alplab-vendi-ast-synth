@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak
+# SPDX-License-Identifier: MIT
+name = "AlplabVendiAstSynthFormal"
+version = "0.1.0"
+defaultTargets = ["AlplabVendiAstSynthFormal"]
+
+[[lean_lib]]
+name = "AlplabVendiAstSynthFormal"
+srcDir = "formal"
