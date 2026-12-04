@@ -1,0 +1,54 @@
+name: LakeComparator v5.1 + Lean4Export + OleanMmap CI Chain (0 sorryAx, 0.00 USD)
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lake-lean4export-olean-v51-chain
+  cancel-in-progress: true
+
+jobs:
+  lake-lean4export-olean-v51-chain:
+    name: Chained Verifiers (0 sorryAx, 0.00 USD)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Stage 0 - Verify zero ASCII-36 bytes and 0.00 USD workflow policy
+        run: |
+          PYTHONPATH=src python3 -c "import pathlib; from alplab_vendi_ast_synth.lake_lean4export_olean_ci_chain_v51 import audit_workflow_zero_cost_policy_v51; p = pathlib.Path('.github/workflows/ci_lake_lean4export_olean_v51_chain.yml'); p = p if p.exists() else pathlib.Path('workflows/ci_lake_lean4export_olean_v51_chain.yml'); r = audit_workflow_zero_cost_policy_v51(p); assert r['passed'], r; assert r['estimated_cost_usd'] == 0.0, r; print('STAGE0_OK', r['estimated_cost_usd'], 'USD')"
+
+      - name: Stage 1 - LakeComparator v5.1 (20-attack suite + formal Lean 0 sorryAx audit)
+        run: |
+          PYTHONPATH=src python3 -c "import pathlib; from alplab_vendi_ast_synth.polars_lazy_comparator_field_ls080_v51 import run_comparator_20attack_and_live_formal_field_audit_v51; from alplab_vendi_ast_synth.lake_lean4export_olean_ci_chain_v51 import audit_formal_lean_zero_sorry_v51; r = run_comparator_20attack_and_live_formal_field_audit_v51(); f = audit_formal_lean_zero_sorry_v51(pathlib.Path('formal')); assert r['clean_comparator_bundle_accepted'] is True and r['v51_caught'] == r['total_attacks'], r; assert f['passed'] is True and f['sorry_ax_count'] == 0, f; print('STAGE1_OK', r['v51_caught'], r['total_attacks'], 'formal_files=', f['files_scanned'], 'sorryAx=', f['sorry_ax_count'])"
+
+      - name: Stage 2 - Lean4Export NDJSON DAG + Susz Kernel Verifier
+        run: |
+          PYTHONPATH=src python3 -c "from alplab_vendi_ast_synth.lean4export_dag_hftorch_ls070_v50 import run_lean4export_ndjson_benchmark_suite_v50; from alplab_vendi_ast_synth.olean_susz_ddp_ls071_v51 import run_olean_and_susz_kernel_benchmark_suite_v51; r2 = run_lean4export_ndjson_benchmark_suite_v50(); r3 = run_olean_and_susz_kernel_benchmark_suite_v51(); assert r2['clean_streams_accepted'] == r2['clean_streams_total'] and r2['adversarial_streams_caught'] == r2['adversarial_streams_total'], r2; assert r3['susz_official_6_vectors_match'] is True and r3['susz_kernel_digest_cross_exporter_invariant'] is True and r3['v50_d02_diamond24_pass'] is True, r3; print('STAGE2_OK', r2['clean_streams_accepted'], r2['adversarial_streams_caught'])"
+
+      - name: Stage 3 - OleanMmap v4 64 KiB + Closure Quarantine Verifier
+        run: |
+          PYTHONPATH=src python3 -c "from alplab_vendi_ast_synth.olean_susz_ddp_ls071_v51 import run_olean_and_susz_kernel_benchmark_suite_v51; r3 = run_olean_and_susz_kernel_benchmark_suite_v51(); assert r3['olean_clean_accepted'] == r3['olean_clean_total'] and r3['olean_adversarial_caught'] == r3['olean_adversarial_total'], r3; print('STAGE3_OK', r3['olean_clean_accepted'], r3['olean_adversarial_caught'])"
+
+      - name: Stage 4 - Unified Chained CI Gate Receipt (0 sorryAx, 0.00 USD)
+        run: |
+          PYTHONPATH=src python3 -m alplab_vendi_ast_synth.lake_lean4export_olean_ci_chain_v51 --repo-root .
+
+      - name: Run chained CI gate unit and adversarial tests
+        run: |
+          PYTHONPATH=src python3 -Werror -m unittest tests/test_lake_lean4export_olean_ci_chain_v51.py -v

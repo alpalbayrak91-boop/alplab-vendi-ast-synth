@@ -14,7 +14,6 @@ import hashlib
 import json
 import pathlib
 import re
-import sys
 from typing import Any
 
 from alplab_vendi_ast_synth.lean4export_dag_hftorch_ls070_v50 import (
@@ -40,6 +39,12 @@ FORBIDDEN_PAID_SECRET_MARKERS: tuple[str, ...] = (
     "GOOGLE_API_KEY",
     "STRIPE_",
     "BILLING_",
+)
+DEFAULT_WORKFLOW_RELPATH: str = (
+    ".github/workflows/ci_lake_lean4export_olean_v51_chain.yml"
+)
+FALLBACK_WORKFLOW_RELPATH: str = (
+    "workflows/ci_lake_lean4export_olean_v51_chain.yml"
 )
 
 _SORRY_RE = re.compile(r"\b(sorryAx|sorry|admit)\b")
@@ -296,9 +301,24 @@ def audit_workflow_zero_cost_policy_v51(
     }
 
 
+def resolve_workflow_path_v51(
+    repo_root: pathlib.Path,
+    workflow_relpath: str = DEFAULT_WORKFLOW_RELPATH,
+) -> tuple[pathlib.Path, str]:
+    """Resolve live .github/workflows YAML first, falling back to tracked workflows/ template."""
+    primary = repo_root / workflow_relpath
+    if primary.exists() and primary.is_file():
+        return primary, "github_workflows_live"
+    if workflow_relpath == DEFAULT_WORKFLOW_RELPATH:
+        fallback = repo_root / FALLBACK_WORKFLOW_RELPATH
+        if fallback.exists() and fallback.is_file():
+            return fallback, "repo_workflows_template"
+    return primary, "missing"
+
+
 def run_lake_lean4export_olean_ci_chain_v51(
     repo_root: pathlib.Path | None = None,
-    workflow_relpath: str = ".github/workflows/ci_lake_lean4export_olean_v51_chain.yml",
+    workflow_relpath: str = DEFAULT_WORKFLOW_RELPATH,
     formal_relpath: str = "formal",
     check_workflow: bool = True,
 ) -> dict[str, Any]:
@@ -362,13 +382,16 @@ def run_lake_lean4export_olean_ci_chain_v51(
     # Stage 4: 0.00 USD workflow policy + 0 chr(36) self-hygiene check
     self_chr36_bytes = pathlib.Path(__file__).read_bytes().count(36)
     if check_workflow:
-        workflow_audit = audit_workflow_zero_cost_policy_v51(
-            resolved_root / workflow_relpath
+        wf_path, wf_source = resolve_workflow_path_v51(
+            resolved_root, workflow_relpath
         )
+        workflow_audit = audit_workflow_zero_cost_policy_v51(wf_path)
+        workflow_audit["workflow_source"] = wf_source
     else:
         workflow_audit = {
             "passed": True,
             "skipped": True,
+            "workflow_source": "skipped",
             "estimated_cost_usd": 0.0,
             "cost_budget_usd": COST_BUDGET_USD,
             "chr36_bytes": 0,
@@ -481,7 +504,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--workflow",
         type=str,
-        default=".github/workflows/ci_lake_lean4export_olean_v51_chain.yml",
+        default=DEFAULT_WORKFLOW_RELPATH,
         help="Relative path to the GitHub Actions workflow YAML to audit.",
     )
     parser.add_argument(
