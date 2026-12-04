@@ -3,7 +3,7 @@ COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat
 ============================= test session starts ==============================
 platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
 cachedir: /tmp/pytest_strat-8a19771ccf_chunk_1_muhur
-rootdir: /home/alp/workspace/agent-hub/projects/products_v2/muhur, configfile: pyproject.toml
+rootdir: /workspace/products_v2/muhur, configfile: pyproject.toml
 plugins: platformdirs-4.14.5, anyio-4.16.0
 collecting ... collected 76 items
 
@@ -91,7 +91,7 @@ COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat
 ============================= test session starts ==============================
 platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
 cachedir: /tmp/pytest_strat-8a19771ccf_chunk_2_tastetwin
-rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
+rootdir: /workspace, configfile: pytest.ini
 plugins: platformdirs-4.14.5, anyio-4.16.0
 collecting ... collected 28 items
 
@@ -131,7 +131,7 @@ COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat
 ============================= test session starts ==============================
 platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
 cachedir: /tmp/pytest_strat-8a19771ccf_chunk_3_leakspec_cli
-rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
+rootdir: /workspace, configfile: pytest.ini
 plugins: platformdirs-4.14.5, anyio-4.16.0
 collecting ... collected 24 items
 
@@ -167,7 +167,7 @@ COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat
 ============================= test session starts ==============================
 platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
 cachedir: /tmp/pytest_strat-8a19771ccf_chunk_5_strat_8a19771ccf
-rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
+rootdir: /workspace, configfile: pytest.ini
 plugins: platformdirs-4.14.5, anyio-4.16.0
 collecting ... collected 9 items
 
@@ -188,7 +188,7 @@ COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat
 ============================= test session starts ==============================
 platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
 cachedir: /tmp/pytest_strat-8a19771ccf_chunk_6_lpt_v74_operator
-rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
+rootdir: /workspace, configfile: pytest.ini
 plugins: platformdirs-4.14.5, anyio-4.16.0
 collecting ... collected 6 items
 
@@ -206,7 +206,7 @@ COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat
 ============================= test session starts ==============================
 platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
 cachedir: /tmp/pytest_strat-8a19771ccf_chunk_4a_parity_and_3havuz
-rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
+rootdir: /workspace, configfile: pytest.ini
 plugins: platformdirs-4.14.5, anyio-4.16.0
 collecting ... collected 22 items
 
@@ -238,7 +238,7 @@ tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_
 === [chunk_4b_eylem62017_runner] exit_code=0 passed=8 failed=0 elapsed_s=10.7861 ===
 ============================= test session starts ==============================
 platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
-rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
+rootdir: /workspace, configfile: pytest.ini
 collecting ... collected 8 items / 1 deselected / 7 selected
 
 tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_compare_three_files_detects_evolution_and_dynamic_versions PASSED [ 14%]
@@ -255,7 +255,7 @@ COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat
 ============================= test session starts ==============================
 platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
 cachedir: /tmp/pytest_strat-8a19771ccf_chunk_4b_heavy_eylem62017
-rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
+rootdir: /workspace, configfile: pytest.ini
 plugins: platformdirs-4.14.5, anyio-4.16.0
 collecting ... collected 8 items / 7 deselected / 1 selected
 

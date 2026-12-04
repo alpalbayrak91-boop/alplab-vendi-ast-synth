@@ -277,7 +277,7 @@
       "targets": [
         "products_v2/muhur/tests"
       ],
-      "command": "/usr/bin/nice -n 19 /home/alp/dunyalab/.venv/bin/python -m pytest -v --tb=short -p no:cacheprovider --rootdir=/home/alp/workspace/agent-hub/projects products_v2/muhur/tests",
+      "command": "/usr/bin/nice -n 19 <VENV_PYTHON> -m pytest -v --tb=short -p no:cacheprovider --rootdir=/workspace products_v2/muhur/tests",
       "exit_code": 0,
       "timed_out": false,
       "elapsed_s": 2.3488,
@@ -291,7 +291,7 @@
       "targets": [
         "products_v2/tastetwin/tests"
       ],
-      "command": "/usr/bin/nice -n 19 /home/alp/dunyalab/.venv/bin/python -m pytest -v --tb=short -p no:cacheprovider --rootdir=/home/alp/workspace/agent-hub/projects products_v2/tastetwin/tests",
+      "command": "/usr/bin/nice -n 19 <VENV_PYTHON> -m pytest -v --tb=short -p no:cacheprovider --rootdir=/workspace products_v2/tastetwin/tests",
       "exit_code": 0,
       "timed_out": false,
       "elapsed_s": 1.0748,
@@ -305,7 +305,7 @@
       "targets": [
         "products_v2/leakspec_cli/tests"
       ],
-      "command": "/usr/bin/nice -n 19 /home/alp/dunyalab/.venv/bin/python -m pytest -v --tb=short -p no:cacheprovider --rootdir=/home/alp/workspace/agent-hub/projects products_v2/leakspec_cli/tests",
+      "command": "/usr/bin/nice -n 19 <VENV_PYTHON> -m pytest -v --tb=short -p no:cacheprovider --rootdir=/workspace products_v2/leakspec_cli/tests",
       "exit_code": 0,
       "timed_out": false,
       "elapsed_s": 0.8007,
@@ -324,7 +324,7 @@
         "tests/test_eylem_62017_sha256_pytest_runner.py",
         "tests/test_flow_shotspec_strat_8a19771ccf.py"
       ],
-      "command": "/usr/bin/nice -n 19 /home/alp/dunyalab/.venv/bin/python -m pytest -v --tb=short -p no:cacheprovider --rootdir=/home/alp/workspace/agent-hub/projects tests/test_products_v2_manifest_parity.py tests/test_products_v2_manifest_integrity.py products_v2/test_konu9_5vitrin_4hibe_release_parity.py products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py tests/test_eylem_62017_sha256_pytest_runner.py tests/test_flow_shotspec_strat_8a19771ccf.py",
+      "command": "/usr/bin/nice -n 19 <VENV_PYTHON> -m pytest -v --tb=short -p no:cacheprovider --rootdir=/workspace tests/test_products_v2_manifest_parity.py tests/test_products_v2_manifest_integrity.py products_v2/test_konu9_5vitrin_4hibe_release_parity.py products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py tests/test_eylem_62017_sha256_pytest_runner.py tests/test_flow_shotspec_strat_8a19771ccf.py",
       "exit_code": 0,
       "timed_out": false,
       "elapsed_s": 10.0765,

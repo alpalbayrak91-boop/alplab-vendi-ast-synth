@@ -184,8 +184,8 @@
   },
   "pytest_log_file": {
     "path": "konu4_strat_8a19771ccf/canli_pytest_parcali_cikti.log",
-    "bytes": 28219,
-    "sha256": "893d8a86b0f5bd5b696b6f3313b1a95abe9a5f58a3fe006cc3c275c3b974b8b4",
+    "bytes": 27995,
+    "sha256": "5a5f554021c76f751b894594722572452748e449b6873106d1ae223bd1ccd1ac",
     "chr36": 0
   },
   "flow_zero_bot_package": {

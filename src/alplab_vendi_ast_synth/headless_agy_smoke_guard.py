@@ -33,9 +33,9 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 OPERATOR_ID = "OP-K4-HEADLESS-AGY-AST-GUARD-SMOKE-20261201"
 DEFAULT_WAIT_MS_BEFORE_ASYNC = 10000
 MAX_TIMEOUT_CEILING_SEC = 420
-CANONICAL_DUNYALAB_ROOT = "/home/alp/dunyalab"
-CANONICAL_DUNYALAB_PY = "/home/alp/dunyalab/.venv/bin/python"
-DEFAULT_AGY_BIN = "/home/alp/.local/bin/agy"
+CANONICAL_DUNYALAB_ROOT = str(pathlib.Path.home() / "dunyalab")
+CANONICAL_DUNYALAB_PY = str(pathlib.Path.home() / "dunyalab" / ".venv" / "bin" / "python")
+DEFAULT_AGY_BIN = str(pathlib.Path.home() / ".local" / "bin" / "agy")
 
 FORBIDDEN_ACCOUNT_SHA256: frozenset[str] = frozenset({
     "ca57171a754d3dae57de743dd4631a89890dfa5100cafc528bded4930678df8f",
@@ -94,7 +94,7 @@ class HeadlessAgyConfig:
     wait_ms_before_async: int = DEFAULT_WAIT_MS_BEFORE_ASYNC
     kill_grace_sec: float = 2.0
     agy_bin: str = DEFAULT_AGY_BIN
-    home_dir: str = "/home/alp/agy-homes/aile2"
+    home_dir: str = str(pathlib.Path.home() / "agy-homes" / "aile2")
     model: str = "gemini-4-carbon-high"
     cwd: str = CANONICAL_DUNYALAB_ROOT
     add_dirs: Tuple[str, ...] = ()
@@ -127,7 +127,7 @@ def _process_group_alive(pgid: int) -> bool:
         return False
     except PermissionError:
         return True
-    if _pid_is_zombie(pgid):
+    if _pid_is_zombie(pgid) or not pathlib.Path(f"/proc/{pgid}").exists():
         proc_root = pathlib.Path("/proc")
         if proc_root.is_dir():
             for entry in proc_root.iterdir():
@@ -373,11 +373,11 @@ def run_atomic_agy_headless(inner_task: str, cfg: Optional[HeadlessAgyConfig] = 
     argv.extend(["-p", full_prompt])
     env = dict(os.environ)
     env["HOME"] = cfg.home_dir
-    if pathlib.Path("/home/alp/.elan").is_dir():
-        env.setdefault("ELAN_HOME", "/home/alp/.elan")
-        env["PATH"] = "/home/alp/.elan/bin:" + env.get("PATH", "")
-    if pathlib.Path("/home/alp/.pgpass").is_file():
-        env.setdefault("PGPASSFILE", "/home/alp/.pgpass")
+    if pathlib.Path("<HOME>/.elan").is_dir():
+        env.setdefault("ELAN_HOME", "<HOME>/.elan")
+        env["PATH"] = "<HOME>/.elan/bin:" + env.get("PATH", "")
+    if pathlib.Path("<HOME>/.pgpass").is_file():
+        env.setdefault("PGPASSFILE", "<HOME>/.pgpass")
     return run_supervised_command(
         argv,
         timeout_sec=float(cfg.timeout_sec),
@@ -584,13 +584,13 @@ def vendi_ast_guard_smoke_gate(
 
 
 def probe_pg17_canonical(item_hash: str = "dd0d02e536bd1433") -> Dict[str, Any]:
-    """Read-only PG17 verification strictly via /home/alp/dunyalab/.venv/bin/python & pg_baglan()."""
+    """Read-only PG17 verification strictly via <HOME>/dunyalab/.venv/bin/python & pg_baglan()."""
     py_bin = pathlib.Path(CANONICAL_DUNYALAB_PY)
     if not py_bin.is_file():
         return {"reachable": False, "reason": "canonical_venv_not_present"}
     snippet = (
         "import json, sys; "
-        "sys.path.insert(0, '/home/alp/dunyalab'); "
+        "sys.path.insert(0, '<HOME>/dunyalab'); "
         "from tools.alplab_agy_tetikleyici import pg_baglan; "
         "conn = pg_baglan(); "
         "cur = conn.cursor(); "
@@ -666,7 +666,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--verify-pg17", action="store_true")
     parser.add_argument("--receipt-out", default="")
     parser.add_argument("--prompt", default="")
-    parser.add_argument("--home-dir", default="/home/alp/agy-homes/aile2")
+    parser.add_argument("--home-dir", default=str(pathlib.Path.home() / "agy-homes" / "aile2"))
     parser.add_argument("--model", default="gemini-4-carbon-high")
     parser.add_argument("--timeout-sec", type=int, default=MAX_TIMEOUT_CEILING_SEC)
     parser.add_argument("--wait-ms-before-async", type=int, default=DEFAULT_WAIT_MS_BEFORE_ASYNC)
