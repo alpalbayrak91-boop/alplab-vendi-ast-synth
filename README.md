@@ -15,24 +15,24 @@ Zero-dependency MIT-licensed Python 3.10+ and Pure-Init Lean 4.36.0 (`--trust=0`
 
 ## Highlights in v7.1.0 — 10/10 Certified ROVER + `chess.json` Global Optima & Standalone `extraction-gym` Patch
 
-- **Standalone Drop-In Upstream Patch for `egraphs-good/extraction-gym` (`tw4-dp-coupled-dag` v7.0.0)**:
-  - `upstream_pr_extraction_gym/tw4_dp_coupled_dag.rs` (`108,710 B`) and `upstream_pr_extraction_gym/0001-feat-tw4-dp-coupled-dag-v7-0-0.patch` (`113,218 B`) apply cleanly with zero cross-module dependencies (`git apply --check` & `RUSTFLAGS="-D warnings" cargo +stable test --release`) against [`egraphs-good/extraction-gym`](https://github.com/egraphs-good/extraction-gym) (`main` commit `903ba0f818b50608fe20ae9e0f03c35cb27bc50a`).
-- **`box_filter_4iteration` `[1635, 1635]` Zero-Gap Closure (`0` Dual Gap)**:
-  - `src/alplab_vendi_ast_synth/box4_cutting_plane_cone_conflict_certifier.py` and `formal/BoxFilter4CuttingPlaneConeConflictSoundness.lean` (`25/25` Pure-Init Lean 4.36.0 `--trust=0 -DwarningAsError=true` theorems) close the `[1152, 1635]` dual interval on `rover/box_filter_4iteration_egraph.json` (`12,537` nodes, `2,852` e-classes) to **`[1635, 1635]`** via witness-guided integer Lagrangian shared-bus cost splitting (`LB35 = 795 + LB49 = 803 = 1598`, `+37` cross-cone incompatibility) and bucket elimination (`440 -> 32`, `422 -> 5`).
-- **10/10 Certified ROVER-9 + `set_covering/chess.json` Global Optimum Table**:
+- **Standalone Drop-In Upstream Patch for `egraphs-good/extraction-gym` (`tw4-dp-coupled-dag` v7.1.0)**:
+  - `upstream_pr_extraction_gym/0001-feat-extract-tw4-dp-coupled-dag-v710-standalone.patch` (`141,333 B`, `SHA256=17921b20534fd3a16c3b536f5b00d90c3ad88430deb860f28aa415228735c16a`, `3 files changed, 3,480 insertions(+)`) and `upstream_pr_extraction_gym/tw4_dp_coupled_dag_v710_standalone.rs` (`135,453 B`, `SHA256=168258ff6dd652dd6b9c6d0776e89def4042e0e341e234a530b1dda1b2bf0d59`) apply cleanly with zero cross-module dependencies (`git apply --check` & `RUSTFLAGS="-D warnings" cargo +stable test --release`, `16` extract tests passing) against [`egraphs-good/extraction-gym`](https://github.com/egraphs-good/extraction-gym) (`main` commit `903ba0f818b50608fe20ae9e0f03c35cb27bc50a`). Upstream PR specification with AI-contribution disclosure: [`upstream_pr_extraction_gym/EXTRACTION_GYM_UPSTREAM_PR_V710.md`](upstream_pr_extraction_gym/EXTRACTION_GYM_UPSTREAM_PR_V710.md).
+- **`rover/box_filter_4iteration` `1635 == 1635` Positive-Head Cone-Split BnB (`721` Nodes, `2.314 s` Rust) + `2566` Sparse Benders Cuts**:
+  - Restricting multi-path shared e-class branching to the positive-head subset `M_phi^+` (`w_{phi(s)} >= 1`) closes the `[1152, 1635]` dual interval on `rover/box_filter_4iteration_egraph.json` (`12,537` nodes, `2,852` e-classes) to exact **`1635 == 1635`** (`0` dual gap) in **`721` BnB nodes** and **`2.314 s` Rust** (`certify_lb_us = 2,314,045`; [`upstream_pr_extraction_gym/rover_tw4_dp_v710_10of10_optimal_receipt.json`](upstream_pr_extraction_gym/rover_tw4_dp_v710_10of10_optimal_receipt.json)), backed by **`2566` sparse Benders cuts** (`56` active `y`-variables, max cut width `32`, `2566/2566` independently verified in [`upstream_pr_extraction_gym/box_filter_4_1635_benders_cuts_receipt.json`](upstream_pr_extraction_gym/box_filter_4_1635_benders_cuts_receipt.json)), witness-guided Lagrangian shared-bus splitting (`LB35 = 795 + LB49 = 803 = 1598`, `+37` cross-cone incompatibility), and `formal/BoxFilter4CuttingPlaneConeConflictSoundness.lean` (`25/25` Pure-Init Lean 4.36.0 `--trust=0 -DwarningAsError=true` theorems).
+- **10/10 Certified ROVER-9 + `set_covering/chess.json` Global Optimum Table (`tw4-dp-coupled-dag` v7.1.0)**:
 
-| Dataset | Nodes / Classes | `faster-bottom-up` | `faster-greedy-dag` | `faster-ilp-cbc` (30s) | `tw4-dp-coupled-dag` (v7.1.0) | Certified Dual `[LB, UB]` |
-| :--- | ---: | ---: | ---: | ---: | ---: | :---: |
-| `rover/box_filter_3iteration` | 4,767 / 1,038 | 1819 | 1819 | 1701 | **1701** | `[1701, 1701]` (0 gap) |
-| `rover/box_filter_4iteration` | 12,537 / 2,852 | 4899 | 2123 | 1635* | **1635** | `[1635, 1635]` (0 gap) |
-| `rover/box_filter_5iteration` | 30,903 / 6,931 | 1819 | 1819 | 1819 | **1819** | `[1819, 1819]` (0 gap) |
-| `rover/fir_8_tap_5iteration` | 6,073 / 1,687 | 5936 | 5936 | 5936 | **5936** | `[5936, 5936]` (0 gap) |
-| `rover/fir_8_tap_6iteration` | 15,826 / 4,291 | 15003 | 5936 | 5936 | **5936** | `[5936, 5936]` (0 gap) |
-| `rover/fir_8_tap_7iteration` | 30,985 / 8,364 | 25397 | 5936 | 5936 | **5936** | `[5936, 5936]` (0 gap) |
-| `rover/fir_8_tap_8iteration` | 30,985 / 8,364 | 25397 | 5936 | 5936 | **5936** | `[5936, 5936]` (0 gap) |
-| `rover/mcm_3_7_21_8iteration` | 6,349 / 1,106 | 1403 | 1403 | 1050 | **1050** | `[1050, 1050]` (0 gap) |
-| `rover/mcm_3_7_21_9iteration` | 13,262 / 2,107 | 1403 | 1403 | 1050 | **1050** | `[1050, 1050]` (0 gap) |
-| `set_covering/chess.json` | 108 / 38 | 7 | 7 | 6 | **6** | `[6, 6]` (0 gap) |
+| Dataset | Nodes / Classes | `faster-bottom-up` | `faster-greedy-dag` | `faster-ilp-cbc` (30s) | `tw4-dp-coupled-dag` (v7.1.0) | Positive-Head BnB Nodes | Rust Certify Time | Certified Dual `[LB, UB]` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| `rover/box_filter_3iteration` | 2,369 / 666 | 1819 | 1819 | 1701 | **1701** | 17 | 0.029 s | `[1701, 1701]` (0 gap) |
+| `rover/box_filter_4iteration` | 12,537 / 2,852 | 4899 | 2123 | 1635* | **1635** | **721** | **2.314 s** | `[1635, 1635]` (0 gap) |
+| `rover/box_filter_5iteration` | 1,838 / 349 | 1819 | 1819 | 1819 | **1819** | 1 | 0.008 s | `[1819, 1819]` (0 gap) |
+| `rover/fir_8_tap_5iteration` | 5,289 / 1,604 | 5936 | 5936 | 5936 | **5936** | 5 | 0.060 s | `[5936, 5936]` (0 gap) |
+| `rover/fir_8_tap_6iteration` | 8,837 / 1,022 | 15003 | 5936 | 5936 | **5936** | 5 | 0.060 s | `[5936, 5936]` (0 gap) |
+| `rover/fir_8_tap_7iteration` | 12,224 / 849 | 25397 | 5936 | 5936 | **5936** | 5 | 0.114 s | `[5936, 5936]` (0 gap) |
+| `rover/fir_8_tap_8iteration` | 13,037 / 723 | 25397 | 5936 | 5936 | **5936** | 5 | 0.089 s | `[5936, 5936]` (0 gap) |
+| `rover/mcm_3_7_21_8iteration` | 16,206 / 2,369 | 1403 | 1403 | 1050 | **1050** | 43 | 0.565 s | `[1050, 1050]` (0 gap) |
+| `rover/mcm_3_7_21_9iteration` | 16,960 / 2,694 | 1403 | 1403 | 1050 | **1050** | 43 | 0.611 s | `[1050, 1050]` (0 gap) |
+| `set_covering/chess.json` | 121,449 / 3,272 | 7 | 7 | 6 | **6** | 0 (exact hub-cover) | 0.000 s | `[6, 6]` (0 gap) |
 
 ## Highlights in v3.2.0
 
