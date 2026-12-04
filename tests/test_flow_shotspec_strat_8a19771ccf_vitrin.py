@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """CI-safe unit tests for STRAT-8A19771CCF zero-bot/CDP Flow ShotSpec Vitrin Uclusu & EYLEM-62017 receipt."""
 from __future__ import annotations
 
