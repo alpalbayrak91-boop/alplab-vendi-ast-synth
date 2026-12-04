@@ -1,0 +1,400 @@
+{
+  "schema": "alplab.eylem_62017.verification.v1",
+  "eylem_id": 62017,
+  "paket_kodu": "STRAT-8A19771CCF",
+  "onceki_kapanis_paketi": "STRAT-557D607A08",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "fsporkulubu9@gmail.com",
+  "timestamp_utc": "2026-12-04T22:18:55.416624+00:00",
+  "durum": "KANITLI",
+  "cost_usd": "0.00 USD",
+  "chr36_count": 0,
+  "sandbox_timeout_s": 120,
+  "segmented_execution": true,
+  "sha256_audit": {
+    "all_three_verified": true,
+    "root_src_duplicates": [],
+    "manifest_kimi_92a83cae01_sha256": "f0ea984a945c67e41748fbbac307c57ca21b2a8b6774b6f647c21d1e687bd435",
+    "manifest_v2_hardened_20261203_sha256": "d85b9e86f8ec3301f63fec9e71028bc4e3bef718b8c725f2cbe9391325663911",
+    "manifest_v2_all_13_exact_match": true,
+    "manifest_v2_checked_count": 13,
+    "files": [
+      {
+        "path": "products_v2/muhur/src/muhur.py",
+        "exists": true,
+        "bytes": 58686,
+        "lines": 1392,
+        "sha256": "896ab89f89bca3b72c1aea9f38316aeca14691bf9940829388a9f42f7a4239b2",
+        "rfc6962_leaf_sha256": "2f9f8e4647e340f5dbd839a8d455666b52f9cc726fac0f4346e957fe160bddba",
+        "chr36_count": 0,
+        "ast_ok": true,
+        "prior_manifest_kimi_92a83cae01": {
+          "module": "muhur",
+          "bytes": 58940,
+          "sha256": "9dbf2a0eae845c26a98d6418d00641cdcb74572ef8eb076133140f9d154c2b85",
+          "pytest_summary": "25 passed in 2.16s"
+        },
+        "canonical_manifest_v2_hardened_20261203": {
+          "urun": "muhur",
+          "version": "0.6.0",
+          "bytes": 58686,
+          "sha256": "896ab89f89bca3b72c1aea9f38316aeca14691bf9940829388a9f42f7a4239b2",
+          "chr36": 0
+        },
+        "dunyalab_untracked_copy": {
+          "exists": true,
+          "bytes": 58940,
+          "sha256": "9dbf2a0eae845c26a98d6418d00641cdcb74572ef8eb076133140f9d154c2b85"
+        },
+        "matches_kimi_92a83cae01": false,
+        "matches_v2_hardened_20261203": true,
+        "byte_delta_vs_kimi_92a83cae01": -254,
+        "comparison_status": "EVOLVED_FROM_KIMI_TO_V2_HARDENED_EXACT_MATCH",
+        "difference_justification": "manifest_v2_hardened_20261203.json ile 100% birebir eslesti (58686 B); eski manifest_kimi_92a83cae01.json (58940 B) kaydina gore -254 B fark, Muhur v0.6.0 sertlestirme (V1-V8 yardimci fonksiyonlarinin muhur_v060_hardening.py modulune ayrilmasi ve RFC 8785 JCS sadelestirmesi) evriminden kaynaklanmaktadir."
+      },
+      {
+        "path": "products_v2/tastetwin/src/tastetwin.py",
+        "exists": true,
+        "bytes": 51232,
+        "lines": 1293,
+        "sha256": "9973b0d31c13bbb67d246467828677830ad674828e540928c4e6c0a27d9cf836",
+        "rfc6962_leaf_sha256": "cab88c342c1f1252de82accc4cd2dec7a025d71a2594c7ec1aebf36f7e359d66",
+        "chr36_count": 0,
+        "ast_ok": true,
+        "prior_manifest_kimi_92a83cae01": {
+          "module": "tastetwin",
+          "bytes": 23974,
+          "sha256": "66453459b53a7479c965c96a5d5e3e6dbac5e3ce14f854f581efa4807abe4b81",
+          "pytest_summary": "10 passed in 0.86s"
+        },
+        "canonical_manifest_v2_hardened_20261203": {
+          "urun": "tastetwin",
+          "version": "0.6.0",
+          "bytes": 51232,
+          "sha256": "9973b0d31c13bbb67d246467828677830ad674828e540928c4e6c0a27d9cf836",
+          "chr36": 0
+        },
+        "dunyalab_untracked_copy": {
+          "exists": false,
+          "bytes": 0,
+          "sha256": null
+        },
+        "matches_kimi_92a83cae01": false,
+        "matches_v2_hardened_20261203": true,
+        "byte_delta_vs_kimi_92a83cae01": 27258,
+        "comparison_status": "EVOLVED_FROM_KIMI_TO_V2_HARDENED_EXACT_MATCH",
+        "difference_justification": "manifest_v2_hardened_20261203.json ile 100% birebir eslesti (51232 B); eski manifest_kimi_92a83cae01.json (23974 B) kaydina gore +27258 B fark, TasteTwin v0.6.0 PM-VIG (_vendi_score_q2_rbf), EU-14 karsi-olgusal alerjen ikamesi ve TT007 v2 dagilim sonekleme sertlestirmesinden kaynaklanmaktadir."
+      },
+      {
+        "path": "products_v2/leakspec_cli/src/leakspec_cli.py",
+        "exists": true,
+        "bytes": 33728,
+        "lines": 871,
+        "sha256": "1758fce89f7a2735aea002fb54a2e7c749f25d3c4493ceeccd1156ecf41c2aa2",
+        "rfc6962_leaf_sha256": "e5118f5523b5dff8c47487fa087ca4bc875c577a225120891df7ec882c9a3d41",
+        "chr36_count": 0,
+        "ast_ok": true,
+        "prior_manifest_kimi_92a83cae01": {
+          "module": "leakspec_cli",
+          "bytes": 18553,
+          "sha256": "641175ee7488a731dc262f265846016497696b5f25f567cd867010b90301cca0",
+          "pytest_summary": "1 passed in 0.43s"
+        },
+        "canonical_manifest_v2_hardened_20261203": {
+          "urun": "leakspec_cli",
+          "version": "0.5.0",
+          "bytes": 33728,
+          "sha256": "1758fce89f7a2735aea002fb54a2e7c749f25d3c4493ceeccd1156ecf41c2aa2",
+          "chr36": 0
+        },
+        "dunyalab_untracked_copy": {
+          "exists": false,
+          "bytes": 0,
+          "sha256": null
+        },
+        "matches_kimi_92a83cae01": false,
+        "matches_v2_hardened_20261203": true,
+        "byte_delta_vs_kimi_92a83cae01": 15175,
+        "comparison_status": "EVOLVED_FROM_KIMI_TO_V2_HARDENED_EXACT_MATCH",
+        "difference_justification": "manifest_v2_hardened_20261203.json ile 100% birebir eslesti (33728 B); eski manifest_kimi_92a83cae01.json (18553 B) kaydina gore +15175 B fark, LeakSpec CLI v0.5.0 K9-LS-01/02/03 ISO-8601 + Spearman/Theil proxy sizinti tespiti, SARIF 2.1.0 + V3/V6 sertlestirmesi ve chr(36) 1->0 temizliginden kaynaklanmaktadir."
+      }
+    ]
+  },
+  "hub_sandbox_python_120s": {
+    "mode": "segmented_3_parts",
+    "job_id": "STRAT-8A19771CCF-segmented-3parts",
+    "configured_timeout_s": 45,
+    "elapsed_s": 7.1214,
+    "exit_code": 0,
+    "timed_out": false,
+    "passed": true,
+    "segments": [
+      {
+        "job_id": "STRAT-8A19771CCF-seg1-muhur",
+        "configured_timeout_s": 45,
+        "elapsed_s": 3.3614,
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "stderr": "",
+        "parsed_result": {
+          "ast_nodes": 9712,
+          "bytes": 58686,
+          "chr36": 0,
+          "path": "products_v2/muhur/src/muhur.py",
+          "python": "3.12.16",
+          "rfc6962_leaf_sha256": "2f9f8e4647e340f5dbd839a8d455666b52f9cc726fac0f4346e957fe160bddba",
+          "sandbox_verified": true,
+          "sha256": "896ab89f89bca3b72c1aea9f38316aeca14691bf9940829388a9f42f7a4239b2"
+        },
+        "passed": true,
+        "segment": "seg1-muhur",
+        "path": "products_v2/muhur/src/muhur.py"
+      },
+      {
+        "job_id": "STRAT-8A19771CCF-seg2-tastetwin",
+        "configured_timeout_s": 45,
+        "elapsed_s": 1.7435,
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "stderr": "",
+        "parsed_result": {
+          "ast_nodes": 9028,
+          "bytes": 51232,
+          "chr36": 0,
+          "path": "products_v2/tastetwin/src/tastetwin.py",
+          "python": "3.12.16",
+          "rfc6962_leaf_sha256": "cab88c342c1f1252de82accc4cd2dec7a025d71a2594c7ec1aebf36f7e359d66",
+          "sandbox_verified": true,
+          "sha256": "9973b0d31c13bbb67d246467828677830ad674828e540928c4e6c0a27d9cf836"
+        },
+        "passed": true,
+        "segment": "seg2-tastetwin",
+        "path": "products_v2/tastetwin/src/tastetwin.py"
+      },
+      {
+        "job_id": "STRAT-8A19771CCF-seg3-leakspec",
+        "configured_timeout_s": 45,
+        "elapsed_s": 2.0165,
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "stderr": "",
+        "parsed_result": {
+          "ast_nodes": 6346,
+          "bytes": 33728,
+          "chr36": 0,
+          "path": "products_v2/leakspec_cli/src/leakspec_cli.py",
+          "python": "3.12.16",
+          "rfc6962_leaf_sha256": "e5118f5523b5dff8c47487fa087ca4bc875c577a225120891df7ec882c9a3d41",
+          "sandbox_verified": true,
+          "sha256": "1758fce89f7a2735aea002fb54a2e7c749f25d3c4493ceeccd1156ecf41c2aa2"
+        },
+        "passed": true,
+        "segment": "seg3-leakspec",
+        "path": "products_v2/leakspec_cli/src/leakspec_cli.py"
+      }
+    ]
+  },
+  "modal_parallel_pool": {
+    "status": "OK",
+    "backend": "local_nice19_low_cpu_fallback",
+    "modal_client_installed": true,
+    "modal_sdk_version": "1.6.4",
+    "modal_image_packages": [
+      "debian_slim:python3.11",
+      "apt:nodejs",
+      "pip:pytest>=8.0"
+    ],
+    "modal_token_status": "ALP_GEREKLI",
+    "alp_gerekli_note": "Modal API tokeni olusturup alp-bulut uzerinde ~/.modal.toml veya MODAL_TOKEN_ID/MODAL_TOKEN_SECRET tanimlamak (2FA/hesap girisi).",
+    "shard_count": 3,
+    "shards_with_pytest_executed": 3,
+    "shard_pytest_totals": {
+      "passed_count": 128,
+      "failed_count": 0,
+      "error_count": 0,
+      "elapsed_s": 4.2243
+    },
+    "all_shards_verified": true,
+    "shards": [
+      {
+        "shard_name": "products_v2/muhur/src/muhur.py",
+        "bytes": 58686,
+        "sha256": "896ab89f89bca3b72c1aea9f38316aeca14691bf9940829388a9f42f7a4239b2",
+        "sha256_match": true,
+        "chr36_count": 0,
+        "ast_ok": true,
+        "ast_nodes": 9712
+      },
+      {
+        "shard_name": "products_v2/tastetwin/src/tastetwin.py",
+        "bytes": 51232,
+        "sha256": "9973b0d31c13bbb67d246467828677830ad674828e540928c4e6c0a27d9cf836",
+        "sha256_match": true,
+        "chr36_count": 0,
+        "ast_ok": true,
+        "ast_nodes": 9028
+      },
+      {
+        "shard_name": "products_v2/leakspec_cli/src/leakspec_cli.py",
+        "bytes": 33728,
+        "sha256": "1758fce89f7a2735aea002fb54a2e7c749f25d3c4493ceeccd1156ecf41c2aa2",
+        "sha256_match": true,
+        "chr36_count": 0,
+        "ast_ok": true,
+        "ast_nodes": 6346
+      }
+    ],
+    "budget": {
+      "admitted": true,
+      "spent_nano_usd": 0,
+      "estimated_nano_usd": 127890,
+      "projected_nano_usd": 127890,
+      "safe_cap_nano_usd": 28500000000,
+      "pool_nano_usd": 30000000000,
+      "reason": "ADMITTED_FREE_TIER"
+    },
+    "daily_alarm": {
+      "admitted": true,
+      "daily_alarm_triggered": false,
+      "daily_spent_nano_usd": 0,
+      "estimated_nano_usd": 127890,
+      "projected_daily_nano_usd": 127890,
+      "daily_alarm_limit_nano_usd": 500000000,
+      "monthly_projected_nano_usd": 127890,
+      "monthly_safe_cap_nano_usd": 28500000000,
+      "monthly_pool_nano_usd": 30000000000,
+      "net_billed_usd": 0.0,
+      "reason": "ADMITTED_FREE_TIER_0_00_USD"
+    },
+    "net_billed_cost": "0.00 USD"
+  },
+  "pytest_segments": [
+    {
+      "segment": "pytest-seg1-muhur",
+      "targets": [
+        "products_v2/muhur/tests"
+      ],
+      "command": "/usr/bin/nice -n 19 <VENV_PYTHON> -m pytest -v --tb=short -p no:cacheprovider --rootdir=/workspace products_v2/muhur/tests",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 2.3488,
+      "passed_count": 76,
+      "failed_count": 0,
+      "error_count": 0,
+      "failed_root_causes": []
+    },
+    {
+      "segment": "pytest-seg2-tastetwin",
+      "targets": [
+        "products_v2/tastetwin/tests"
+      ],
+      "command": "/usr/bin/nice -n 19 <VENV_PYTHON> -m pytest -v --tb=short -p no:cacheprovider --rootdir=/workspace products_v2/tastetwin/tests",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 1.0748,
+      "passed_count": 28,
+      "failed_count": 0,
+      "error_count": 0,
+      "failed_root_causes": []
+    },
+    {
+      "segment": "pytest-seg3-leakspec",
+      "targets": [
+        "products_v2/leakspec_cli/tests"
+      ],
+      "command": "/usr/bin/nice -n 19 <VENV_PYTHON> -m pytest -v --tb=short -p no:cacheprovider --rootdir=/workspace products_v2/leakspec_cli/tests",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 0.8007,
+      "passed_count": 24,
+      "failed_count": 0,
+      "error_count": 0,
+      "failed_root_causes": []
+    },
+    {
+      "segment": "pytest-seg4-parity",
+      "targets": [
+        "tests/test_products_v2_manifest_parity.py",
+        "tests/test_products_v2_manifest_integrity.py",
+        "products_v2/test_konu9_5vitrin_4hibe_release_parity.py",
+        "products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py",
+        "tests/test_eylem_62017_sha256_pytest_runner.py",
+        "tests/test_flow_shotspec_strat_8a19771ccf.py"
+      ],
+      "command": "/usr/bin/nice -n 19 <VENV_PYTHON> -m pytest -v --tb=short -p no:cacheprovider --rootdir=/workspace tests/test_products_v2_manifest_parity.py tests/test_products_v2_manifest_integrity.py products_v2/test_konu9_5vitrin_4hibe_release_parity.py products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py tests/test_eylem_62017_sha256_pytest_runner.py tests/test_flow_shotspec_strat_8a19771ccf.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 10.0765,
+      "passed_count": 32,
+      "failed_count": 0,
+      "error_count": 0,
+      "failed_root_causes": []
+    }
+  ],
+  "pytest_3_files_only": {
+    "targets": [
+      "products_v2/muhur/tests",
+      "products_v2/tastetwin/tests",
+      "products_v2/leakspec_cli/tests"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 4.2243,
+    "passed_count": 128,
+    "failed_count": 0,
+    "error_count": 0
+  },
+  "pytest_full_suite": {
+    "log_path": "logs/eylem_62017_pytest_segmented_STRAT-8A19771CCF.log",
+    "root_log_path": "pytest_log.txt",
+    "log_sha256": "a3374abc00bc2744da8368c97b6dcdf4ac0aa7b25f4142015a3e34e5a05574af",
+    "log_bytes": 23103,
+    "targets": [
+      "products_v2/muhur/tests",
+      "products_v2/tastetwin/tests",
+      "products_v2/leakspec_cli/tests",
+      "tests/test_products_v2_manifest_parity.py",
+      "tests/test_products_v2_manifest_integrity.py",
+      "products_v2/test_konu9_5vitrin_4hibe_release_parity.py",
+      "products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py",
+      "tests/test_eylem_62017_sha256_pytest_runner.py",
+      "tests/test_flow_shotspec_strat_8a19771ccf.py"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 14.3008,
+    "passed_count": 160,
+    "failed_count": 0,
+    "error_count": 0,
+    "failed_root_causes": [],
+    "one_line_root_cause": "BASARISIZ_TEST_YOK (0 failed, 0 errors)"
+  },
+  "rfc6962_leaf_sha256": "702dd3417f23123ee3704eab50820b01d926fb7977c82a6910c28a8c49607ba9",
+  "report_paths": {
+    "sha256_manifest_path": "sha256_manifest.json",
+    "sha256_manifest_sha256": "ebfc10934918fe293f9fd4dac92b4ed0a32e768545c45a82b1a0b348bcc6dbfb",
+    "sha256_manifest_bytes": 11160,
+    "pytest_log_txt_path": "pytest_log.txt",
+    "pytest_log_txt_sha256": "a3374abc00bc2744da8368c97b6dcdf4ac0aa7b25f4142015a3e34e5a05574af",
+    "pytest_log_txt_bytes": 23103,
+    "calistirma_komutu_path": "calistirma_komutu.md",
+    "calistirma_komutu_sha256": "2f2e45b8cf2f6ffadd92055eb3d016ecd19c2fd4e87e2f85d87d55414bdd70df",
+    "calistirma_komutu_bytes": 5554,
+    "pytest_log_path": "logs/eylem_62017_pytest_segmented_STRAT-8A19771CCF.log",
+    "pytest_log_sha256": "a3374abc00bc2744da8368c97b6dcdf4ac0aa7b25f4142015a3e34e5a05574af",
+    "json_receipt_path": "modal-paralel-dogrulayici/outputs/run_log_STRAT-8A19771CCF_eylem_62017.json",
+    "markdown_report_path": "raporlar/rapor_eylem_62017_kanitli_STRAT-8A19771CCF.md",
+    "markdown_report_sha256": "6777622bd8cb18f8f45a87431715a787707ea3aa2674e7b39c945360bb643ead",
+    "json_receipt_sha256": "5be60f53a8a745782e19501c87fffe9b3a725555f6312eb00f6d264b751ab7ed"
+  },
+  "pg17_eylem_62017_update": {
+    "status": "LIVE_COMMITTED",
+    "eylem_id": 62017,
+    "rollback_path": "modal-paralel-dogrulayici/outputs/eylem_62017_rollback.json",
+    "after_durum": "KANITLI",
+    "kanit": "STRAT-E42F0CD877 + STRAT-557D607A08 + STRAT-8A19771CCF (KANITLI, parcali kapanis): 3 dosyanin anlik SHA-256 ozetleri 3 bagimsiz parcali kosuyla dogrulandi (muhur.py=896ab89f89bca3b72c1aea9f38316aeca14691bf9940829388a9f42f7a4239b2, tastetwin.py=9973b0d31c13bbb67d246467828677830ad674828e540928c4e6c0a27d9cf836, leakspec_cli.py=1758fce89f7a2735aea002fb54a2e7c749f25d3c4493ceeccd1156ecf41c2aa2; manifest_v2_hardened_20261203.json ile 13/13 birebir eslesti). Kanonik dosyalar guncellendi: sha256_manifest.json (sha256=ebfc10934918fe293f9fd4dac92b4ed0a32e768545c45a82b1a0b348bcc6dbfb), pytest_log.txt (sha256=a3374abc00bc2744da8368c97b6dcdf4ac0aa7b25f4142015a3e34e5a05574af), calistirma_komutu.md (sha256=2f2e45b8cf2f6ffadd92055eb3d016ecd19c2fd4e87e2f85d87d55414bdd70df). 3-urun parcali pytest (128 passed), parcali hub_sandbox_python Docker dogrulamasi (3/3 segment exit_code=0, timed_out=False) ve tam canli pytest paketi (160 passed, 0 failed, exit_code=0) tamamlandi. Maliyet: 0.00 USD."
+  }
+}

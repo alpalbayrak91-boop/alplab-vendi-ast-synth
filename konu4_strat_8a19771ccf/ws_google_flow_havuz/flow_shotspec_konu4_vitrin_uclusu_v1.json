@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "package_code": "STRAT-8A19771CCF",
+  "eylem_ref": "EYLEM-62017",
+  "pool_id": "GOOGLE_FLOW_HAVUZ",
+  "account": "fsporkulubu9@gmail.com",
+  "currency": "USD",
+  "estimated_cost_usd": 0.0,
+  "policy": {
+    "zero_bot_cdp": true,
+    "official_ui_api_only": true,
+    "live_browser_automation_forbidden": true,
+    "yks_protected_account": "alpalbayrak91@gmail.com",
+    "yks_min_buffer_ratio": 0.1,
+    "dialogue_pacing_target_wps": 2.5,
+    "dialogue_pacing_tolerance_wps": 0.05
+  },
+  "verified_source_artifacts": [
+    {
+      "module": "muhur",
+      "version": "0.6.0",
+      "path": "products_v2/muhur/src/muhur.py",
+      "bytes": 58686,
+      "sha256": "896ab89f89bca3b72c1aea9f38316aeca14691bf9940829388a9f42f7a4239b2",
+      "segmented_pytest_passed": 76
+    },
+    {
+      "module": "tastetwin",
+      "version": "0.6.0",
+      "path": "products_v2/tastetwin/src/tastetwin.py",
+      "bytes": 51232,
+      "sha256": "9973b0d31c13bbb67d246467828677830ad674828e540928c4e6c0a27d9cf836",
+      "segmented_pytest_passed": 28
+    },
+    {
+      "module": "leakspec_cli",
+      "version": "0.5.0",
+      "path": "products_v2/leakspec_cli/src/leakspec_cli.py",
+      "bytes": 33728,
+      "sha256": "1758fce89f7a2735aea002fb54a2e7c749f25d3c4493ceeccd1156ecf41c2aa2",
+      "segmented_pytest_passed": 24
+    }
+  ],
+  "models": [
+    "Veo 3.1 Lite",
+    "Omni Flash 1.2"
+  ],
+  "scenes": [
+    {
+      "scene_id": "KONU4-MUHUR-01",
+      "universe": "AlpLab/Vitrin",
+      "model": "Veo 3.1 Lite",
+      "duration_sec": 4.0,
+      "aspect_ratio": "16:9",
+      "fps": 24,
+      "dialogue_tr": "Muhur her dosyayi kanonik metin ve kriptografik ozet agaciyla damgalar.",
+      "word_count": 10,
+      "measured_wps": 2.5,
+      "camera": "Macro top-down dolly over dark slate desk showing glowing Merkle tree nodes",
+      "lighting": "Crisp cyan rim lighting over matte charcoal glass surface",
+      "audio_cue": "Subtle mechanical lock click synced with clean 2.5 wps studio narration"
+    },
+    {
+      "scene_id": "KONU4-MUHUR-02",
+      "universe": "AlpLab/Vitrin",
+      "model": "Omni Flash 1.2",
+      "duration_sec": 6.0,
+      "aspect_ratio": "16:9",
+      "fps": 24,
+      "dialogue_tr": "Tek bayt bile degistiginde tutarlilik kaniti aninda uyusmazligi yakalar ve zincir butunlugunu sifir hatayla korur.",
+      "word_count": 15,
+      "measured_wps": 2.5,
+      "camera": "Smooth 25-degree orbital pan across holographic RFC 6962 inclusion audit path",
+      "lighting": "Balanced cool daylight studio key with emerald verification pulse",
+      "audio_cue": "Soft glass harmonic chime resolving cleanly at 6.0 seconds"
+    },
+    {
+      "scene_id": "KONU4-TASTETWIN-01",
+      "universe": "AlpLab/Vitrin",
+      "model": "Veo 3.1 Lite",
+      "duration_sec": 4.0,
+      "aspect_ratio": "16:9",
+      "fps": 24,
+      "dialogue_tr": "TasteTwin alti boyutlu lezzet uzayinda kopya tuzaklarini Vendi olcusuyle eler.",
+      "word_count": 10,
+      "measured_wps": 2.5,
+      "camera": "Slow lateral tracking shot past translucent 6D flavor polyhedron above espresso bar",
+      "lighting": "Warm amber practicals contrasted with clean 5600K laboratory fill",
+      "audio_cue": "Gentle porcelain cup placement under steady 2.5 wps voiceover"
+    },
+    {
+      "scene_id": "KONU4-TASTETWIN-02",
+      "universe": "AlpLab/Vitrin",
+      "model": "Omni Flash 1.2",
+      "duration_sec": 6.0,
+      "aspect_ratio": "16:9",
+      "fps": 24,
+      "dialogue_tr": "Ondort Avrupa alerjenini kapali devre suzerken piramit cesitlilik motoru en dengeli uc alternatif urunu secer.",
+      "word_count": 15,
+      "measured_wps": 2.5,
+      "camera": "Medium push-in onto clean tablet interface displaying EU-14 safe counterfactual trio",
+      "lighting": "Soft diffused studio lighting with crisp specular edge highlights",
+      "audio_cue": "Clean UI confirmation tone aligned with 2.5 wps narrator cadence"
+    },
+    {
+      "scene_id": "KONU4-LEAKSPEC-01",
+      "universe": "AlpLab/Vitrin",
+      "model": "Veo 3.1 Lite",
+      "duration_sec": 4.0,
+      "aspect_ratio": "16:9",
+      "fps": 24,
+      "dialogue_tr": "LeakSpec veri kumelerindeki zamansal kaymayi ve gizli hedef sizintisini yakalar.",
+      "word_count": 10,
+      "measured_wps": 2.5,
+      "camera": "Low-angle dolly along timeline partition wall separating train and evaluation streams",
+      "lighting": "Deep navy ambient light bisected by sharp amber embargo boundary beam",
+      "audio_cue": "Low telemetry pulse beneath crisp documentary voiceover at 2.5 wps"
+    },
+    {
+      "scene_id": "KONU4-LEAKSPEC-02",
+      "universe": "AlpLab/Vitrin",
+      "model": "Omni Flash 1.2",
+      "duration_sec": 6.0,
+      "aspect_ratio": "16:9",
+      "fps": 24,
+      "dialogue_tr": "Dogrusal olmayan sira korelasyonu ve kosullu entropi denetimiyle her sizinti bulgusu standart rapora donusturulup kaydedilir.",
+      "word_count": 15,
+      "measured_wps": 2.5,
+      "camera": "Wide pull-back revealing unified SARIF 2.1.0 security dashboard with green verified badge",
+      "lighting": "Neutral studio key light with soft cyan monitor bounce on brushed aluminum",
+      "audio_cue": "Warm acoustic chord fade synced to final 6.0 second frame"
+    }
+  ]
+}

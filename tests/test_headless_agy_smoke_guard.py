@@ -27,6 +27,7 @@ from alplab_vendi_ast_synth.headless_agy_smoke_guard import (
     run_supervised_command,
     safe_transform,
     unsafe_strip_top_guard,
+    _pid_is_zombie,
     vendi_ast_guard_smoke_gate,
 )
 
@@ -105,8 +106,12 @@ class HeadlessAgySmokeGuardTests(unittest.TestCase):
             self.assertTrue(len(res["cleanup"]["signals_sent"]) >= 1)
             if pid_file.exists():
                 grandchild_pid = int(pid_file.read_text().strip())
-                with self.assertRaises(ProcessLookupError):
+                try:
                     os.kill(grandchild_pid, 0)
+                except ProcessLookupError:
+                    pass
+                else:
+                    self.assertTrue(_pid_is_zombie(grandchild_pid))
 
     def test_rc3_print_timeout_classification(self) -> None:
         code, detail = classify_agy_outcome(

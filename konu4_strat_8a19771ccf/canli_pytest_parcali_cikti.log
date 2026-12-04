@@ -1,0 +1,264 @@
+=== [chunk_1_muhur] exit_code=0 passed=76 failed=0 elapsed_s=3.7025 ===
+COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_1_muhur products_v2/muhur/tests
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: /tmp/pytest_strat-8a19771ccf_chunk_1_muhur
+rootdir: /workspace/products_v2/muhur, configfile: pyproject.toml
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collecting ... collected 76 items
+
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_01_receipt_seal_and_verify PASSED [  1%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_02_receipt_tamper_detected PASSED [  2%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_03_jcs_utf16_key_order_and_nan_rejection PASSED [  3%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_04_seal_and_verify_files_happy_path PASSED [  5%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_05_negative_same_size_byte_tamper_fails PASSED [  6%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_06_negative_size_and_hash_tamper_fails PASSED [  7%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_07_negative_missing_file_fails PASSED [  9%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_08_negative_tampered_manifest_metadata_fails PASSED [ 10%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_09_negative_tampered_merkle_root_fails PASSED [ 11%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_10_negative_path_traversal_rejected PASSED [ 13%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_11_negative_symlink_rejected_in_seal_and_verify PASSED [ 14%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_12_negative_strict_dir_detects_untracked_file PASSED [ 15%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_13_deterministic_seal_order_and_prev_hash_chain PASSED [ 17%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_14_rfc6962_merkle_inclusion_proofs_across_tree_sizes PASSED [ 18%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_15_cli_seal_verify_prove_and_negative_tamper PASSED [ 19%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_16_cli_override_file_and_input_errors PASSED [ 21%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_17_subprocess_entrypoints_and_integrity_demo_fixture PASSED [ 22%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_18_alpess_vitrin_demo_backward_compatibility PASSED [ 23%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_19_package_init_exports_and_single_file_cli PASSED [ 25%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_20_merkle_stripping_and_proof_seal_forgery_rejected PASSED [ 26%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_21_naive_timestamp_trailing_newline_hex_and_bool_size_rejected PASSED [ 27%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_22_negative_symlinked_subdirectory_rejected PASSED [ 28%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_23_rfc6962_consistency_proofs_exhaustive_and_negative PASSED [ 30%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_24_manifest_chain_cli_and_tamper_detection PASSED [ 31%]
+products_v2/muhur/tests/test_muhur.py::TestMuhurIntegritySuite::test_25_zero_prohibited_currency_symbols_kural3 PASSED [ 32%]
+products_v2/muhur/tests/test_muhur_slsa_sarif.py::test_slsa_merkle_roundtrip_and_sarif_export PASSED [ 34%]
+products_v2/muhur/tests/test_muhur_slsa_sarif.py::test_tampered_subject_digest_fails_closed PASSED [ 35%]
+products_v2/muhur/tests/test_muhur_slsa_sarif.py::test_disk_drift_after_attestation_fails_closed PASSED [ 36%]
+products_v2/muhur/tests/test_muhur_slsa_sarif.py::test_zip_slip_archive_payload_fails_closed PASSED [ 38%]
+products_v2/muhur/tests/test_muhur_slsa_sarif.py::test_duplicate_json_key_and_chr36_rejected PASSED [ 39%]
+products_v2/muhur/tests/test_muhur_slsa_sarif.py::test_cli_attest_and_verify_roundtrip PASSED [ 40%]
+products_v2/muhur/tests/test_muhur_slsa_sarif.py::test_live_konu9_7_active_zips_slsa_merkle_attestation PASSED [ 42%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v1_partial_seal_stripping_blocked PASSED [ 43%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v1_reproduces_v050_bypass_and_v060_blocks PASSED [ 44%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_accepts_clean_paths[a.txt] PASSED [ 46%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_accepts_clean_paths[sub/b.txt] PASSED [ 47%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_accepts_clean_paths[a/b/c/file_1.json] PASSED [ 48%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_accepts_clean_paths[dir.v1/report-2026.pdf] PASSED [ 50%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_rejects_alias_and_traversal[] PASSED [ 51%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_rejects_alias_and_traversal[/abs/path.txt] PASSED [ 52%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_rejects_alias_and_traversal[sub/b.txt] PASSED [ 53%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_rejects_alias_and_traversal[sub/b.txt] PASSED [ 55%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_rejects_alias_and_traversal[../escape.txt] PASSED [ 56%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_rejects_alias_and_traversal[sub/../b.txt] PASSED [ 57%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_rejects_alias_and_traversal[sub/trailing/] PASSED [ 59%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_rejects_alias_and_traversal[win\\sep.txt] PASSED [ 60%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_rejects_alias_and_traversal[nul\x00byte.txt] PASSED [ 61%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_rejects_alias_and_traversal[123] PASSED [ 63%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v2_canonical_posix_rejects_alias_and_traversal[None] PASSED [ 64%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v3_strict_json_rejects_duplicate_keys_and_non_finite PASSED [ 65%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v4_ancestor_symlink_detected PASSED [ 67%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v5_unhashed_extra_entry_fields_rejected PASSED [ 68%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[0.0-0] PASSED [ 69%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[-0.0-0] PASSED [ 71%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[1.0-1] PASSED [ 72%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[-1.0--1] PASSED [ 73%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[120.5-120.5] PASSED [ 75%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[1e-05-0.00001] PASSED [ 76%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[1e-06-0.000001] PASSED [ 77%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[1.23e-06-0.00000123] PASSED [ 78%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[1e-07-1e-7] PASSED [ 80%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[1e+20-100000000000000000000] PASSED [ 81%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[1e+21-1e+21] PASSED [ 82%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[-1e+21--1e+21] PASSED [ 84%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[1.7976931348623157e+308-1.7976931348623157e+308] PASSED [ 85%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rfc8785_es6_float_formatting[5e-324-5e-324] PASSED [ 86%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_node_js_json_stringify_cross_parity PASSED [ 88%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v6_rejects_non_finite_and_bool PASSED [ 89%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_muh18_supported_formats_and_disjoint_verdicts PASSED [ 90%]
+products_v2/muhur/tests/test_muhur_v060_hardening.py::test_v7_v8_full_file_polyglot_active_content_and_post_trailer_blocked PASSED [ 92%]
+products_v2/muhur/tests/test_muhur_v060_integration.py::test_v060_version_and_package_exports PASSED [ 93%]
+products_v2/muhur/tests/test_muhur_v060_integration.py::test_a_prev_hash_none_with_forged_seal_sha256_rejected_api_and_cli PASSED [ 94%]
+products_v2/muhur/tests/test_muhur_v060_integration.py::test_b_real_symlink_attacks_rejected PASSED [ 96%]
+products_v2/muhur/tests/test_muhur_v060_integration.py::test_c_normal_file_under_symlinked_parent_root_accepted PASSED [ 97%]
+products_v2/muhur/tests/test_muhur_v060_integration.py::test_v2_v3_v5_v6_integrated_in_main_api_and_cli PASSED [ 98%]
+products_v2/muhur/tests/test_muhur_v060_integration.py::test_d_zero_chr36_kural3_across_muhur_package PASSED [100%]
+
+============================== 76 passed in 2.32s ==============================
+
+=== [chunk_2_tastetwin] exit_code=0 passed=28 failed=0 elapsed_s=2.3472 ===
+COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_2_tastetwin products_v2/tastetwin/tests
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: /tmp/pytest_strat-8a19771ccf_chunk_2_tastetwin
+rootdir: /workspace, configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collecting ... collected 28 items
+
+products_v2/tastetwin/tests/test_tastetwin.py::test_recommend_ranking PASSED [  3%]
+products_v2/tastetwin/tests/test_tastetwin.py::test_backward_compatible_examples_parity PASSED [  7%]
+products_v2/tastetwin/tests/test_tastetwin.py::test_deterministic_tie_breaking_and_validation PASSED [ 10%]
+products_v2/tastetwin/tests/test_tastetwin.py::test_allergen_direct_trace_strict_tags_and_price_usd PASSED [ 14%]
+products_v2/tastetwin/tests/test_tastetwin.py::test_mmr_diversity_beats_pure_relevance_on_clustered_catalog PASSED [ 17%]
+products_v2/tastetwin/tests/test_tastetwin.py::test_volatility_pyramid_pm_vig_repairs_hollow_heart_and_respects_allergens PASSED [ 21%]
+products_v2/tastetwin/tests/test_tastetwin.py::test_volatility_pyramid_rejects_invalid_tier_duplicate_id_and_handles_huge_vectors PASSED [ 25%]
+products_v2/tastetwin/tests/test_tastetwin.py::test_cli_volatility_pyramid_end_to_end_with_receipt PASSED [ 28%]
+products_v2/tastetwin/tests/test_tastetwin.py::test_zero_vector_antipodal_mirage_guard PASSED [ 32%]
+products_v2/tastetwin/tests/test_tastetwin.py::test_rfc8785_jcs_determinism PASSED [ 35%]
+products_v2/tastetwin/tests/test_tastetwin.py::test_cli_end_to_end_clean_and_adversarial PASSED [ 39%]
+products_v2/tastetwin/tests/test_tastetwin.py::test_kural3_chr36_zero_in_tastetwin_package PASSED [ 42%]
+products_v2/tastetwin/tests/test_tastetwin.py::TasteTwinUnittestAdapter::test_all PASSED [ 46%]
+products_v2/tastetwin/tests/test_tastetwin_v050_hardening.py::TestTasteTwinV3V6Hardening::test_deterministic_matching_and_vendi_diversity_stability PASSED [ 50%]
+products_v2/tastetwin/tests/test_tastetwin_v050_hardening.py::TestTasteTwinV3V6Hardening::test_kural3_chr36_zero_in_source_and_tests PASSED [ 53%]
+products_v2/tastetwin/tests/test_tastetwin_v050_hardening.py::TestTasteTwinV3V6Hardening::test_v3_rejects_nan_inf_empty_and_corrupted_vectors PASSED [ 57%]
+products_v2/tastetwin/tests/test_tastetwin_v050_hardening.py::TestTasteTwinV3V6Hardening::test_v3_rejects_nonfinite_empty_or_corrupted_json_files PASSED [ 60%]
+products_v2/tastetwin/tests/test_tastetwin_v050_hardening.py::TestTasteTwinV3V6Hardening::test_v3_rejects_nonfinite_scalar_parameters_and_overflow_safe_cosine PASSED [ 64%]
+products_v2/tastetwin/tests/test_tastetwin_v050_hardening.py::TestTasteTwinV3V6Hardening::test_v6_accepts_normal_file_under_symlinked_parent_dir PASSED [ 67%]
+products_v2/tastetwin/tests/test_tastetwin_v050_hardening.py::TestTasteTwinV3V6Hardening::test_v6_rejects_symlink_attacks_and_anchor_escapes PASSED [ 71%]
+products_v2/tastetwin/tests/test_tastetwin_v050_hardening.py::TestTasteTwinV3V6Hardening::test_version_parity PASSED [ 75%]
+products_v2/tastetwin/tests/test_tastetwin_v060_tt007_substitution.py::TestTasteTwinV060::test_01_version_and_tt007_metadata_parity PASSED [ 78%]
+products_v2/tastetwin/tests/test_tastetwin_v060_tt007_substitution.py::TestTasteTwinV060::test_02_tt007_blocks_clone_mirage_even_when_raw_vs2_exceeds_3 PASSED [ 82%]
+products_v2/tastetwin/tests/test_tastetwin_v060_tt007_substitution.py::TestTasteTwinV060::test_03_tt007_blocks_5clones_plus_1outlier_and_is_scale_invariant PASSED [ 85%]
+products_v2/tastetwin/tests/test_tastetwin_v060_tt007_substitution.py::TestTasteTwinV060::test_04_orthogonal_catalog_keeps_full_damping_1_and_passes PASSED [ 89%]
+products_v2/tastetwin/tests/test_tastetwin_v060_tt007_substitution.py::TestTasteTwinV060::test_05_substitute_allergen_zero_leaks_and_exact_audit_parity PASSED [ 92%]
+products_v2/tastetwin/tests/test_tastetwin_v060_tt007_substitution.py::TestTasteTwinV060::test_06_substitute_allergen_cli_blocks_clone_mirage_and_enforces_v6_anchor PASSED [ 96%]
+products_v2/tastetwin/tests/test_tastetwin_v060_tt007_substitution.py::TestTasteTwinV060::test_07_kural3_zero_chr36_across_tastetwin_package PASSED [100%]
+
+============================== 28 passed in 0.35s ==============================
+
+=== [chunk_3_leakspec_cli] exit_code=0 passed=24 failed=0 elapsed_s=2.9646 ===
+COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_3_leakspec_cli products_v2/leakspec_cli/tests
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: /tmp/pytest_strat-8a19771ccf_chunk_3_leakspec_cli
+rootdir: /workspace, configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collecting ... collected 24 items
+
+products_v2/leakspec_cli/tests/test_leakspec_cli.py::test_clean_and_leaky_cli PASSED [  4%]
+products_v2/leakspec_cli/tests/test_leakspec_cli.py::test_ls002_group_overlap PASSED [  8%]
+products_v2/leakspec_cli/tests/test_leakspec_cli.py::test_ls003_embargo_min_gap_and_feature_ts PASSED [ 12%]
+products_v2/leakspec_cli/tests/test_leakspec_cli.py::test_ls005_duplicate_feature_rows_and_toggle PASSED [ 16%]
+products_v2/leakspec_cli/tests/test_leakspec_cli.py::test_ls006_proxy_target_correlation_and_min_n_boundary PASSED [ 20%]
+products_v2/leakspec_cli/tests/test_leakspec_cli.py::test_csv_clean_and_leaky_with_feature_ts PASSED [ 25%]
+products_v2/leakspec_cli/tests/test_leakspec_cli.py::test_jsonl_and_sarif_2_1_0_validity PASSED [ 29%]
+products_v2/leakspec_cli/tests/test_leakspec_cli.py::test_v3_v6_hardening_cli_error_and_kural3_zero_chr36 PASSED [ 33%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_bypasses.py::TestLeakSpecCliV050Bypasses::test_01_v3_symlink_input_and_output_rejected PASSED [ 37%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_bypasses.py::TestLeakSpecCliV050Bypasses::test_02_v3_anchor_escape_and_oversized_file_rejected PASSED [ 41%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_bypasses.py::TestLeakSpecCliV050Bypasses::test_03_v3_duplicate_json_key_and_non_finite_constants_rejected PASSED [ 45%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_bypasses.py::TestLeakSpecCliV050Bypasses::test_04_v6_rfc8785_utf16be_surrogate_key_ordering_and_es6_numbers PASSED [ 50%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_bypasses.py::TestLeakSpecCliV050Bypasses::test_05_ls005_cross_id_feature_clone_bypass_caught_despite_key_reorder PASSED [ 54%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_bypasses.py::TestLeakSpecCliV050Bypasses::test_06_ls003_embargo_gap_and_future_feature_ts_bypass_caught PASSED [ 58%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_bypasses.py::TestLeakSpecCliV050Bypasses::test_07_ls006_negative_proxy_correlation_and_sarif_schema PASSED [ 62%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_bypasses.py::TestLeakSpecCliV050Bypasses::test_08_kural3_zero_chr36_in_all_active_package_files PASSED [ 66%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_k9ls_fixes.py::TestLeakSpecCliV050K9LsFixes::test_01_k9ls01_iso8601_temporal_split_and_offset_leak_detected PASSED [ 70%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_k9ls_fixes.py::TestLeakSpecCliV050K9LsFixes::test_02_k9ls01_iso8601_future_feature_ts_and_clean_embargo PASSED [ 75%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_k9ls_fixes.py::TestLeakSpecCliV050K9LsFixes::test_03_k9ls01_unparseable_timestamp_fails_closed PASSED [ 79%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_k9ls_fixes.py::TestLeakSpecCliV050K9LsFixes::test_04_k9ls02_nonlinear_monotonic_spearman_proxy_caught PASSED [ 83%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_k9ls_fixes.py::TestLeakSpecCliV050K9LsFixes::test_05_k9ls02_categorical_zero_entropy_proxy_caught_without_id_fp PASSED [ 87%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_k9ls_fixes.py::TestLeakSpecCliV050K9LsFixes::test_06_k9ls03_ls005_not_shadowed_by_same_id_eval_row PASSED [ 91%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_k9ls_fixes.py::TestLeakSpecCliV050K9LsFixes::test_07_k9ls04_sarif_anchor_escape_and_symlink_parent_rejected PASSED [ 95%]
+products_v2/leakspec_cli/tests/test_leakspec_cli_v050_k9ls_fixes.py::TestLeakSpecCliV050K9LsFixes::test_08_zero_chr36_in_new_test_file PASSED [100%]
+
+============================== 24 passed in 0.23s ==============================
+
+=== [chunk_5_strat_8a19771ccf] exit_code=0 passed=9 failed=0 elapsed_s=4.6521 ===
+COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_5_strat_8a19771ccf konu4_strat_8a19771ccf/test_strat_8a19771ccf.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: /tmp/pytest_strat-8a19771ccf_chunk_5_strat_8a19771ccf
+rootdir: /workspace, configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collecting ... collected 9 items
+
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_01_zero_chr36_across_module_and_tests PASSED [ 11%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_02_independent_single_file_sha256_and_merkle_determinism PASSED [ 22%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_03_full_manifest_13_exact_parity_and_zero_root_duplicates PASSED [ 33%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_04_tamper_and_chr36_fail_closed_detection PASSED [ 44%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_05_flow_spec_v2_passes_zero_bot_vendi_and_3havuz_bridge PASSED [ 55%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_06_order2_vendi_blocks_clone_collapse_and_bot_flags PASSED [ 66%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_07_pacing_drift_and_credit_overage_fail_closed PASSED [ 77%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_08_parse_pytest_summary_helper PASSED [ 88%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_09_root_sha256_manifest_live_parity_when_present PASSED [100%]
+
+============================== 9 passed in 1.98s ===============================
+
+=== [chunk_6_lpt_v74_operator] exit_code=0 passed=6 failed=0 elapsed_s=3.9448 ===
+COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_6_lpt_v74_operator github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: /tmp/pytest_strat-8a19771ccf_chunk_6_lpt_v74_operator
+rootdir: /workspace, configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collecting ... collected 6 items
+
+github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py::LptAstChunkedVerifierV74Tests::test_ast_profile_isolates_10k_pbt_loops_and_cargo_compiler_tokens PASSED [ 16%]
+github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py::LptAstChunkedVerifierV74Tests::test_ast_profile_weights_subprocess_higher_than_pure_unit PASSED [ 33%]
+github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py::LptAstChunkedVerifierV74Tests::test_centered_vs2_clone_collapse_vs_orthogonal_diversity PASSED [ 50%]
+github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py::LptAstChunkedVerifierV74Tests::test_currency_hygiene_zero_chr36_self PASSED [ 66%]
+github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py::LptAstChunkedVerifierV74Tests::test_lpt_scheduler_exact_partition_and_bulkhead_guard PASSED [ 83%]
+github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py::LptAstChunkedVerifierV74Tests::test_rfc6962_merkle_root_domain_separation PASSED [100%]
+
+============================== 6 passed in 0.73s ===============================
+
+=== [chunk_4a_parity_and_3havuz] exit_code=0 passed=22 failed=0 elapsed_s=4.9486 ===
+COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_4a_parity_and_3havuz tests/test_products_v2_manifest_parity.py products_v2/test_konu9_5vitrin_4hibe_release_parity.py products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py tests/test_strat_28aefeb133_3havuz_koprusu.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: /tmp/pytest_strat-8a19771ccf_chunk_4a_parity_and_3havuz
+rootdir: /workspace, configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collecting ... collected 22 items
+
+tests/test_products_v2_manifest_parity.py::test_manifest_header_and_file_counts PASSED [  4%]
+tests/test_products_v2_manifest_parity.py::test_all_13_files_sha256_bytes_and_chr36_parity PASSED [  9%]
+tests/test_products_v2_manifest_parity.py::test_tastetwin_synced_entries_exact_digests PASSED [ 13%]
+tests/test_products_v2_manifest_parity.py::test_parity_test_file_itself_has_zero_chr36 PASSED [ 18%]
+products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_source_files_zero_chr36 PASSED [ 22%]
+products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_pre_live_lock_blocks_forbidden_patterns PASSED [ 27%]
+products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_4hibe_exact_decimal_parity_and_erap_status PASSED [ 31%]
+products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_vig_metric_thresholds_blg_67e03b57 PASSED [ 36%]
+products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_standalone_self_check_passes PASSED [ 40%]
+products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_full_workspace_5vitrin_4hibe_and_cross_findings_parity PASSED [ 45%]
+products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_source_files_zero_chr36 PASSED [ 50%]
+products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_pre_live_lock_blocks_forbidden_globs PASSED [ 54%]
+products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_5taslak_604790_and_4frozen_disjoint PASSED [ 59%]
+products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_html_audit_blocks_innerhtml_eval_chr36_and_cdn PASSED [ 63%]
+products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_standalone_self_check_passes PASSED [ 68%]
+products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_full_workspace_5vitrin_7zip_5taslak_parity PASSED [ 72%]
+tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_colab_notebook_sema_ve_dogrulanmis_taniklar PASSED [ 77%]
+tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_filo_dagit_hatti_uyumlulugu PASSED [ 81%]
+tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_flow_shotspec_2_5_wps_ve_sifir_bot PASSED [ 86%]
+tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_modal_dpll_sat_ve_0usd_log PASSED [ 90%]
+tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_sifir_dolar_sembolu_kurali PASSED [ 95%]
+tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_uc_havuz_guvenlik_onayi_ve_ayri_calisma_alanlari PASSED [100%]
+
+============================== 22 passed in 2.86s ==============================
+
+=== [chunk_4b_eylem62017_runner] exit_code=0 passed=8 failed=0 elapsed_s=10.7861 ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+rootdir: /workspace, configfile: pytest.ini
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_compare_three_files_detects_evolution_and_dynamic_versions PASSED [ 14%]
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_default_sandbox_timeout_is_120s PASSED [ 28%]
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_extract_failed_test_root_causes_single_line PASSED [ 42%]
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_segmented_pipeline_and_calistirma_komutu_render PASSED [ 57%]
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_single_file_and_multi_file_sandbox_payload_builders PASSED [ 71%]
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_tampered_file_reports_mismatch_justification_not_false_exact_match PASSED [ 85%]
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_zero_chr36_in_runner_and_test PASSED [100%]
+
+======================= 7 passed, 1 deselected in 2.99s ========================
+=== [chunk_4b_heavy_eylem62017] exit_code=0 passed=1 failed=0 elapsed_s=6.541 ===
+COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_4b_heavy_eylem62017 tests/test_eylem_62017_sha256_pytest_runner.py -k modal_shard or canonical_sha256
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: /tmp/pytest_strat-8a19771ccf_chunk_4b_heavy_eylem62017
+rootdir: /workspace, configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collecting ... collected 8 items / 7 deselected / 1 selected
+
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_modal_shard_packages_and_executes_isolated_pytest_bundle PASSED [100%]
+
+======================= 1 passed, 7 deselected in 3.95s ========================
