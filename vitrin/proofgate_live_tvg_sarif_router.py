@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import ast
 import hashlib
+import importlib
 import importlib.util
 import inspect
 import json
@@ -357,11 +358,22 @@ def verify_pure_ast_conformal_router_gate_v622(pbt_trials: int = 2500, seed: int
     }
 
 
+_PACKAGED_FALLBACK_MODULES: Dict[str, str] = {
+    "proofgate_triadic_iai_vendi_gap_gate.py": "alplab_vendi_ast_synth._tvg_v30_triadic_iai_vendi_gap_gate",
+    "proofgate_tvg_v31_psd_sn_pep634_gate.py": "alplab_vendi_ast_synth._tvg_v31_psd_sn_pep634_gate",
+}
+
+
 def _load_vitrin_module(key: str, filename: str) -> Any:
     if key in _MOD_CACHE:
         return _MOD_CACHE[key]
     here = pathlib.Path(__file__).resolve()
-    search_roots = [here.parent, here.parents[1] / "vitrin", pathlib.Path.cwd() / "vitrin"]
+    search_roots = [
+        here.parent,
+        here.parents[1] / "vitrin",
+        here.parents[2] / "vitrin" if len(here.parents) > 2 else here.parent,
+        pathlib.Path.cwd() / "vitrin",
+    ]
     for root in search_roots:
         cand = root / filename
         if cand.is_file():
@@ -372,6 +384,11 @@ def _load_vitrin_module(key: str, filename: str) -> Any:
                 spec.loader.exec_module(mod)
                 _MOD_CACHE[key] = mod
                 return mod
+    pkg_mod_name = _PACKAGED_FALLBACK_MODULES.get(filename)
+    if pkg_mod_name is not None:
+        mod = importlib.import_module(pkg_mod_name)
+        _MOD_CACHE[key] = mod
+        return mod
     raise FileNotFoundError(f"Could not locate vitrin/{filename}")
 
 

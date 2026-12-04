@@ -28,3 +28,4 @@ jobs:
         run: |
           proofgate-v32-evomem-vas-eqsat --pbt-trials 2500 --num-seeds 4 --json-out receipt-v32.json --sarif-out report-v32.sarif
           proofgate-v32-aws-oss-nov30-bridge --repo-root . --json-out aws-oss-receipt.json --sarif-out aws-oss-report.sarif
+          proofgate-live-tvg-sarif --policy-profile v622_conformal_alpha005 --json-out tvg-live-receipt.json --sarif-out tvg-live-report.sarif
