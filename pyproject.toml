@@ -40,6 +40,7 @@ proofgate-v32-evomem-vas-eqsat = "alplab_vendi_ast_synth.evomem_vas_eqsat_v32:ma
 proofgate-v32-aws-oss-nov30-bridge = "alplab_vendi_ast_synth.aws_oss_nov30_v32_bridge:main_aws_oss_v32_cli"
 proofgate-v45-bell-ohsf-p3plan = "alplab_vendi_ast_synth.bell_ohsf_nb04_p3plan_v45:main_cli_v45"
 proofgate-v68-ohsf-delayed-ebh-odessy = "alplab_vendi_ast_synth.shiftscreen_ohsf_delayed_ebh_odessy_v68:main_cli_v68"
+proofgate-live-tvg-sarif = "alplab_vendi_ast_synth.proofgate_live_tvg_sarif_router:main_cli_tvg_live"
 
 [project.urls]
 Homepage = "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth"
