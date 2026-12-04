@@ -165,6 +165,20 @@ class LptAstChunkedVerifierV74Tests(unittest.TestCase):
         h2 = "22" * 32
         self.assertNotEqual(rfc6962_merkle_root([h1, h2]), rfc6962_merkle_root([h2, h1]))
 
+    def test_pep562_package_root_lazy_exports_resolve_lpt_v74(self) -> None:
+        import alplab_vendi_ast_synth as pkg
+
+        self.assertGreaterEqual(len(pkg.__all__), 59)
+        for sym in (
+            "AstFileProfile",
+            "centered_order2_vendi_score",
+            "extract_ast_file_profile",
+            "run_unittest_chunk",
+            "schedule_lpt_bounded_chunks",
+        ):
+            self.assertIn(sym, pkg.__all__)
+            self.assertIsNotNone(getattr(pkg, sym))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -77,6 +77,12 @@ _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "CANONICAL_V730_RELEASE_ASSETS": (".v730_semver_manifest_parity_auditor", "CANONICAL_V730_RELEASE_ASSETS"),
     "audit_v730_semver_and_release_manifest": (".v730_semver_manifest_parity_auditor", "audit_v730_semver_and_release_manifest"),
     "parse_strict_semver": (".v730_semver_manifest_parity_auditor", "parse_strict_semver"),
+    # .lpt_ast_chunked_verifier_v74
+    "AstFileProfile": (".lpt_ast_chunked_verifier_v74", "AstFileProfile"),
+    "centered_order2_vendi_score": (".lpt_ast_chunked_verifier_v74", "centered_order2_vendi_score"),
+    "extract_ast_file_profile": (".lpt_ast_chunked_verifier_v74", "extract_ast_file_profile"),
+    "run_unittest_chunk": (".lpt_ast_chunked_verifier_v74", "run_unittest_chunk"),
+    "schedule_lpt_bounded_chunks": (".lpt_ast_chunked_verifier_v74", "schedule_lpt_bounded_chunks"),
 }
 
 __all__ = ["__version__", *_LAZY_EXPORTS.keys()]
