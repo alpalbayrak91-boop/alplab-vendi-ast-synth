@@ -1,0 +1,32 @@
+{
+  "schema": "alplab.google_flow.zero_bot_daily_credit_package.v2",
+  "package_code": "STRAT-8A19771CCF",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "pool_id": "GOOGLE_FLOW_HAVUZ",
+  "account": "fsporkulubu9@gmail.com",
+  "currency": "USD",
+  "spent_usd": 0.0,
+  "chr36": 0,
+  "compliance": {
+    "zero_bot_cdp": true,
+    "bot_or_cdp_invoked": false,
+    "live_flow_credits_consumed_by_bot": 0,
+    "spec_json_only_generated": true,
+    "yks_protected_account": "alpalbayrak91@gmail.com",
+    "yks_buffer_preserved": true,
+    "paid_fallback_allowed": false
+  },
+  "shotspec_artifact": {
+    "path": "konu4_strat_8a19771ccf/flow_shotspec_konu4_vitrin_ve_altaboni_v2.json",
+    "canonical_sha256": "9c9c00974055ea1ebc7566f25f37733d06151e0ab5c71b1689d0bda9e852cfbb",
+    "scene_count": 8,
+    "total_duration_sec": 40.0,
+    "total_words": 100,
+    "exact_wps": 2.5,
+    "planned_daily_credits": 120,
+    "daily_free_credit_cap": 180,
+    "measured_order2_vendi_vs2": 7.3186,
+    "file_bytes": 7762,
+    "file_sha256": "24c5521de05e4272821a81b6e45f945b946ad3c92c7759271024ef83dc6b0b4e"
+  }
+}
