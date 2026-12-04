@@ -1,0 +1,32 @@
+{
+  "pool_id": "GOOGLE_FLOW_HAVUZ",
+  "account": "fsporkulubu9@gmail.com",
+  "package_code": "STRAT-8A19771CCF",
+  "eylem_ref": "EYLEM-62017",
+  "workspace": "konu4_strat_8a19771ccf/ws_google_flow_havuz",
+  "security_approval": {
+    "approved": true,
+    "zero_bot_cdp": true,
+    "official_interface_only": true,
+    "yks_buffer_protected": true,
+    "yks_account": "alpalbayrak91@gmail.com",
+    "paid_fallback_allowed": false
+  },
+  "usage_proof": {
+    "currency": "USD",
+    "spent_usd": 0.0,
+    "monthly_cap_usd": 0.0,
+    "shot_spec_file": "konu4_strat_8a19771ccf/ws_google_flow_havuz/flow_shotspec_konu4_vitrin_uclusu_v1.json",
+    "shot_spec_sha256": "8eeec5e7794c85b8eedf42082355328e33a9e314d422589be03b571e872e12b0",
+    "scene_count": 6,
+    "total_duration_sec": 30.0,
+    "total_words": 75,
+    "models": [
+      "Veo 3.1 Lite",
+      "Omni Flash 1.2"
+    ],
+    "dialogue_pacing_wps": 2.5,
+    "live_web_render_executed": false,
+    "live_web_render_note": "Sifir-bot/CDP kurali geregi tarayici otomasyonu veya CDP baglantisi calistirilmadi; yalnizca resmi arayuz/API akisina hazir dogrulanmis Shot Spec JSON paketi uretildi."
+  }
+}
