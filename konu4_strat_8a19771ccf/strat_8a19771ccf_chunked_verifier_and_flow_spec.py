@@ -50,6 +50,7 @@ PYTEST_CHUNKS: tuple[tuple[str, tuple[str, ...], int], ...] = (
         25,
     ),
     ("chunk_5_strat_8a19771ccf", ("konu4_strat_8a19771ccf/test_strat_8a19771ccf.py",), 18),
+    ("chunk_6_lpt_v74_operator", ("github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py",), 18),
 )
 
 

@@ -1,4 +1,4 @@
-=== [chunk_1_muhur] exit_code=0 passed=76 failed=0 elapsed_s=1.6794 ===
+=== [chunk_1_muhur] exit_code=0 passed=76 failed=0 elapsed_s=3.7025 ===
 COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_1_muhur products_v2/muhur/tests
 ============================= test session starts ==============================
 platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
@@ -84,9 +84,9 @@ products_v2/muhur/tests/test_muhur_v060_integration.py::test_c_normal_file_under
 products_v2/muhur/tests/test_muhur_v060_integration.py::test_v2_v3_v5_v6_integrated_in_main_api_and_cli PASSED [ 98%]
 products_v2/muhur/tests/test_muhur_v060_integration.py::test_d_zero_chr36_kural3_across_muhur_package PASSED [100%]
 
-============================== 76 passed in 0.88s ==============================
+============================== 76 passed in 2.32s ==============================
 
-=== [chunk_2_tastetwin] exit_code=0 passed=28 failed=0 elapsed_s=0.7562 ===
+=== [chunk_2_tastetwin] exit_code=0 passed=28 failed=0 elapsed_s=2.3472 ===
 COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_2_tastetwin products_v2/tastetwin/tests
 ============================= test session starts ==============================
 platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
@@ -124,9 +124,9 @@ products_v2/tastetwin/tests/test_tastetwin_v060_tt007_substitution.py::TestTaste
 products_v2/tastetwin/tests/test_tastetwin_v060_tt007_substitution.py::TestTasteTwinV060::test_06_substitute_allergen_cli_blocks_clone_mirage_and_enforces_v6_anchor PASSED [ 96%]
 products_v2/tastetwin/tests/test_tastetwin_v060_tt007_substitution.py::TestTasteTwinV060::test_07_kural3_zero_chr36_across_tastetwin_package PASSED [100%]
 
-============================== 28 passed in 0.15s ==============================
+============================== 28 passed in 0.35s ==============================
 
-=== [chunk_3_leakspec_cli] exit_code=0 passed=24 failed=0 elapsed_s=0.7237 ===
+=== [chunk_3_leakspec_cli] exit_code=0 passed=24 failed=0 elapsed_s=2.9646 ===
 COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_3_leakspec_cli products_v2/leakspec_cli/tests
 ============================= test session starts ==============================
 platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
@@ -160,66 +160,105 @@ products_v2/leakspec_cli/tests/test_leakspec_cli_v050_k9ls_fixes.py::TestLeakSpe
 products_v2/leakspec_cli/tests/test_leakspec_cli_v050_k9ls_fixes.py::TestLeakSpecCliV050K9LsFixes::test_07_k9ls04_sarif_anchor_escape_and_symlink_parent_rejected PASSED [ 95%]
 products_v2/leakspec_cli/tests/test_leakspec_cli_v050_k9ls_fixes.py::TestLeakSpecCliV050K9LsFixes::test_08_zero_chr36_in_new_test_file PASSED [100%]
 
-============================== 24 passed in 0.08s ==============================
+============================== 24 passed in 0.23s ==============================
 
-=== [chunk_4_parity_and_runner] exit_code=0 passed=30 failed=0 elapsed_s=6.5894 ===
-COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_4_parity_and_runner tests/test_products_v2_manifest_parity.py products_v2/test_konu9_5vitrin_4hibe_release_parity.py products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py tests/test_eylem_62017_sha256_pytest_runner.py tests/test_strat_28aefeb133_3havuz_koprusu.py
-============================= test session starts ==============================
-platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
-cachedir: /tmp/pytest_strat-8a19771ccf_chunk_4_parity_and_runner
-rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
-plugins: platformdirs-4.14.5, anyio-4.16.0
-collecting ... collected 30 items
-
-tests/test_products_v2_manifest_parity.py::test_manifest_header_and_file_counts PASSED [  3%]
-tests/test_products_v2_manifest_parity.py::test_all_13_files_sha256_bytes_and_chr36_parity PASSED [  6%]
-tests/test_products_v2_manifest_parity.py::test_tastetwin_synced_entries_exact_digests PASSED [ 10%]
-tests/test_products_v2_manifest_parity.py::test_parity_test_file_itself_has_zero_chr36 PASSED [ 13%]
-products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_source_files_zero_chr36 PASSED [ 16%]
-products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_pre_live_lock_blocks_forbidden_patterns PASSED [ 20%]
-products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_4hibe_exact_decimal_parity_and_erap_status PASSED [ 23%]
-products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_vig_metric_thresholds_blg_67e03b57 PASSED [ 26%]
-products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_standalone_self_check_passes PASSED [ 30%]
-products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_full_workspace_5vitrin_4hibe_and_cross_findings_parity PASSED [ 33%]
-products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_source_files_zero_chr36 PASSED [ 36%]
-products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_pre_live_lock_blocks_forbidden_globs PASSED [ 40%]
-products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_5taslak_604790_and_4frozen_disjoint PASSED [ 43%]
-products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_html_audit_blocks_innerhtml_eval_chr36_and_cdn PASSED [ 46%]
-products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_standalone_self_check_passes PASSED [ 50%]
-products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_full_workspace_5vitrin_7zip_5taslak_parity PASSED [ 53%]
-tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_canonical_sha256_manifest_and_calistirma_komutu_render PASSED [ 56%]
-tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_compare_three_files_detects_evolution_and_exact_v2_match PASSED [ 60%]
-tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_default_sandbox_timeout_is_120s PASSED [ 63%]
-tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_extract_failed_test_root_causes_single_line PASSED [ 66%]
-tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_modal_shard_packages_and_executes_isolated_pytest_bundle PASSED [ 70%]
-tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_sandbox_payload_builder_and_modal_budget_guard PASSED [ 73%]
-tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_tampered_file_reports_mismatch_justification_not_false_exact_match PASSED [ 76%]
-tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_zero_chr36_in_runner_and_test PASSED [ 80%]
-tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_colab_notebook_sema_ve_dogrulanmis_taniklar PASSED [ 83%]
-tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_filo_dagit_hatti_uyumlulugu PASSED [ 86%]
-tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_flow_shotspec_2_5_wps_ve_sifir_bot PASSED [ 90%]
-tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_modal_dpll_sat_ve_0usd_log PASSED [ 93%]
-tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_sifir_dolar_sembolu_kurali PASSED [ 96%]
-tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_uc_havuz_guvenlik_onayi_ve_ayri_calisma_alanlari PASSED [100%]
-
-============================== 30 passed in 5.97s ==============================
-
-=== [chunk_5_strat_8a19771ccf] exit_code=0 passed=8 failed=0 elapsed_s=0.9528 ===
+=== [chunk_5_strat_8a19771ccf] exit_code=0 passed=9 failed=0 elapsed_s=4.6521 ===
 COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_5_strat_8a19771ccf konu4_strat_8a19771ccf/test_strat_8a19771ccf.py
 ============================= test session starts ==============================
 platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
 cachedir: /tmp/pytest_strat-8a19771ccf_chunk_5_strat_8a19771ccf
 rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
 plugins: platformdirs-4.14.5, anyio-4.16.0
-collecting ... collected 8 items
+collecting ... collected 9 items
 
-konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_01_zero_chr36_across_module_and_tests PASSED [ 12%]
-konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_02_independent_single_file_sha256_and_merkle_determinism PASSED [ 25%]
-konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_03_full_manifest_13_exact_parity_and_zero_root_duplicates PASSED [ 37%]
-konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_04_tamper_and_chr36_fail_closed_detection PASSED [ 50%]
-konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_05_flow_spec_v2_passes_zero_bot_vendi_and_3havuz_bridge PASSED [ 62%]
-konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_06_order2_vendi_blocks_clone_collapse_and_bot_flags PASSED [ 75%]
-konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_07_pacing_drift_and_credit_overage_fail_closed PASSED [ 87%]
-konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_08_parse_pytest_summary_helper PASSED [100%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_01_zero_chr36_across_module_and_tests PASSED [ 11%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_02_independent_single_file_sha256_and_merkle_determinism PASSED [ 22%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_03_full_manifest_13_exact_parity_and_zero_root_duplicates PASSED [ 33%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_04_tamper_and_chr36_fail_closed_detection PASSED [ 44%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_05_flow_spec_v2_passes_zero_bot_vendi_and_3havuz_bridge PASSED [ 55%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_06_order2_vendi_blocks_clone_collapse_and_bot_flags PASSED [ 66%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_07_pacing_drift_and_credit_overage_fail_closed PASSED [ 77%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_08_parse_pytest_summary_helper PASSED [ 88%]
+konu4_strat_8a19771ccf/test_strat_8a19771ccf.py::Strat8A19771CCFTests::test_09_root_sha256_manifest_live_parity_when_present PASSED [100%]
 
-============================== 8 passed in 0.33s ===============================
+============================== 9 passed in 1.98s ===============================
+
+=== [chunk_6_lpt_v74_operator] exit_code=0 passed=6 failed=0 elapsed_s=3.9448 ===
+COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_6_lpt_v74_operator github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: /tmp/pytest_strat-8a19771ccf_chunk_6_lpt_v74_operator
+rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collecting ... collected 6 items
+
+github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py::LptAstChunkedVerifierV74Tests::test_ast_profile_isolates_10k_pbt_loops_and_cargo_compiler_tokens PASSED [ 16%]
+github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py::LptAstChunkedVerifierV74Tests::test_ast_profile_weights_subprocess_higher_than_pure_unit PASSED [ 33%]
+github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py::LptAstChunkedVerifierV74Tests::test_centered_vs2_clone_collapse_vs_orthogonal_diversity PASSED [ 50%]
+github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py::LptAstChunkedVerifierV74Tests::test_currency_hygiene_zero_chr36_self PASSED [ 66%]
+github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py::LptAstChunkedVerifierV74Tests::test_lpt_scheduler_exact_partition_and_bulkhead_guard PASSED [ 83%]
+github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py::LptAstChunkedVerifierV74Tests::test_rfc6962_merkle_root_domain_separation PASSED [100%]
+
+============================== 6 passed in 0.73s ===============================
+
+=== [chunk_4a_parity_and_3havuz] exit_code=0 passed=22 failed=0 elapsed_s=4.9486 ===
+COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_4a_parity_and_3havuz tests/test_products_v2_manifest_parity.py products_v2/test_konu9_5vitrin_4hibe_release_parity.py products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py tests/test_strat_28aefeb133_3havuz_koprusu.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: /tmp/pytest_strat-8a19771ccf_chunk_4a_parity_and_3havuz
+rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collecting ... collected 22 items
+
+tests/test_products_v2_manifest_parity.py::test_manifest_header_and_file_counts PASSED [  4%]
+tests/test_products_v2_manifest_parity.py::test_all_13_files_sha256_bytes_and_chr36_parity PASSED [  9%]
+tests/test_products_v2_manifest_parity.py::test_tastetwin_synced_entries_exact_digests PASSED [ 13%]
+tests/test_products_v2_manifest_parity.py::test_parity_test_file_itself_has_zero_chr36 PASSED [ 18%]
+products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_source_files_zero_chr36 PASSED [ 22%]
+products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_pre_live_lock_blocks_forbidden_patterns PASSED [ 27%]
+products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_4hibe_exact_decimal_parity_and_erap_status PASSED [ 31%]
+products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_vig_metric_thresholds_blg_67e03b57 PASSED [ 36%]
+products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_standalone_self_check_passes PASSED [ 40%]
+products_v2/test_konu9_5vitrin_4hibe_release_parity.py::test_full_workspace_5vitrin_4hibe_and_cross_findings_parity PASSED [ 45%]
+products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_source_files_zero_chr36 PASSED [ 50%]
+products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_pre_live_lock_blocks_forbidden_globs PASSED [ 54%]
+products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_5taslak_604790_and_4frozen_disjoint PASSED [ 59%]
+products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_html_audit_blocks_innerhtml_eval_chr36_and_cdn PASSED [ 63%]
+products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_standalone_self_check_passes PASSED [ 68%]
+products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py::test_v2_full_workspace_5vitrin_7zip_5taslak_parity PASSED [ 72%]
+tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_colab_notebook_sema_ve_dogrulanmis_taniklar PASSED [ 77%]
+tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_filo_dagit_hatti_uyumlulugu PASSED [ 81%]
+tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_flow_shotspec_2_5_wps_ve_sifir_bot PASSED [ 86%]
+tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_modal_dpll_sat_ve_0usd_log PASSED [ 90%]
+tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_sifir_dolar_sembolu_kurali PASSED [ 95%]
+tests/test_strat_28aefeb133_3havuz_koprusu.py::TestStrat28Aefeb133UcHavuz::test_uc_havuz_guvenlik_onayi_ve_ayri_calisma_alanlari PASSED [100%]
+
+============================== 22 passed in 2.86s ==============================
+
+=== [chunk_4b_eylem62017_runner] exit_code=0 passed=8 failed=0 elapsed_s=10.7861 ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_compare_three_files_detects_evolution_and_dynamic_versions PASSED [ 14%]
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_default_sandbox_timeout_is_120s PASSED [ 28%]
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_extract_failed_test_root_causes_single_line PASSED [ 42%]
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_segmented_pipeline_and_calistirma_komutu_render PASSED [ 57%]
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_single_file_and_multi_file_sandbox_payload_builders PASSED [ 71%]
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_tampered_file_reports_mismatch_justification_not_false_exact_match PASSED [ 85%]
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_zero_chr36_in_runner_and_test PASSED [100%]
+
+======================= 7 passed, 1 deselected in 2.99s ========================
+=== [chunk_4b_heavy_eylem62017] exit_code=0 passed=1 failed=0 elapsed_s=6.541 ===
+COMMAND: /usr/bin/python3 -m pytest -v --tb=short -o cache_dir=/tmp/pytest_strat-8a19771ccf_chunk_4b_heavy_eylem62017 tests/test_eylem_62017_sha256_pytest_runner.py -k modal_shard or canonical_sha256
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: /tmp/pytest_strat-8a19771ccf_chunk_4b_heavy_eylem62017
+rootdir: /home/alp/workspace/agent-hub/projects, configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collecting ... collected 8 items / 7 deselected / 1 selected
+
+tests/test_eylem_62017_sha256_pytest_runner.py::Eylem62017RunnerTests::test_modal_shard_packages_and_executes_isolated_pytest_bundle PASSED [100%]
+
+======================= 1 passed, 7 deselected in 3.95s ========================

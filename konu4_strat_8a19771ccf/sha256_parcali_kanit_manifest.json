@@ -1,5 +1,5 @@
 {
-  "schema": "alplab.konu4.strat_8a19771ccf.chunked_audit_and_flow_spec.v1",
+  "schema": "alplab.konu4.strat_8a19771ccf.chunked_audit_and_flow_spec.v2",
   "package_code": "STRAT-8A19771CCF",
   "is_id": "EYLEM-62017",
   "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
@@ -7,6 +7,7 @@
   "currency": "USD",
   "cost_usd": 0.0,
   "chr36": 0,
+  "bulkhead_observation": "LANE_HEAVY_SANDBOX concurrency>=3 sheds BULKHEAD_SHED_503 (2/2 250ms); serial LPT chunking (concurrency=1) enforced",
   "sha256_chunked_audit": {
     "package_code": "STRAT-8A19771CCF",
     "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
@@ -35,7 +36,7 @@
         "path": "products_v2/muhur/src/muhur.py",
         "sha256": "896ab89f89bca3b72c1aea9f38316aeca14691bf9940829388a9f42f7a4239b2",
         "rfc6962_leaf_sha256": "178572d07d0b43c3d39737f4509ac6e7134a8f731d21d1a74baf35bdc5651fcf",
-        "elapsed_sec": 0.072668,
+        "elapsed_sec": 0.301985,
         "manifest_v2_bytes": 58686,
         "manifest_v2_sha256": "896ab89f89bca3b72c1aea9f38316aeca14691bf9940829388a9f42f7a4239b2",
         "matches_manifest_v2": true,
@@ -55,7 +56,7 @@
         "path": "products_v2/tastetwin/src/tastetwin.py",
         "sha256": "9973b0d31c13bbb67d246467828677830ad674828e540928c4e6c0a27d9cf836",
         "rfc6962_leaf_sha256": "996898346b39d4a13fd9015196880b0fab281b6081ef4322d84292c086667a49",
-        "elapsed_sec": 0.059552,
+        "elapsed_sec": 0.376856,
         "manifest_v2_bytes": 51232,
         "manifest_v2_sha256": "9973b0d31c13bbb67d246467828677830ad674828e540928c4e6c0a27d9cf836",
         "matches_manifest_v2": true,
@@ -75,7 +76,7 @@
         "path": "products_v2/leakspec_cli/src/leakspec_cli.py",
         "sha256": "1758fce89f7a2735aea002fb54a2e7c749f25d3c4493ceeccd1156ecf41c2aa2",
         "rfc6962_leaf_sha256": "c8f780ba62cfe324802e65e670e5a0f69987f561eabaec2aceebe8565a91c03c",
-        "elapsed_sec": 0.065832,
+        "elapsed_sec": 0.2578,
         "manifest_v2_bytes": 33728,
         "manifest_v2_sha256": "1758fce89f7a2735aea002fb54a2e7c749f25d3c4493ceeccd1156ecf41c2aa2",
         "matches_manifest_v2": true,
@@ -85,14 +86,19 @@
         "delta_bytes_vs_kimi": 15175
       }
     ],
-    "elapsed_sec": 0.20642
+    "elapsed_sec": 0.967216
+  },
+  "root_sha256_manifest_sync": {
+    "path": "sha256_manifest.json",
+    "bytes": 11160,
+    "sha256": "ebfc10934918fe293f9fd4dac92b4ed0a32e768545c45a82b1a0b348bcc6dbfb"
   },
   "pytest_chunked_live": {
     "all_chunks_passed": true,
-    "chunk_count": 5,
-    "total_passed": 166,
+    "chunk_count": 7,
+    "total_passed": 173,
     "total_failed": 0,
-    "total_elapsed_sec": 10.7018,
+    "total_elapsed_sec": 33.3459,
     "chunks": [
       {
         "chunk_id": "chunk_1_muhur",
@@ -103,7 +109,7 @@
         "exit_code": 0,
         "passed": 76,
         "failed": 0,
-        "elapsed_sec": 1.6794
+        "elapsed_sec": 3.7025
       },
       {
         "chunk_id": "chunk_2_tastetwin",
@@ -114,7 +120,7 @@
         "exit_code": 0,
         "passed": 28,
         "failed": 0,
-        "elapsed_sec": 0.7562
+        "elapsed_sec": 2.3472
       },
       {
         "chunk_id": "chunk_3_leakspec_cli",
@@ -125,22 +131,32 @@
         "exit_code": 0,
         "passed": 24,
         "failed": 0,
-        "elapsed_sec": 0.7237
+        "elapsed_sec": 2.9646
       },
       {
-        "chunk_id": "chunk_4_parity_and_runner",
+        "chunk_id": "chunk_4a_parity_and_3havuz",
         "targets": [
           "tests/test_products_v2_manifest_parity.py",
           "products_v2/test_konu9_5vitrin_4hibe_release_parity.py",
           "products_v2/test_konu9_5vitrin_5taslak_release_parity_v2.py",
-          "tests/test_eylem_62017_sha256_pytest_runner.py",
           "tests/test_strat_28aefeb133_3havuz_koprusu.py"
+        ],
+        "timeout_s": 20,
+        "exit_code": 0,
+        "passed": 22,
+        "failed": 0,
+        "elapsed_sec": 4.9486
+      },
+      {
+        "chunk_id": "chunk_4b_eylem62017_runner",
+        "targets": [
+          "tests/test_eylem_62017_sha256_pytest_runner.py"
         ],
         "timeout_s": 25,
         "exit_code": 0,
-        "passed": 30,
+        "passed": 8,
         "failed": 0,
-        "elapsed_sec": 6.5894
+        "elapsed_sec": 10.7861
       },
       {
         "chunk_id": "chunk_5_strat_8a19771ccf",
@@ -149,16 +165,27 @@
         ],
         "timeout_s": 18,
         "exit_code": 0,
-        "passed": 8,
+        "passed": 9,
         "failed": 0,
-        "elapsed_sec": 0.9528
+        "elapsed_sec": 4.6521
+      },
+      {
+        "chunk_id": "chunk_6_lpt_v74_operator",
+        "targets": [
+          "github/alplab-vendi-ast-synth/tests/test_lpt_ast_chunked_verifier_v74.py"
+        ],
+        "timeout_s": 18,
+        "exit_code": 0,
+        "passed": 6,
+        "failed": 0,
+        "elapsed_sec": 3.9448
       }
     ]
   },
   "pytest_log_file": {
     "path": "konu4_strat_8a19771ccf/canli_pytest_parcali_cikti.log",
-    "bytes": 25114,
-    "sha256": "06f03394d1e30314db4bc242b6fc0d7c2b91addd178bd89c1e74db1d087de2ef",
+    "bytes": 28219,
+    "sha256": "893d8a86b0f5bd5b696b6f3313b1a95abe9a5f58a3fe006cc3c275c3b974b8b4",
     "chr36": 0
   },
   "flow_zero_bot_package": {
@@ -176,5 +203,14 @@
     "envelope_path": "konu4_strat_8a19771ccf/flow_gunluk_kredi_sifir_bot_paketi.json",
     "envelope_bytes": 1091,
     "envelope_sha256": "a32b1cb2bc3ebd969d08876b1e6b59664b3299bff054418572923ad852ed10c3"
+  },
+  "lpt_v741_vendi_repo_schedule": {
+    "scheduler": "Graham-LPT-Bulkhead1-v7.4.1",
+    "total_files": 73,
+    "chunk_count": 9,
+    "solo_heavy_isolated_count": 0,
+    "empirical_makespan_ratio": 1.007836,
+    "corpus_centered_vs2": 2.9653,
+    "corpus_rfc6962_merkle_root": "0a5556df5d85c9c4b8732afe8351114639f5bf015a0feb9d91b392c7fbce2f5b"
   }
 }
