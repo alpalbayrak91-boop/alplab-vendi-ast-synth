@@ -434,8 +434,12 @@ def run_unittest_chunk(
     pp_parts = [str(repo_root)]
     if src_dir.is_dir():
         pp_parts.insert(0, str(src_dir))
-    if existing_pp:
-        pp_parts.append(existing_pp)
+    tests_init = repo_root / "tests" / "__init__.py"
+    if (repo_root / "tests").is_dir() and not tests_init.exists():
+        try:
+            tests_init.write_text("", encoding="utf-8")
+        except OSError:
+            pass
     env["PYTHONPATH"] = ":".join(pp_parts)
 
     cmd = [sys.executable, "-m", "unittest", "-v", *dotted_modules]

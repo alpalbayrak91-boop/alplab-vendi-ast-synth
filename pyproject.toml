@@ -41,6 +41,11 @@ proofgate-v32-aws-oss-nov30-bridge = "alplab_vendi_ast_synth.aws_oss_nov30_v32_b
 proofgate-v45-bell-ohsf-p3plan = "alplab_vendi_ast_synth.bell_ohsf_nb04_p3plan_v45:main_cli_v45"
 proofgate-v68-ohsf-delayed-ebh-odessy = "alplab_vendi_ast_synth.shiftscreen_ohsf_delayed_ebh_odessy_v68:main_cli_v68"
 proofgate-live-tvg-sarif = "alplab_vendi_ast_synth.proofgate_live_tvg_sarif_router:main_cli_tvg_live"
+proofgate-g69-pdg-prove-sarif = "alplab_vendi_ast_synth.proofgate_g69_cli_router:main_g69_cli"
+proofgate-g70-eg-lev-dissent-sarif = "alplab_vendi_ast_synth.proofgate_g70_cli_router:main_g70_cli"
+proofgate-g70-v71-scoped-sarif = "alplab_vendi_ast_synth.v631_g70_scoped_charlex_eg_vendi_sarif:main_cli_g70_v71"
+proofgate-g70-v70-baseline-sarif = "alplab_vendi_ast_synth.v630_g70_eg_residue_lev_dissent_sarif:main_cli_g70"
+alplab-hapbo-lexgate-ast = "alplab_vendi_ast_synth.hapbo_lexgate_ast_operator:main_hapbo_lexgate_cli"
 
 [project.urls]
 Homepage = "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth"
