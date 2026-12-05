@@ -7,6 +7,11 @@
 
 Zero-dependency MIT-licensed Python 3.10+ and Pure-Init Lean 4.36.0 (`--trust=0`, `0 sorryAx`) toolkit for **EvoMem-GabaReplay Cross-Episode AST Co-Evolution**, **Exact-Rational (`Fraction`) Hash-Consed DAG Equality Saturation**, **O(n^2) Frobenius Leave-One-Out Vendi Anomaly Score (`VAS_2`) Sybil Subpopulation Detection**, **Dual-Tier Def-Use ExactRat AST Fingerprinting**, and **Stateless OASIS SARIF v2.1.0 HTTP/CLI Verification (`/v1/synth/evomem-vas-dag`)**.
 
+## Highlights in v7.8.0 — Subgraph Centrality Chord Perturbation, SMW Resolvent & 2-Vector Propagator
+
+- **Dual-Approved OEIS Extensions (`n = 4..18`) & New Chord-Endpoint Reversal Census (`n = 4..20`)** (`src/alplab_vendi_ast_synth/sc_chord_smw_2vec_v78.py`, `tools/sc_chord_smw_2vec_census_n20.cpp`, `docs/oeis/OEIS_10252_9B9CF3_DUAL_APPROVED_SUBMISSION_PACKET.md`, `data/sc_bystander_trees_n4_20_census.jsonl`): Extends `a_crown(4..18) = 0,0,0,1,4,11,28,69,164,403,983,2467,6216,15971,41251` (`OEIS-10252-9B9CF3-1`, `IKILI_ONAYLI`), `a_overtake(4..18) = 0,0,0,2,4,12,28,71,171,428,1049,2650,6712,17283,44720` (`OEIS-10252-9B9CF3-2`, `IKILI_ONAYLI`), `u_leader(4..20)`, and discovers `a_ep_rev(4..20) = 0,0,0,0,0,0,0,0,0,0,0,1,2,7,20,61,184` (0 OEIS matches; separates from `A015518` at `n = 20: 184 != 182`).
+- **Pure-Init Lean 4.36.0 (`--trust=0`) Proofs** (`formal/Konu4SubgraphCentralityChordReversalAndBfileSoundness.lean`): Universal decide-free proofs of Sherman-Morrison-Woodbury rank-2 chord endpoint factorization, 2-vector symmetric-norm walk propagation, fourth-moment `+(deg(u) - deg(v))` amplification, and `B(11, 3)` (`n = 15`) Goldilocks endpoint-reversal bounds.
+
 ## Highlights in v7.3.0 — RFC 9162 Legendre Inclusion-Consistency Duality, Ed25519 Subgroup Batch Verifier & `2^m`-Torsion Lean 4.36.0 Suite
 
 - **Pointwise RFC 9162 Inclusion-Consistency Duality & `n = 1..16384` Verification** (`src/alplab_vendi_ast_synth/rfc9162_legendre_duality_and_bfile_v73.py`, `src/alplab_vendi_ast_synth/rfc9162_oeis_audit_and_torsion_pr_v72.py`): Proves `len(PROOF(m, D_n)) = len(PATH(m - 1, D_n)) - v_2(m) + 1 - [m is power of 2]` (`1 <= m < n`), Legendre valuation cancellation `v_2((n - 1)!) + A000120(n - 1) = n - 1`, and `K_RFC9162(n) = A006520(n - 1) + A000788(n - 1) - A029837(n)` (`K(1000) = 9974`, `K(4096) = 49140`, `K(10000) = 136306`, `K(16384) = 229362`).
