@@ -1,12 +1,15 @@
 # SPDX-License-Identifier: MIT
 """Regression tests for KOMUTAN-DALGA-20261205-16-fsporkulubu9 Vendi AST Splicer hardening.
 
-Covers four edge-case & spec-gaming vulnerabilities in vendi_ast_splicer and
+Covers seven edge-case & spec-gaming vulnerabilities in vendi_ast_splicer and
 renyi_vendi_alpha_ast_splicer:
-  1. BULGU-1 (Sybil cloning): identical vectors must yield rank-1 Gram (VS=1.0), not I_n (VS=n).
+  1. BULGU-1 (Full Sybil cloning): identical vectors must yield rank-1 Gram (VS=1.0), not I_n (VS=n).
   2. BULGU-2 (Silent NaN/Inf): NaN/Inf matrices and vectors must raise ValueError.
   3. BULGU-3 (Empty/singleton/zero-trace): clean ValueError or valid singleton [[1.0]].
   4. BULGU-4 (bool-int leak & alpha_den<=0): reject bool/non-positive denominators.
+  5. BULGU-5 (Partial Sybil cloning): k clones + 1 distinct vector must keep VS_q <= distinct count (2.0).
+  6. BULGU-6 (Indefinite kernel matrix): negative eigenvalues must raise ValueError instead of silent clip.
+  7. BULGU-7 (Asymmetric kernel matrix): non-symmetric matrices must raise ValueError.
 """
 from __future__ import annotations
 
@@ -72,6 +75,33 @@ class TestVendiAstSplicerHardening(unittest.TestCase):
             splice_incumbent_with_ingredient(inc, "x + 1", -1, 2)
         out = splice_incumbent_with_ingredient(inc, "x + 1", 1, 2)
         self.assertIn("def h(x):", out)
+
+    def test_bulgu5_partial_sybil_clones_bounded_by_distinct_count(self) -> None:
+        k3, off3 = orthocore_projective_schur_gram(
+            [[1.0, 0.0], [1.0, 0.0], [1.0, 0.0], [2.0, 0.0]]
+        )
+        self.assertAlmostEqual(off3, 1.0, places=6)
+        m3 = compute_vendi_metrics(k3)
+        self.assertLessEqual(m3["vs05"], 2.0)
+        self.assertLessEqual(m3["vs10"], 2.0)
+        self.assertLessEqual(m3["vs20"], 2.0)
+        self.assertEqual(m3["trace_err_ubps"], 0)
+        k10, _ = orthocore_projective_schur_gram([[1.0, 0.0]] * 10 + [[2.0, 0.0]])
+        m10 = compute_vendi_metrics(k10)
+        self.assertLessEqual(m10["vs05"], 2.0)
+        self.assertLessEqual(m10["vs10"], m3["vs10"])
+
+    def test_bulgu6_indefinite_matrix_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            compute_vendi_metrics([[1.0, 2.0], [2.0, 1.0]])
+        with self.assertRaises(ValueError):
+            compute_vendi_metrics([[-1.0, 0.0], [0.0, 3.0]])
+
+    def test_bulgu7_asymmetric_matrix_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            compute_vendi_metrics([[1.0, 0.99], [0.0, 1.0]])
+        with self.assertRaises(ValueError):
+            jacobi_eigen_decomp([[1.0, 0.5], [-0.5, 1.0]])
 
     def test_non_sybil_diverse_vectors_preserve_high_vendi(self) -> None:
         vecs = [

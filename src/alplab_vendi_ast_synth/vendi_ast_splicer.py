@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """AlpLab v15.46 KONU-4-ONCU-ARGE-VITRIN: Vendi-Guided AST Incumbent-Splicer (VGAIS).
 
 Implements AST-clean Incumbent-as-Ingredient splicing, 2-hop WL structural signatures,
@@ -139,6 +140,10 @@ def jacobi_eigen_decomp(
         for val in row:
             if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
                 raise ValueError("Matrix entries must be finite non-bool numbers")
+    for i in range(n):
+        for j in range(i + 1, n):
+            if abs(float(mat[i][j]) - float(mat[j][i])) > 1e-9:
+                raise ValueError("Matrix must be symmetric")
     a = [row[:] for row in mat]
     v = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
     for _ in range(max_iter * n):
@@ -200,6 +205,25 @@ def orthocore_projective_schur_gram(
                 raise ValueError("Vector entries must be finite non-bool numbers")
     if n == 1:
         return [[1.0]], 0.0
+    # Partial-Sybil clone guard: deduplicate identical vectors so nullspace ridge
+    # whitening cannot inflate Vendi Score above the number of distinct vectors.
+    rep_map: Dict[Tuple[float, ...], int] = {}
+    unique_vecs: List[List[float]] = []
+    vec_to_rep: List[int] = []
+    for row in vecs:
+        key = tuple(round(float(x), 12) for x in row)
+        if key not in rep_map:
+            rep_map[key] = len(unique_vecs)
+            unique_vecs.append([float(x) for x in row])
+        vec_to_rep.append(rep_map[key])
+    m = len(unique_vecs)
+    if m == 1:
+        return [[1.0] * n for _ in range(n)], 1.0
+    if m < n:
+        k_unique, _ = orthocore_projective_schur_gram(unique_vecs, ridge=ridge)
+        k_lifted = [[k_unique[vec_to_rep[i]][vec_to_rep[j]] for j in range(n)] for i in range(n)]
+        max_off_lifted = max(abs(k_lifted[i][j]) for i in range(n) for j in range(n) if i != j)
+        return k_lifted, max_off_lifted
     means = [sum(vecs[i][j] for i in range(n)) / n for j in range(d)]
     centered = [[vecs[i][j] - means[j] for j in range(d)] for i in range(n)]
     normed = []
@@ -240,9 +264,12 @@ def compute_vendi_metrics(k_mat: List[List[float]]) -> Dict[str, Any]:
         for val in row:
             if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
                 raise ValueError("k_mat entries must be finite non-bool numbers")
+    raw_tr = sum(float(k_mat[i][i]) for i in range(n)) / n
     k_norm = [[k_mat[i][j] / n for j in range(n)] for i in range(n)]
     eigs, _ = jacobi_eigen_decomp(k_norm)
     tr = sum(eigs)
+    if tr - raw_tr > 1e-6:
+        raise ValueError("k_mat must be positive semidefinite (negative eigenvalue detected)")
     if not math.isfinite(tr) or tr <= 1e-12:
         raise ValueError("k_mat trace must be strictly positive")
     trace_err_ubps = int(round(abs(tr - 1.0) * 1_000_000))
