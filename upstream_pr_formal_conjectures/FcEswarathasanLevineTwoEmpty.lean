@@ -12,7 +12,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Push
-
+-- SPDX-License-Identifier: MIT
 /-!
 # External Formal Proof for `EswarathasanLevineConjecture.harmonicNumDivisibleSet_two_empty`
 

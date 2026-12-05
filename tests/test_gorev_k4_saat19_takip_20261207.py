@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Research
+# SPDX-License-Identifier: MIT
 """Unit tests for GOREV-K4-SAAT19-TAKIP-20261207 (Formal-Conjectures PR Audit, Zarankiewicz 15x20/16x20, Bach OT)."""
 from __future__ import annotations
 
@@ -38,10 +40,10 @@ class TestGorevK4Saat19Takip20261207(unittest.TestCase):
             "theorem harmonicNumDivisibleSet_two_empty : harmonicNumDivisibleSet 2 = \u2205 := by\n"
             "  sorry\n"
         )
-        ext_url = "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth/blob/feat/GOREV-K4-SAAT19-TAKIP-20261207/upstream_pr_formal_conjectures/FcEswarathasanLevineTwoEmpty.lean#L56"
+        ext_url = "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth/blob/f55b7aa941b8/upstream_pr_formal_conjectures/FcEswarathasanLevineTwoEmpty.lean#L56"
         patch = fc_audit.build_exact_patch_against_upstream_lines(sample_upstream, ext_url)
         patched = fc_audit.apply_single_hunk_patch(sample_upstream, patch)
-        self.assertIn('formal_proof using lean4 at', patched)
+        self.assertIn("formal_proof using lean4 at", patched)
         self.assertIn(ext_url, patched)
         self.assertIn("theorem harmonicNumDivisibleSet_two_empty : harmonicNumDivisibleSet 2 = \u2205 := by", patched)
 
@@ -87,11 +89,12 @@ class TestGorevK4Saat19Takip20261207(unittest.TestCase):
         self.assertTrue(cemd_prof["2.0"]["is_psd"])
         self.assertTrue(res["vendi_top64_profiles"]["L1"]["1.0"]["is_psd"])
 
-    def test_zero_dollar_sign_rule_across_deliverables(self) -> None:
+    def test_zero_dollar_and_spdx_headers_across_deliverables(self) -> None:
         rel_paths = [
             "tools/fc_is_gundem_02_pr_auditor.py",
             "tools/zarankiewicz_15x20_16x20_extender.py",
             "tools/bach_chorale_polyphonic_ot_vendi.py",
+            "tests/test_gorev_k4_saat19_takip_20261207.py",
             "upstream_pr_formal_conjectures/FcEswarathasanLevineTwoEmpty.lean",
             "upstream_pr_formal_conjectures/0001-feat-Wikipedia-EswarathasanLevineConjecture-link-formal-proof.patch",
             "upstream_pr_formal_conjectures/IS_GUNDEM_02_UPSTREAM_AUDIT_20261205.json",
@@ -104,6 +107,15 @@ class TestGorevK4Saat19Takip20261207(unittest.TestCase):
             with open(full, "r", encoding="utf-8") as f:
                 txt = f.read()
             self.assertNotIn(chr(36), txt, f"Forbidden chr(36) found in {rp}")
+            if rp.endswith((".py", ".lean")):
+                head15 = "\n".join(txt.splitlines()[:15])
+                self.assertIn("SPDX-License-Identifier: MIT", head15, f"Missing SPDX in {rp}")
+        lean_lines = open(
+            os.path.join(REPO_ROOT, "upstream_pr_formal_conjectures/FcEswarathasanLevineTwoEmpty.lean"),
+            "r",
+            encoding="utf-8",
+        ).read().splitlines()
+        self.assertTrue(lean_lines[55].startswith("theorem harmonicNumDivisibleSet_two_empty"))
 
 
 if __name__ == "__main__":

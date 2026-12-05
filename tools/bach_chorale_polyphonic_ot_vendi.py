@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Research
+# SPDX-License-Identifier: MIT
 """Polyphonic 4-Voice J.S. Bach Chorale Evaluation of PILOT-P3-OT-MUSIC Operators.
 
 Evaluates circular Wasserstein-1 (CEMD on Z_12) over 4-voice multiplicity distributions

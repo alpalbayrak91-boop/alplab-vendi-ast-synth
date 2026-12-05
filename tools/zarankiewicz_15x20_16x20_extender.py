@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Research
+# SPDX-License-Identifier: MIT
 """Zarankiewicz K_{3,3}-Free Frontier Extender for 15x20 and 16x20 0-1 Matrices.
 
 Extends verified z(14,20;3,3) >= 131 and z(16,19;3,3) >= 141 / 142 witnesses to
@@ -12,7 +14,6 @@ import hashlib
 import json
 from typing import Dict, List, Tuple
 
-# Dual-verified seeds (kr == 0 and kc == 0)
 SEED_14X20_W131: List[str] = [
     "00001011011001111000",
     "00110110000011110010",
@@ -30,7 +31,6 @@ SEED_14X20_W131: List[str] = [
     "11000110101010011010",
 ]
 
-# Verified 15x20 witness (w = 139, kr = 0, kc = 0)
 WITNESS_15X20_W139: List[str] = [
     "00001011011001111000",
     "00110110000011110010",
@@ -49,7 +49,6 @@ WITNESS_15X20_W139: List[str] = [
     "11110000001001101000",
 ]
 
-# Verified 16x20 witness (w = 146, kr = 0, kc = 0)
 WITNESS_16X20_W146: List[str] = [
     "11000110011011000011",
     "00001101111001011001",
@@ -207,7 +206,7 @@ def build_frontier_report() -> Dict[str, object]:
             "dims": [15, 20],
             "ones": w15,
             "kr": kr15,
-            "kc": kc16 if False else kc15,
+            "kc": kc15,
             "row_degrees": [r.count("1") for r in WITNESS_15X20_W139],
             "col_degrees": [r.count("1") for r in transpose_rows(WITNESS_15X20_W139)],
             "afrasyab_deletion_ub": del_ubs["z_15_20_ub"],

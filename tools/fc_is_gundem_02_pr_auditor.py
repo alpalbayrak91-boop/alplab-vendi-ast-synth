@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Research
+# SPDX-License-Identifier: MIT
 """Audit IS-GUNDEM-02 Formal-Conjectures closures against upstream PROOFS.md & CONTRIBUTING.md.
 
 Evaluates all 13 candidate theorems closed under IS-GUNDEM-02 against live
@@ -9,7 +11,6 @@ PR patch for the unique collision-free, unlinked target.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 from dataclasses import asdict, dataclass
 from typing import List, Optional
