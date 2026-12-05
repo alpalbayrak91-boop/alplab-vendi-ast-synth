@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT
 """Zero-dependency Alpha-Normalized Dead-Code-Pruned WL-AST Renyi-Vendi & IaI Splicer.
 
 KONU-4-ONCU-ARGE-VITRIN research module using only Python stdlib (ast, math, hashlib).
@@ -45,6 +44,8 @@ def _is_pure_expr(node):
 
 
 def _fold_const_binop(left_val, right_val, op):
+    if isinstance(left_val, bool) or isinstance(right_val, bool):
+        return None
     if isinstance(op, ast.Add):
         return left_val + right_val
     if isinstance(op, ast.Sub):

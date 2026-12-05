@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT
 """AlpLab v15.46 KONU-4-ONCU-ARGE-VITRIN: Vendi-Guided AST Incumbent-Splicer (VGAIS).
 
 Implements AST-clean Incumbent-as-Ingredient splicing, 2-hop WL structural signatures,
@@ -85,6 +84,12 @@ def splice_incumbent_with_ingredient(
     alpha_den: int,
 ) -> str:
     """Incumbent-as-Ingredient AST Splicer: convexly blends incumbent Return expr with donor AST."""
+    if isinstance(alpha_num, bool) or not isinstance(alpha_num, int):
+        raise ValueError("alpha_num must be a non-bool integer")
+    if isinstance(alpha_den, bool) or not isinstance(alpha_den, int) or alpha_den <= 0:
+        raise ValueError("alpha_den must be a positive non-bool integer")
+    if alpha_num < 0:
+        raise ValueError("alpha_num must be non-negative")
     inc_tree = ast.parse(incumbent_src)
     ing_tree = ast.parse(ingredient_expr_src, mode="eval")
     if not verify_ast_clean(inc_tree):
@@ -126,6 +131,14 @@ def jacobi_eigen_decomp(
 ) -> Tuple[List[float], List[List[float]]]:
     """Pure-Python symmetric Jacobi eigendecomposition (zero external dependencies)."""
     n = len(mat)
+    if n == 0:
+        raise ValueError("Matrix must be non-empty")
+    for row in mat:
+        if len(row) != n:
+            raise ValueError("Matrix must be square")
+        for val in row:
+            if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+                raise ValueError("Matrix entries must be finite non-bool numbers")
     a = [row[:] for row in mat]
     v = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
     for _ in range(max_iter * n):
@@ -174,13 +187,33 @@ def orthocore_projective_schur_gram(
     ridge: float = 0.12,
 ) -> Tuple[List[List[float]], float]:
     """OrthoCore + Projective-Schur spectral whitening (solves DEADEND-KONU4-TUR22 anisotropy)."""
+    if not vecs or not vecs[0]:
+        raise ValueError("vecs must be a non-empty list of non-empty vectors")
+    if isinstance(ridge, bool) or not isinstance(ridge, (int, float)) or not math.isfinite(ridge) or ridge <= 0.0:
+        raise ValueError("ridge must be a finite positive number")
     n, d = len(vecs), len(vecs[0])
+    for row in vecs:
+        if len(row) != d:
+            raise ValueError("All vectors must share identical dimension")
+        for val in row:
+            if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+                raise ValueError("Vector entries must be finite non-bool numbers")
+    if n == 1:
+        return [[1.0]], 0.0
     means = [sum(vecs[i][j] for i in range(n)) / n for j in range(d)]
     centered = [[vecs[i][j] - means[j] for j in range(d)] for i in range(n)]
     normed = []
+    nonzero_rows = 0
     for row in centered:
         nm = math.sqrt(sum(x * x for x in row))
-        normed.append([x / nm for x in row] if nm > 1e-12 else [0.0] * d)
+        if nm > 1e-12:
+            nonzero_rows += 1
+            normed.append([x / nm for x in row])
+        else:
+            normed.append([0.0] * d)
+    if nonzero_rows == 0:
+        # Sybil clone guard: all vectors are identical -> rank-1 all-ones Gram (Vendi = 1.0)
+        return [[1.0] * n for _ in range(n)], 1.0
     gram = [[sum(normed[i][k] * normed[j][k] for k in range(d)) for j in range(n)] for i in range(n)]
     eigs, eigvecs = jacobi_eigen_decomp(gram)
     gw = [[0.0] * n for _ in range(n)]
@@ -199,9 +232,19 @@ def orthocore_projective_schur_gram(
 def compute_vendi_metrics(k_mat: List[List[float]]) -> Dict[str, Any]:
     """Computes exact q-Vendi scores (q=0.5, 1.0, 2.0) and trace conservation error (ubps)."""
     n = len(k_mat)
+    if n == 0:
+        raise ValueError("k_mat must be non-empty")
+    for row in k_mat:
+        if len(row) != n:
+            raise ValueError("k_mat must be square")
+        for val in row:
+            if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+                raise ValueError("k_mat entries must be finite non-bool numbers")
     k_norm = [[k_mat[i][j] / n for j in range(n)] for i in range(n)]
     eigs, _ = jacobi_eigen_decomp(k_norm)
     tr = sum(eigs)
+    if not math.isfinite(tr) or tr <= 1e-12:
+        raise ValueError("k_mat trace must be strictly positive")
     trace_err_ubps = int(round(abs(tr - 1.0) * 1_000_000))
     p = [e / tr for e in eigs if e > 1e-12]
     vs2 = 1.0 / sum(x * x for x in p)
