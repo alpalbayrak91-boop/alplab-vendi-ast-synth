@@ -1,0 +1,81 @@
+{
+  "package_code": "GOREV-K4-SAAT19-TAKIP-20261207",
+  "false_positive_workspace_seeds_caught": [
+    {
+      "source_file": "zarankiewicz/z_14x20_16x19_c99_push_20261205.json",
+      "key": "14x20_w132",
+      "ones": 132,
+      "kr": 1,
+      "kc": 1,
+      "verdict": "REJECTED_CONTAINS_1_K33_VIOLATION"
+    },
+    {
+      "source_file": "zarankiewicz/z_14x20_16x19_c99_push_20261205.json",
+      "key": "16x19_w142",
+      "ones": 142,
+      "kr": 1,
+      "kc": 1,
+      "verdict": "REJECTED_CONTAINS_1_K33_VIOLATION"
+    }
+  ],
+  "verified_witness_15x20": {
+    "dims": [15, 20],
+    "ones": 139,
+    "kr": 0,
+    "kc": 0,
+    "sha256": "711f9d685bd03038b68b82947f68b214b547d9d36a6f4d8aa8746b5a2fc05277",
+    "derivation": "Exact branch-and-bound optimal 1-row extension (+8 ones across 91 active pair masks) from dual-verified 14x20 w=131 seed",
+    "delta_vs_saurabh_2026_14x20_126": 13,
+    "delta_vs_afrasyab_2026_15x18_132": 7,
+    "afrasyab_2026_deletion_upper_bound": 146,
+    "roman_1975_upper_bound": 150,
+    "rows": [
+      "00001011011001111000",
+      "00110110000011110010",
+      "01010001000110111100",
+      "10010000010001011111",
+      "01011100011011000100",
+      "10100001001111010101",
+      "01101010000101001110",
+      "01111011110000010001",
+      "10011010101100100011",
+      "01000101110101100011",
+      "10101100110010101100",
+      "00110101011100001010",
+      "01100000011000110110",
+      "11000110101010011010",
+      "11110000001001101000"
+    ]
+  },
+  "verified_witness_16x20": {
+    "dims": [16, 20],
+    "ones": 146,
+    "kr": 0,
+    "kc": 0,
+    "sha256": "ce70ff4a47ffe565b3fbdc5c6529644612b743feeb0156289af7eea446e3d249",
+    "derivation": "Coordinate exact row/col LNS from 16x19(w=141)+4=145 -> 146 and exact 1-col BnB from veira 16x19(w=142)+4=146",
+    "delta_vs_bhan_nobili_langer_2026_16x19_132": 14,
+    "delta_vs_saurabh_2026_16x19_136": 10,
+    "delta_vs_16x18_137": 9,
+    "afrasyab_2026_deletion_upper_bound": 154,
+    "roman_1975_upper_bound": 160,
+    "rows": [
+      "11000110011011000011",
+      "00001101111001011001",
+      "01011110100010110000",
+      "10001011110000100111",
+      "00100000111110110010",
+      "00101101000111101010",
+      "11101000101010001100",
+      "00001011001110010100",
+      "10111110001100000000",
+      "01110011011000101000",
+      "01010101101100000110",
+      "01111000010001010110",
+      "10110101000010010101",
+      "00010010110111001100",
+      "11000100010100111100",
+      "11100011100101010000"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "package_code": "GOREV-K4-SAAT19-TAKIP-20261207",
+  "upstream_repo": "google-deepmind/formal-conjectures",
+  "upstream_main_commit": "5df6107b116f0228108cccd7ef0a8158c8aa7234",
+  "proofs_md_blob_sha": "cb3bc6f5b19e426505d9d04462a6e3c216ae830d",
+  "contributing_md_blob_sha": "13b0e658a77511f367b74fe1a411550aa92774d0",
+  "inline_proof_max_lines": 50,
+  "total_candidates_audited": 13,
+  "already_proved_on_main": [
+    "Borsuk.borsuk_conjecture.zero"
+  ],
+  "already_linked_via_formal_proof_on_main": [
+    {
+      "declaration": "Borsuk.borsuk_conjecture.one",
+      "existing_link": "https://github.com/mo271/formal-conjectures/blob/07a6d25f07ba0e16a916be14e9830c36cfcb9777/FormalConjectures/Wikipedia/BorsukConjecture.lean#L126"
+    }
+  ],
+  "open_pr_collisions": {
+    "Erdos311.delta_ge_inv_lcm": [6855, 8411, 8909],
+    "Arxiv.2602.05192.finiteAdditiveConvolution_degree": [8904],
+    "OeisA326097.a_0_to_a_4": [8861],
+    "Erdos954.erdos_954.variants.lower": [8324, 8909],
+    "Erdos770.Nat.Prime.h_eq_add_one": [8412, 8559, 8909],
+    "Erdos358.f_id": [8442],
+    "OeisA193279.a_eq_self_of_perfect_of_even": [8333],
+    "ProthPrime.proth_primality_criterion": [8249],
+    "MaximalPrimeGap.infinite_maximalPrimeGapIndex": [8250],
+    "Erdos780.erdos_780.variants.sharp": [8618]
+  },
+  "eligible_single_file_pr_target": {
+    "declaration": "EswarathasanLevineConjecture.harmonicNumDivisibleSet_two_empty",
+    "upstream_file": "FormalConjectures/Wikipedia/EswarathasanLevineConjecture.lean",
+    "upstream_blob_sha": "9f2d9f7306e88de200a127f58b221b63a8182a8d",
+    "category": "textbook",
+    "open_prs": [],
+    "mechanism": "PROOFS.md external formal_proof using lean4 attribute (112-line proof exceeds 25-50 line inline limit; textbook category requires no Palomar entry)"
+  },
+  "account_pr_discipline_gate": {
+    "github_account": "alpalbayrak91-boop",
+    "open_prs_on_formal_conjectures": 12,
+    "max_allowed_open_prs_per_repo": 1,
+    "status": "PATCH_VERIFIED_AND_STAGED_HOLD_UPSTREAM_SUBMISSION_UNTIL_OPEN_PRS_DRAIN"
+  }
+}
