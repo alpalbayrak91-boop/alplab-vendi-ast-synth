@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for Palomar v0.4 Schema-Policy Drift Verifier and Lean 4 Import Pruner (v8.2)."""
 
 from __future__ import annotations

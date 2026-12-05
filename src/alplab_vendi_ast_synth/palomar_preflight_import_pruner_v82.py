@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Palomar v0.4 Schema-Policy Drift Verifier and Lean 4 Tactic-Cone Import Pruner (v8.2).
 
 Bridges the gap between permissive mathlib-initiative formalization.yaml v0.4
