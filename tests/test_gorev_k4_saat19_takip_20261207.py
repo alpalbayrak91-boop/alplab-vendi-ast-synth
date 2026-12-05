@@ -110,11 +110,9 @@ class TestGorevK4Saat19Takip20261207(unittest.TestCase):
             if rp.endswith((".py", ".lean")):
                 head15 = "\n".join(txt.splitlines()[:15])
                 self.assertIn("SPDX-License-Identifier: MIT", head15, f"Missing SPDX in {rp}")
-        lean_lines = open(
-            os.path.join(REPO_ROOT, "upstream_pr_formal_conjectures/FcEswarathasanLevineTwoEmpty.lean"),
-            "r",
-            encoding="utf-8",
-        ).read().splitlines()
+        lean_full = os.path.join(REPO_ROOT, "upstream_pr_formal_conjectures/FcEswarathasanLevineTwoEmpty.lean")
+        with open(lean_full, "r", encoding="utf-8") as fh:
+            lean_lines = fh.read().splitlines()
         self.assertTrue(lean_lines[55].startswith("theorem harmonicNumDivisibleSet_two_empty"))
 
 
