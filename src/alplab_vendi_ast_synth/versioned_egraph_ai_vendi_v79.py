@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Versioned E-Graph Abstract Interpretation + Vendi Diversity AST-Operator (v7.9.0).
 
 Synthesizes:

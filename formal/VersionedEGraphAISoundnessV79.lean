@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
 VersionedEGraphAISoundnessV79.lean
 

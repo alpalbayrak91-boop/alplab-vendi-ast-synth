@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit tests for Versioned E-Graph Abstract Interpretation + Vendi AST-Operator v7.9.0."""
 
 from __future__ import annotations
