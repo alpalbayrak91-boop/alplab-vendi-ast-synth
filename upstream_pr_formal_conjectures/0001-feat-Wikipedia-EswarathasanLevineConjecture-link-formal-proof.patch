@@ -1,0 +1,12 @@
+diff --git a/FormalConjectures/Wikipedia/EswarathasanLevineConjecture.lean b/FormalConjectures/Wikipedia/EswarathasanLevineConjecture.lean
+index 9f2d9f7306..e4c81b92a1 100644
+--- a/FormalConjectures/Wikipedia/EswarathasanLevineConjecture.lean
++++ b/FormalConjectures/Wikipedia/EswarathasanLevineConjecture.lean
+@@ -76,4 +76,6 @@
+-@[category textbook, AMS 11]
++@[category textbook, AMS 11,
++  formal_proof using lean4 at
++    "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth/blob/feat/GOREV-K4-SAAT19-TAKIP-20261207/upstream_pr_formal_conjectures/FcEswarathasanLevineTwoEmpty.lean#L56"]
+ theorem harmonicNumDivisibleSet_two_empty : harmonicNumDivisibleSet 2 = ∅ := by
+   sorry
+ 

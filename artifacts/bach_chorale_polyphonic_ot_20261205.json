@@ -1,0 +1,80 @@
+{
+  "package_code": "GOREV-K4-SAAT19-TAKIP-20261207",
+  "corpus": "craigsapp/bach-370-chorales (chor001..chor012, 4-voice SATB Humdrum **kern)",
+  "chorale_count": 12,
+  "git_blob_sha_verified_count": 12,
+  "total_4voice_salami_slices": 999,
+  "within_phrase_transitions": 919,
+  "harmonic_multiset_transitions": 906,
+  "cadential_transitions": 80,
+  "interior_transitions": 826,
+  "unique_4voice_pc_distributions": 241,
+  "birkhoff_4x_cemd_eq_dt4_max_abs_err": 0.0,
+  "exact_kantorovich_satb_optimality_hits": 679,
+  "exact_kantorovich_satb_optimality_rate": 0.749448,
+  "unweighted_set_distortion": {
+    "cardinality_change_count": 514,
+    "cardinality_change_mean_semitone_err": 1.0577,
+    "same_cardinality_count": 392,
+    "same_cardinality_mean_semitone_err": 1.4328
+  },
+  "pearson_vs_d_T4_min": {
+    "CEMD_multiset": 1.0,
+    "L2": 0.847133,
+    "L1": 0.83815,
+    "Cosine": 0.803498,
+    "JSD": 0.794868,
+    "Tonnetz_2D_Exact": 0.738704,
+    "Tonnetz_2D_Sinkhorn": 0.733883,
+    "CEMD_set_unweighted": 0.646525,
+    "Linear_W1_cutB_C": 0.591665
+  },
+  "pearson_vs_d_SATB_mod12": {
+    "CEMD_multiset": 0.717988,
+    "L2": 0.659401,
+    "L1": 0.642161,
+    "Cosine": 0.629433,
+    "JSD": 0.618005,
+    "Tonnetz_2D_Sinkhorn": 0.604293,
+    "CEMD_set_unweighted": 0.461879,
+    "Linear_W1_cutB_C": 0.459667
+  },
+  "pearson_vs_d_SATB_real_midi": {
+    "CEMD_multiset": 0.601198,
+    "L2": 0.547918,
+    "L1": 0.537385,
+    "Cosine": 0.516459,
+    "JSD": 0.513899,
+    "Tonnetz_2D_Sinkhorn": 0.500569,
+    "Linear_W1_cutB_C": 0.387135,
+    "CEMD_set_unweighted": 0.378752
+  },
+  "counterpoint_cadential_signature": {
+    "cadential_excess_mean_semitones": 3.5,
+    "interior_excess_mean_semitones": 0.9056,
+    "cadential_to_interior_excess_ratio": 3.8648,
+    "tonnetz_over_cemd_cadential": 1.1693,
+    "tonnetz_over_cemd_interior": 1.3074
+  },
+  "schoenberg_critical_gamma_c_cemd_top64": 1.3795,
+  "vendi_top64_profiles": {
+    "CEMD": {
+      "0.5": {"lambda_min": -0.273455, "is_psd": false, "VS_1": 8.4589, "VS_2": 3.3974},
+      "1.0": {"lambda_min": -0.14663, "is_psd": false, "VS_1": 18.5296, "VS_2": 8.2058},
+      "2.0": {"lambda_min": 0.088488, "is_psd": true, "VS_1": 38.5463, "VS_2": 24.6513},
+      "4.0": {"lambda_min": 0.323707, "is_psd": true, "VS_1": 56.2847, "VS_2": 49.8026}
+    },
+    "Tonnetz": {
+      "0.5": {"lambda_min": -0.152285, "is_psd": false, "VS_1": 7.5917, "VS_2": 3.0793},
+      "1.0": {"lambda_min": -0.104075, "is_psd": false, "VS_1": 17.2452, "VS_2": 7.27},
+      "2.0": {"lambda_min": 0.073034, "is_psd": true, "VS_1": 36.7819, "VS_2": 22.0607},
+      "4.0": {"lambda_min": 0.308703, "is_psd": true, "VS_1": 56.0121, "VS_2": 48.983}
+    },
+    "L1": {
+      "0.5": {"lambda_min": 0.016955, "is_psd": true, "VS_1": 9.4626, "VS_2": 3.5897},
+      "1.0": {"lambda_min": 0.074867, "is_psd": true, "VS_1": 22.7949, "VS_2": 9.608},
+      "2.0": {"lambda_min": 0.26709, "is_psd": true, "VS_1": 45.1723, "VS_2": 30.2764},
+      "4.0": {"lambda_min": 0.648089, "is_psd": true, "VS_1": 60.9872, "VS_2": 57.6381}
+    }
+  }
+}
