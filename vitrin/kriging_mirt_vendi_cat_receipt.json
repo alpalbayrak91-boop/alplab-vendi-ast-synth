@@ -1,0 +1,90 @@
+{
+  "paket_kodu": "KOTA-K4-fsporkulub-202612051905",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "operator_id": "OP-K4-KRIGING-MIRT-SCHUR-VENDI-GATE-20261205",
+  "dayanak_bulgular": [
+    "BLG-F42F0BD4",
+    "BLG-635E1243",
+    "BLG-G49FC707",
+    "BLG-E98AE7DA"
+  ],
+  "openalex_method_transfer_origin": {
+    "pair_code": "YT-F9-01",
+    "method": "Kriging (https://openalex.org/C81692654, 44417 works)",
+    "source_domain": "Geostatistics (https://openalex.org/C125572338, 7373 intersection works)",
+    "target_domain": "Psychometrics (https://openalex.org/C171606756, 3 intersection works)",
+    "field_normalized_density_ratio": 49918.11
+  },
+  "ast_contract": {
+    "entrypoint": "kriging_mirt_vendi_gate_bps",
+    "co_names": [],
+    "ast_calls": [],
+    "ast_tries": [],
+    "chr36_count": 0,
+    "module_sha256": "240cb9a74b2d704228a1aeb476a76a88101b09e09cb4e2f19e07e628a63a687a",
+    "test_sha256": "e9af14aa0b8ea9ee682024e86f428b1887341427fc1fa264780774cb1ad1364d",
+    "lean4_soundness_sha256": "9968c6a7009058f02fdfaeb5955e6a48aa5084f285577d8f9cb3decb9fa0d5ad",
+    "lean4_theorems_proved_universal": 12,
+    "lean4_zero_sorry_ax": true,
+    "lean4_uses_decide": false
+  },
+  "paired_crn_benchmark_120x96": {
+    "n_examinees": 120,
+    "test_len": 12,
+    "n_items": 96,
+    "bank_min_eig": 0.04000031,
+    "policies": {
+      "RandomCAT": {
+        "rmse": 0.71541,
+        "vs1": 7.40448,
+        "vs2": 5.957101,
+        "max_exposure": 0.333333
+      },
+      "GreedyFisherDOpt": {
+        "rmse": 0.658762,
+        "vs1": 6.76129,
+        "vs2": 5.425956,
+        "max_exposure": 1.0
+      },
+      "AlphaStratifiedCAT": {
+        "rmse": 0.611424,
+        "vs1": 7.585389,
+        "vs2": 6.106557,
+        "max_exposure": 1.0
+      },
+      "SingleExamineeBernoulliLOOKriging": {
+        "rmse": 0.681762,
+        "vs1": 11.294989,
+        "vs2": 10.568304,
+        "max_exposure": 1.0
+      },
+      "KrigingSchurVendiCAT": {
+        "rmse": 0.603361,
+        "vs1": 10.802143,
+        "vs2": 9.752161,
+        "max_exposure": 0.35
+      }
+    },
+    "gate_inputs": {
+      "vs1_milli": 10802,
+      "vs2_milli": 9752,
+      "rmse_gain_bps": 841,
+      "min_eig_micro": 40000,
+      "max_exposure_bps": 3500
+    },
+    "gate_score_bps": 69332
+  },
+  "paired_crn_benchmark_24x48_ci": {
+    "n_examinees": 24,
+    "test_len": 12,
+    "n_items": 48,
+    "gate_score_bps": 70807,
+    "policies": {
+      "RandomCAT": {"rmse": 0.704204, "vs1": 5.929759, "vs2": 4.328769, "max_exposure": 0.416667},
+      "GreedyFisherDOpt": {"rmse": 0.688949, "vs1": 6.158853, "vs2": 4.730782, "max_exposure": 1.0},
+      "AlphaStratifiedCAT": {"rmse": 0.681041, "vs1": 4.851233, "vs2": 3.313398, "max_exposure": 1.0},
+      "SingleExamineeBernoulliLOOKriging": {"rmse": 0.570059, "vs2": 10.324844, "vs1": 11.150407, "max_exposure": 1.0},
+      "KrigingSchurVendiCAT": {"rmse": 0.547753, "vs1": 8.461929, "vs2": 7.325749, "max_exposure": 0.333333}
+    }
+  }
+}
