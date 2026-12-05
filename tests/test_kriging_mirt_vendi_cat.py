@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Unit test suite for Kriging-MIRT Vendi CAT Operator & Zero-Call Pure-AST Gate.
 
 Zero literal ASCII 36 characters (chr(36) == 0).

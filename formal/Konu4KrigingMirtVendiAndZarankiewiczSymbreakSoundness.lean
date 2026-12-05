@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
 Konu4KrigingMirtVendiAndZarankiewiczSymbreakSoundness.lean
 Hesap: fsporkulubu9@gmail.com | Paket: KOTA-K4-fsporkulub-202612051905 | Konu: KONU-4-ONCU-ARGE-VITRIN

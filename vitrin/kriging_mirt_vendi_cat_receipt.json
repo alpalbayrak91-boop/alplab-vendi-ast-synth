@@ -21,9 +21,9 @@
     "ast_calls": [],
     "ast_tries": [],
     "chr36_count": 0,
-    "module_sha256": "240cb9a74b2d704228a1aeb476a76a88101b09e09cb4e2f19e07e628a63a687a",
-    "test_sha256": "e9af14aa0b8ea9ee682024e86f428b1887341427fc1fa264780774cb1ad1364d",
-    "lean4_soundness_sha256": "9968c6a7009058f02fdfaeb5955e6a48aa5084f285577d8f9cb3decb9fa0d5ad",
+    "module_sha256": "af462969f893f227cf44ad16a97b77645305a99fe5d4930e67891face0ae7141",
+    "test_sha256": "48f23a7e328f5e832adf1172f3a36f4d66ba43e0a9400e2251812d1b6d612c3c",
+    "lean4_soundness_sha256": "c0dafbf6a0765026066c9017e30422ae6e45315c73c02314d8559d3c706beca4",
     "lean4_theorems_proved_universal": 12,
     "lean4_zero_sorry_ax": true,
     "lean4_uses_decide": false
@@ -80,11 +80,36 @@
     "n_items": 48,
     "gate_score_bps": 70807,
     "policies": {
-      "RandomCAT": {"rmse": 0.704204, "vs1": 5.929759, "vs2": 4.328769, "max_exposure": 0.416667},
-      "GreedyFisherDOpt": {"rmse": 0.688949, "vs1": 6.158853, "vs2": 4.730782, "max_exposure": 1.0},
-      "AlphaStratifiedCAT": {"rmse": 0.681041, "vs1": 4.851233, "vs2": 3.313398, "max_exposure": 1.0},
-      "SingleExamineeBernoulliLOOKriging": {"rmse": 0.570059, "vs2": 10.324844, "vs1": 11.150407, "max_exposure": 1.0},
-      "KrigingSchurVendiCAT": {"rmse": 0.547753, "vs1": 8.461929, "vs2": 7.325749, "max_exposure": 0.333333}
+      "RandomCAT": {
+        "rmse": 0.704204,
+        "vs1": 5.929759,
+        "vs2": 4.328769,
+        "max_exposure": 0.416667
+      },
+      "GreedyFisherDOpt": {
+        "rmse": 0.688949,
+        "vs1": 6.158853,
+        "vs2": 4.730782,
+        "max_exposure": 1.0
+      },
+      "AlphaStratifiedCAT": {
+        "rmse": 0.681041,
+        "vs1": 4.851233,
+        "vs2": 3.313398,
+        "max_exposure": 1.0
+      },
+      "SingleExamineeBernoulliLOOKriging": {
+        "rmse": 0.570059,
+        "vs2": 10.324844,
+        "vs1": 11.150407,
+        "max_exposure": 1.0
+      },
+      "KrigingSchurVendiCAT": {
+        "rmse": 0.547753,
+        "vs1": 8.461929,
+        "vs2": 7.325749,
+        "max_exposure": 0.333333
+      }
     }
   }
 }

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Kriging-MIRT Vendi-Regularized Computerized Adaptive Testing (CAT) Operator & Pure-AST Gate.
 
 Bridges OpenAlex Method-Transfer pair YT-F9-01 (Kriging C81692654: Geostatistics C125572338 ->
