@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Zero-dependency Alpha-Normalized Dead-Code-Pruned WL-AST Renyi-Vendi & IaI Splicer.
 
 KONU-4-ONCU-ARGE-VITRIN research module using only Python stdlib (ast, math, hashlib).

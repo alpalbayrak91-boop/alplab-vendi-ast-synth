@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """AlpLab v15.46 KONU-4-ONCU-ARGE-VITRIN: Vendi-Guided AST Incumbent-Splicer (VGAIS).
 
 Implements AST-clean Incumbent-as-Ingredient splicing, 2-hop WL structural signatures,

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-!
 # Semantic-Axis Vendi AST-Operator v8.1 — Pure-Init Lean 4.36.0 Biçimsel Sağlamlık Kanıtı
 
