@@ -27,8 +27,8 @@
       "Erdos141.erdos_141.variants.first_cases"
     ]
   },
-  "kapi_lean_bytes": 100369,
-  "kapi_lean_sha256": "79cf7b4f909666a92b501088bcb5f7a9f36e098b5c14838620dbc406fc09ae75",
+  "kapi_lean_bytes": 100398,
+  "kapi_lean_sha256": "9697a4ce2e7c14dabc269aa8e6703dec5ca6a765eaa98c9581c8aaa3f5174bb8",
   "upstream_pr_lean_bytes": 3863,
   "upstream_pr_lean_sha256": "b25f42610da04a3fb1f870a1c3972cb0c78f3c8cccd2fee13d463332dd02c5d3",
   "lean_kapisi_live_verdict": {

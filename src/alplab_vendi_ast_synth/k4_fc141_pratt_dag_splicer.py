@@ -731,6 +731,7 @@ def render_lean_kapisi_candidate(
 ) -> str:
     core = _build_private_proof_core(dag_nodes, topo_primes, gap_rows)
     header = """/-
+SPDX-License-Identifier: MIT
 Copyright 2026 Alp Albayrak (ORCID: 0009-0008-9737-4477)
 
 What this file proves:

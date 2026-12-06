@@ -1,4 +1,5 @@
 /-
+SPDX-License-Identifier: MIT
 Copyright 2026 Alp Albayrak (ORCID: 0009-0008-9737-4477)
 
 What this file proves:
