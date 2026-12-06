@@ -1,0 +1,338 @@
+{
+  "artifacts": {
+    "formal/Konu4Zarankiewicz14x20Deg10GapGateSoundness.lean": {
+      "bytes": 7799,
+      "chr36_bytes": 0,
+      "decide_count": 0,
+      "sha256": "96be22529044694c92034acac5efb6c2ded1d3b0eaab5d0398f8c92d7c8ebfbe",
+      "theorems_count": 12,
+      "unproven_obligations": 0
+    },
+    "src/alplab_vendi_ast_synth/zarankiewicz_deg10gap_vendi_gate.py": {
+      "bytes": 36154,
+      "chr36_bytes": 0,
+      "sha256": "d944220c5dafe3cdc0e819eb6cd6d00dd42427a9904c35542bcb9da0a0411c2e"
+    },
+    "tests/test_zarankiewicz_deg10gap_vendi_gate.py": {
+      "bytes": 6963,
+      "chr36_bytes": 0,
+      "sha256": "abe617528b015d2991c6cd4bfd345369b73744e6108c30c1375c09f2340fe90e"
+    }
+  },
+  "author": "Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477",
+  "cost_usd": 0.0,
+  "cross_findings_built_upon": [
+    "BLG-F42F0BD4",
+    "BLG-80FD7C4F",
+    "BLG-635E1243",
+    "BLG-G49FC707"
+  ],
+  "kissat_drat_lrat_prime_aut_certificates": {
+    "all_19_classes_p_ge_7_infeasible": true,
+    "kissat_lrat_verified_samples": [
+      {
+        "class": [
+          7,
+          2,
+          2
+        ],
+        "drat_trim_rc": 0,
+        "orbit_vars": 40,
+        "runtime_s": 0.341,
+        "verdict": "UNSAT_LRAT"
+      },
+      {
+        "class": [
+          7,
+          2,
+          1
+        ],
+        "drat_trim_rc": 0,
+        "orbit_vars": 40,
+        "runtime_s": 0.167,
+        "verdict": "UNSAT_LRAT"
+      },
+      {
+        "class": [
+          7,
+          1,
+          2
+        ],
+        "drat_trim_rc": 0,
+        "orbit_vars": 76,
+        "runtime_s": 1.741,
+        "verdict": "UNSAT_LRAT"
+      },
+      {
+        "class": [
+          5,
+          2,
+          2
+        ],
+        "drat_trim_rc": 0,
+        "orbit_vars": 88,
+        "runtime_s": 0.848,
+        "verdict": "UNSAT_LRAT"
+      },
+      {
+        "class": [
+          5,
+          1,
+          0
+        ],
+        "drat_trim_rc": 0,
+        "orbit_vars": 0,
+        "runtime_s": 0.0,
+        "verdict": "ANALYTIC_UNSAT"
+      },
+      {
+        "class": [
+          5,
+          0,
+          1
+        ],
+        "drat_trim_rc": 0,
+        "orbit_vars": 0,
+        "runtime_s": 0.0,
+        "verdict": "ANALYTIC_UNSAT"
+      }
+    ]
+  },
+  "package_code": "SAAT-fsporkulubu9-202612060050",
+  "topic_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "verification_summary": {
+    "ast_contract": {
+      "ast_asserts": 0,
+      "ast_calls": 0,
+      "ast_tries": 0,
+      "chr36_bytes": 0,
+      "co_names": []
+    },
+    "farkas_38_certificates": {
+      "certs_10_9_5_verified": 27,
+      "certs_9_9_9_verified": 11,
+      "d3_le_6_analytic_ub": 127,
+      "max_10_9_5_exact_ub": "41221/314",
+      "max_10_9_5_floor_ub": 131,
+      "max_9_9_9_exact_ub": "523/4",
+      "max_9_9_9_floor_ub": 130,
+      "unconditional_law_w_ge_132": "2 * n_10 + n_9 <= 2 and d_max <= 10"
+    },
+    "funnel_w132_to_w136": {
+      "132": {
+        "del_chain_after": 528,
+        "del_chain_before": 1132,
+        "del_chain_gain_bps": 5335,
+        "uncond_after": 2448,
+        "uncond_before": 4117
+      },
+      "133": {
+        "del_chain_after": 301,
+        "del_chain_before": 599,
+        "del_chain_gain_bps": 4974,
+        "uncond_after": 1630,
+        "uncond_before": 2547
+      },
+      "134": {
+        "del_chain_after": 109,
+        "del_chain_before": 204,
+        "del_chain_gain_bps": 4656,
+        "uncond_after": 1030,
+        "uncond_before": 1493
+      },
+      "135": {
+        "del_chain_after": 55,
+        "del_chain_before": 99,
+        "del_chain_gain_bps": 4444,
+        "uncond_after": 609,
+        "uncond_before": 814
+      },
+      "136": {
+        "del_chain_after": 29,
+        "del_chain_before": 45,
+        "del_chain_gain_bps": 3555,
+        "uncond_after": 329,
+        "uncond_before": 401
+      }
+    },
+    "gate_scores": {
+      "certified_cohort_bps": 66834,
+      "naive_top_slack_bps": 0,
+      "w137_fisher_17gt14_bps": 0
+    },
+    "vendi_cohort_benchmark": {
+      "cohort_k": 8,
+      "naive_min_eig": 0.000410837,
+      "naive_top_slack_vs1": 2.219337,
+      "naive_top_slack_vs2": 1.717989,
+      "vendi_min_eig": 0.846051352,
+      "vendi_selected_indices": [
+        0,
+        379,
+        364,
+        515,
+        111,
+        79,
+        112,
+        319
+      ],
+      "vendi_selected_profiles": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          5,
+          5,
+          1,
+          7,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          5,
+          1,
+          9,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          9,
+          5,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          6,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          7,
+          5,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          6,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          6,
+          5,
+          3,
+          2,
+          0
+        ]
+      ],
+      "vendi_vs1": 7.964717,
+      "vendi_vs2": 7.929468
+    },
+    "w137_fisher_gram_elimination": {
+      "ambient_row_dim": 14,
+      "eliminated_profile": {
+        "6": 3,
+        "7": 17
+      },
+      "fisher_rank_contradiction": true,
+      "gram_det_exact": 3056317191,
+      "gram_size": 17,
+      "remaining_w137_profiles_count": 2,
+      "subseed_repairing_eliminations": [
+        {
+          "overlap_c1_c3": 3,
+          "overlap_c2_c3": 3,
+          "subseed": [
+            4,
+            0,
+            3,
+            3,
+            1
+          ],
+          "triggered_2col_bound": "79168/589 < 137"
+        },
+        {
+          "overlap_c1_c3": 3,
+          "overlap_c2_c3": 3,
+          "subseed": [
+            4,
+            2,
+            1,
+            1,
+            3
+          ],
+          "triggered_2col_bound": "79168/589 < 137"
+        },
+        {
+          "overlap_c1_c3": 4,
+          "overlap_c2_c3": 3,
+          "subseed": [
+            4,
+            2,
+            2,
+            1,
+            2
+          ],
+          "triggered_2col_bound": "79168/589 < 137"
+        }
+      ]
+    }
+  }
+}
