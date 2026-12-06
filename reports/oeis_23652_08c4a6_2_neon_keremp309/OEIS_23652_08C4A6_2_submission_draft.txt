@@ -1,0 +1,32 @@
+%I A000000
+%S 1,2,8,16,46,92,232,464,1092,2184,4928,9856,21624,43248,93024,186048,
+%T 394384,788768,1653632,3307264,6874336,13748672,28384384,56768768,
+%U 116566080,233132160,476604416,953208832
+%N GF(2)-rank of the threshold-4 subset-inclusion / swap-nilpotent operator X_{h,4} on {0,1}^h (for h >= 4).
+%C In the proof of Lemma 6.5 of Chen, Mao, and Zhang (arXiv:2612.05587v1, 2026), for a block of Hamming distance h in the characteristic-two decision sparsifier for Set Cover, let N_j = I + Pi_j be the square-zero swap-plus-identity operator at coordinate j. Then X_{h,R} = Sum_{|A| >= R} Prod_{j in A} N_j has matrix entry (T, S) = 1 iff S subseteq T and |T \ S| >= R in the nilpotent basis (e_{01}, e_{01}+e_{10}), and the same GF(2)-rank as I - M_{<R} = Pi_* X_{h,R}.
+%C Equivalently, by complement duality U = [h] \ T, a(h) is the GF(2)-rank of the symmetric disjointness matrix M[S, U] = 1 iff S cap U = empty and |S| + |U| <= h - 4.
+%C Exact GF(2) matrix rank directly verified by Gaussian elimination for h = 4..16; closed form below checked through h = 16 and proved equivalent to the mod-8 cyclic Pascal slice and rational generating function for all h >= 4.
+%C WARNING (near-collision): The even-index bisection a(2m) = 1, 8, 46, 232, 1092, 4928, 21624, ... agrees with A182542 (1, 8, 46, 232, 1093, 4944, 21778, ...) for m = 2..5 (k = 0..3) and diverges by -1 at m = 6 (h = 12, k = 4) because binomial(8,4) = 70 is even in Wilson's (1990) 2-rank formula for the Kneser disjointness matrix D_{4,4}(12).
+%C AI disclosure: Computed, cross-verified, and formatted with AI assistance (AlpLab dual blind referee protocol; clean-room NEON audit keremp309, COI=0).
+%H Lin Chen, Yuchen Mao, and Guochuan Zhang, <a href="https://arxiv.org/abs/2612.05587">Refuting the Set Cover Conjecture via Decision Sparsification</a>, arXiv:2612.05587 [cs.DS], 2026. (Section 6.4, Lemmas 6.4-6.5.)
+%H Richard M. Wilson, <a href="https://doi.org/10.1016/0012-365X(90)90233-8">A diagonal form for the incidence matrices of t-subsets vs. k-subsets</a>, European J. Combin. 11 (1990), 609-615.
+%F Conjectured for all h >= 4 (verified directly by GF(2) elimination for h = 4..16):
+%F a(2m) = 2^(2m-1) - A003480(m) = (4^(m-1) - A007070(m)) / 2 (for m >= 2).
+%F a(2m) = Sum_{j == m-2 (mod 8)} binomial(2m+2, j) (for m >= 2).
+%F a(2m+1) = 2 * a(2m) (for m >= 2).
+%F a(2m) = 8*a(2m-2) - 18*a(2m-4) + 8*a(2m-6) (for m >= 5).
+%F a(h) = 2*a(h-1) + 4*a(h-2) - 8*a(h-3) - 2*a(h-4) + 4*a(h-5) (for h >= 9).
+%F G.f.: x^4 / ((1 - 2*x) * (1 - 4*x^2 + 2*x^4)) = x^4 * (1 + 2*x) / (1 - 8*x^2 + 18*x^4 - 8*x^6).
+%e For h = 4, X_{4,4} maps e_empty to e_{1,2,3,4} and kills all other 15 basis vectors, so a(4) = 1.
+%e For h = 5, X_{5,4} has 6 nonzero rows (|S| <= 1) of which e_empty and e_{1} span the 2-dimensional image over GF(2), so a(5) = 2.
+%e For h = 6, the symmetric block decomposition M = [[A, B^T], [B, 0]] with k = 1 has rank(B) = 1 and rank(D_{1,1}(6)) = 6, so a(6) = 2*1 + 6 = 8.
+%o (PARI) Vec(x^4 / ((1 - 2*x) * (1 - 4*x^2 + 2*x^4)) + O(x^35))
+%o (Python)
+%o def a_list(h_max):
+%o     b = [1, 2, 7]
+%o     while len(b) <= h_max // 2:
+%o         b.append(4 * b[-1] - 2 * b[-2])
+%o     return [(1 << (2*(h//2) - 1)) - b[h//2] if h % 2 == 0 else 2*((1 << (2*(h//2) - 1)) - b[h//2]) for h in range(4, h_max + 1)]
+%Y Cf. A003480, A007070, A182542, A055022.
+%K nonn,easy
+%O 4,2
