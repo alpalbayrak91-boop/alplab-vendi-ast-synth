@@ -1,0 +1,53 @@
+{
+  "stats": {
+    "incumbent_tree_nodes": 1135,
+    "incumbent_wf_small_leaves": 847,
+    "dag_unique_odd_primes": 388,
+    "dag_total_primes_with_two": 389,
+    "brent_upgraded_gaps": 51,
+    "divisor_only_gaps": 1861,
+    "fermat2_gaps": 20,
+    "total_gaps": 1881,
+    "wf_minfac_calls_after": 0
+  },
+  "dag_compression_bps": 6573,
+  "vendi_vs1": 5.650996,
+  "vendi_vs2": 5.280445,
+  "kernel_min_eig": 0.642734,
+  "gate_score_bps": 57504,
+  "co_names_empty": true,
+  "static_gate": {
+    "hukum": "OLCULEMEDI",
+    "sinif": "",
+    "durum": "STATIK_GECTI",
+    "router_state": "NEEDS_SEARCH_REPAIR",
+    "cikis_kodu": 2,
+    "ortam": "formal_conjectures_v433",
+    "teoremler": [
+      "Erdos141.erdos_141.variants.first_cases"
+    ]
+  },
+  "kapi_lean_bytes": 100369,
+  "kapi_lean_sha256": "79cf7b4f909666a92b501088bcb5f7a9f36e098b5c14838620dbc406fc09ae75",
+  "upstream_pr_lean_bytes": 3863,
+  "upstream_pr_lean_sha256": "b25f42610da04a3fb1f870a1c3972cb0c78f3c8cccd2fee13d463332dd02c5d3",
+  "lean_kapisi_live_verdict": {
+    "hukum": "GECTI",
+    "durum": "KABUL_GERCEK_TRUST0",
+    "router_state": "VERIFIED",
+    "cikis_kodu": 0,
+    "ortam": "formal_conjectures_v433",
+    "sure_sn": 264.3,
+    "notlar": [
+      "IFADE_DENETIMI:upstream_imza_uyumlu"
+    ],
+    "aksiyomlar": {
+      "Erdos141.erdos_141.variants.first_cases": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "module_terfi": true
+  }
+}
