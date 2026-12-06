@@ -1,0 +1,292 @@
+{
+  "package": "FLEX-202612060255-4B8F2B",
+  "parent_commit": "1d28f528ea0194c2a414b55154b5d19c23f9ade7",
+  "main_merge_commit": "84bd86098f10e6bed3f3f41d8585c95913f5032c",
+  "author": "Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477",
+  "cost_usd": "0.0000 USD",
+  "certified_theorem": "z(14, 20; 3, 3) <= 136 unconditionally (narrowing 131 <= z(14, 20; 3, 3) <= 136)",
+  "prior_literature_unconditional_ub": "140 (Davies, Gill & Horsley, Discrete Math. 349(5):114924, 2026)",
+  "farkas_verification": {
+    "verified_2col_certs": 51,
+    "verified_4col_deg6_certs": 194,
+    "verified_4col_deg7_certs": 195,
+    "total_verified_farkas_certs": 440,
+    "deg6_survivors_total": 0,
+    "max_deg6_exact_ub_by_seed": {
+      "S1": "130",
+      "S2": "821/6",
+      "S3": "2053/15"
+    },
+    "s1_deg7_survivors": [],
+    "s2_deg7_survivors": [
+      [
+        0,
+        0,
+        2,
+        2,
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    ],
+    "s3_deg7_full_survivors": [
+      [
+        0,
+        2,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0
+      ]
+    ],
+    "deg7_canonical_candidates": 201,
+    "contraction_gain_bps": 9701
+  },
+  "lrat_pure_rup_verification": {
+    "cases_verified": 6,
+    "total_rup_steps": 191,
+    "total_rat_steps": 0,
+    "cases": {
+      "S1_raw_3col_14x20": {
+        "vars": 19718,
+        "clauses": 38831,
+        "cnf_sha256": "a176459218db0ae9d92e0fcf9a4ff53990e2b8e05f752eca4f294882770361d0",
+        "rup_steps": 24,
+        "delete_steps": 0,
+        "rat_steps": 0,
+        "empty_clause_verified": true
+      },
+      "S1_rowlb8_3col_14x20": {
+        "vars": 22086,
+        "clauses": 43643,
+        "cnf_sha256": "9f8afe1fe8647da3b5cd67c36e785a43953110cc504a1629d0d2c1af346a77bd",
+        "rup_steps": 1,
+        "delete_steps": 0,
+        "rat_steps": 0,
+        "empty_clause_verified": true
+      },
+      "S2_contracted_14x20": {
+        "vars": 31610,
+        "clauses": 62149,
+        "cnf_sha256": "fb0a5b23ff678a7ad81bb9f55d93961fe773e572439997e065552f807dca08fa",
+        "rup_steps": 26,
+        "delete_steps": 0,
+        "rat_steps": 0,
+        "empty_clause_verified": true
+      },
+      "S2_deg7_submatrix_14x16": {
+        "vars": 15096,
+        "clauses": 29923,
+        "cnf_sha256": "41a064c5be8eca2429be0970edfa58f4bc5f45394b2ce15395c6fb8ce2449b39",
+        "rup_steps": 27,
+        "delete_steps": 0,
+        "rat_steps": 0,
+        "empty_clause_verified": true
+      },
+      "S3_contracted_14x20": {
+        "vars": 29638,
+        "clauses": 58398,
+        "cnf_sha256": "9b1de35ea86ccfeb49d48932c9704126c2f8a8196614f42dc09e5f00daf51117",
+        "rup_steps": 58,
+        "delete_steps": 0,
+        "rat_steps": 0,
+        "empty_clause_verified": true
+      },
+      "S3_deg7_submatrix_14x15": {
+        "vars": 13296,
+        "clauses": 26437,
+        "cnf_sha256": "3c577ea6116838354f8bbc7cae0f096e044acb87a3e5c9f9d87284e466c62554",
+        "rup_steps": 55,
+        "delete_steps": 0,
+        "rat_steps": 0,
+        "empty_clause_verified": true
+      }
+    }
+  },
+  "algebraic_contracted_verification": {
+    "s2_cases_checked": 4,
+    "s2_min_star_pairs_on_r13": 165,
+    "s2_star_claw_cap": 156,
+    "s3_cases_checked": 92,
+    "s3_min_max_pair_load": 25,
+    "s3_pair_claw_cap": 24
+  },
+  "schur_vendi_diversity": {
+    "certificate_population": 389,
+    "channels": 16,
+    "vendi_vs1": 4.509428,
+    "vendi_vs2": 2.823657,
+    "vendi_vs1_milli": 4509,
+    "vendi_vs2_milli": 2824
+  },
+  "pure_ast_gate_score_bps": 67844,
+  "agir_kos_kissat_drat_trim_telemetry": {
+    "certified_cases": {
+      "S1_raw_3col_14x20": {
+        "vars": 19718,
+        "clauses": 38831,
+        "cnf_sha256": "a176459218db0ae9d92e0fcf9a4ff53990e2b8e05f752eca4f294882770361d0",
+        "kissat_rc": 20,
+        "kissat_sec": 0.1238,
+        "kissat_conflicts": 31,
+        "drat_trim_sec": 0.5478,
+        "drat_trim_verified": true,
+        "lrat_bytes": 225169,
+        "lrat_sha256": "cba5804af1e26d6252456033fc059a59d78db8c7dbf8b2e0b757b2711ae49bce",
+        "rup_steps": 24,
+        "delete_steps": 23,
+        "rat_steps": 0,
+        "empty_clause_verified": true
+      },
+      "S1_rowlb8_3col_14x20": {
+        "vars": 22086,
+        "clauses": 43643,
+        "cnf_sha256": "9f8afe1fe8647da3b5cd67c36e785a43953110cc504a1629d0d2c1af346a77bd",
+        "kissat_rc": 20,
+        "kissat_sec": 0.0894,
+        "kissat_conflicts": 0,
+        "drat_trim_sec": 0.5107,
+        "drat_trim_verified": true,
+        "lrat_bytes": 250772,
+        "lrat_sha256": "8e64a1ff29dec3869164fed4299a97aac094f8f7d2d1accd7c0462d43ae75f1b",
+        "rup_steps": 1,
+        "delete_steps": 1,
+        "rat_steps": 0,
+        "empty_clause_verified": true
+      },
+      "S2_contracted_14x20": {
+        "vars": 31610,
+        "clauses": 62149,
+        "cnf_sha256": "fb0a5b23ff678a7ad81bb9f55d93961fe773e572439997e065552f807dca08fa",
+        "kissat_rc": 20,
+        "kissat_sec": 0.3553,
+        "kissat_conflicts": 56,
+        "drat_trim_sec": 0.9039,
+        "drat_trim_verified": true,
+        "lrat_bytes": 366533,
+        "lrat_sha256": "f30f3686335c3b4559c605188d6244acdfcd9f77a945d365ecfa0b9d08aa830b",
+        "rup_steps": 26,
+        "delete_steps": 26,
+        "rat_steps": 0,
+        "empty_clause_verified": true
+      },
+      "S2_deg7_submatrix_14x16": {
+        "vars": 15096,
+        "clauses": 29923,
+        "cnf_sha256": "41a064c5be8eca2429be0970edfa58f4bc5f45394b2ce15395c6fb8ce2449b39",
+        "kissat_rc": 20,
+        "kissat_sec": 0.1949,
+        "kissat_conflicts": 56,
+        "drat_trim_sec": 0.3218,
+        "drat_trim_verified": true,
+        "lrat_bytes": 173236,
+        "lrat_sha256": "7fbc793ec51ee943a2d7d2a12a053473fa2242b29106c6e611f06eb581688d14",
+        "rup_steps": 27,
+        "delete_steps": 26,
+        "rat_steps": 0,
+        "empty_clause_verified": true
+      },
+      "S3_contracted_14x20": {
+        "vars": 29638,
+        "clauses": 58398,
+        "cnf_sha256": "9b1de35ea86ccfeb49d48932c9704126c2f8a8196614f42dc09e5f00daf51117",
+        "kissat_rc": 20,
+        "kissat_sec": 0.1623,
+        "kissat_conflicts": 114,
+        "drat_trim_sec": 0.3014,
+        "drat_trim_verified": true,
+        "lrat_bytes": 350378,
+        "lrat_sha256": "23721f020243c94c2741729cb60887188e53dc730224a860fcd371a3d08edc9c",
+        "rup_steps": 58,
+        "delete_steps": 49,
+        "rat_steps": 0,
+        "empty_clause_verified": true
+      },
+      "S3_deg7_submatrix_14x15": {
+        "vars": 13296,
+        "clauses": 26437,
+        "cnf_sha256": "3c577ea6116838354f8bbc7cae0f096e044acb87a3e5c9f9d87284e466c62554",
+        "kissat_rc": 20,
+        "kissat_sec": 0.0672,
+        "kissat_conflicts": 100,
+        "drat_trim_sec": 0.2785,
+        "drat_trim_verified": true,
+        "lrat_bytes": 157671,
+        "lrat_sha256": "dd6e5ca72064b55e1cda7e4f55b7f1fb58db492ad9b252af97501fa56450cf78",
+        "rup_steps": 55,
+        "delete_steps": 48,
+        "rat_steps": 0,
+        "empty_clause_verified": true
+      }
+    },
+    "raw_uncontracted_probes": {
+      "S2_raw_uncontracted_4s": {
+        "vars": 22100,
+        "clauses": 43564,
+        "kissat_rc": 0,
+        "conflicts_4s": 4217,
+        "propagations_4s": 739025
+      },
+      "S3_raw_uncontracted_4s": {
+        "vars": 21359,
+        "clauses": 42116,
+        "kissat_rc": 0,
+        "conflicts_4s": 4709,
+        "propagations_4s": 863352
+      }
+    }
+  }
+}
