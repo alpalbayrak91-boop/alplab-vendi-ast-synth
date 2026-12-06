@@ -1,3 +1,5 @@
+-- SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Research
+-- SPDX-License-Identifier: MIT
 /-!
 ================================================================================
 Konu4RefereeCalibrationGateSoundness.lean

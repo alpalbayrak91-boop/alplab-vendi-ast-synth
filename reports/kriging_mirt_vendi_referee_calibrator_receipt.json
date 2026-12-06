@@ -30,7 +30,7 @@
     "worker_email_count": 0,
     "module_sha256": "7e883bfb7cdeeea8df00f4ce41c682df9fb527feb84983c8ebd851f65ba078a8",
     "test_sha256": "52883a670e3556211a7d180c24f80b58d9aec76677cf678570d08ab490c99da4",
-    "lean_sha256": "08d362d8b98f74e5c187099c9b29a10d7845f4f731800f2c878b730c8059d41a",
+    "lean_sha256": "2f607d048182bfd19eac80bb995ec69fd2ed1be9eb142605b7b39c5f442357dd",
     "lean_theorems_verified": 12,
     "lean_compiler": "Lean 4.36.0 Pure-Init"
   },
