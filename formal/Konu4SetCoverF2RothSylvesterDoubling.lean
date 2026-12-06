@@ -1,3 +1,5 @@
+-- SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak
+-- SPDX-License-Identifier: MIT
 /-!
 # Set Cover Decision Sparsifier X_{h,R} — Exact GF(2) Roth-Sylvester Involution & Doubling Proof
 

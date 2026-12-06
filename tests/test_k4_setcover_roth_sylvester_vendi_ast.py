@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak
+# SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 from pathlib import Path

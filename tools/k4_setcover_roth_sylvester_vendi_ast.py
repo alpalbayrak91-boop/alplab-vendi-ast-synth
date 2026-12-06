@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak
+# SPDX-License-Identifier: MIT
 """Set Cover GF(2) Roth-Sylvester Involution, R=5 Exact Rank & Pure-AST Vendi Gate.
 
 Package: SAAT-fsporkulubu9-202612060005 | Topic: KONU-4-ONCU-ARGE-VITRIN
