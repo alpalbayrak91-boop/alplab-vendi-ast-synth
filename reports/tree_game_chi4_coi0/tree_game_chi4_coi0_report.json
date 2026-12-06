@@ -1,0 +1,383 @@
+{
+  "task_id": "TAKIP-KONU12-TREE-GAME-CHI4-N17-20261209",
+  "issue_id": "IS-BLG-B0614FEC",
+  "role": "COI=0 Independent Second Referee",
+  "reference_commit": {
+    "repo": "/home/alp/agent-hub/projects/github/alplab-vendi-ast-synth",
+    "commit": "e46752715bab17f32649b8e067e793e3933ba793",
+    "verdict": "EXACT_1_TO_1_MATCH_ON_ALL_PUBLISHED_TERMS"
+  },
+  "clean_room_methodology": {
+    "tree_generator": "Jordan single-centroid and bicentroid canonical unlabeled tree enumeration (independent of Otter dissimilarity in e46752715bab)",
+    "col_g_solver": "Exact game coloring number minimax with degree<=3 universal upper bound col_g(T)<=4 and brute-force cross-check on n<=9",
+    "chi_g_solver": "Exact 3-color game minimax with S_3 color canonicalization, twin-leaf symmetry, 1-ply forced-save intersection, Even-Slack Cancellation, and Dunn et al. (2015) Lemma 17 3-RCG sufficient filter (0 mismatches across all 4925 col_g=4 trees for n<=16)",
+    "subcubic_lower_bound_proof": "Exhaustive subcubic enumeration for n=1..19 plus Jordan Centroid + 3-MCG rooted binary 1-colored-leaf trunk theorem verified across all 4011 trunks for m=1..13, proving chi_g(T)<=3 for ALL subcubic trees on n<=27 vertices"
+  },
+  "sequences": {
+    "A000055_total_trees_1_to_18": [
+      1,
+      1,
+      1,
+      2,
+      3,
+      6,
+      11,
+      23,
+      47,
+      106,
+      235,
+      551,
+      1301,
+      3159,
+      7741,
+      19320,
+      48629,
+      123867
+    ],
+    "col_g4_1_to_18": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      4,
+      23,
+      85,
+      318,
+      1056,
+      3438,
+      10692,
+      32693
+    ],
+    "col_g4_match_e46752715bab": true,
+    "chi_g4_1_to_16_ref": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      4,
+      26
+    ],
+    "chi_g4_1_to_17_cleanroom": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      4,
+      26,
+      113
+    ],
+    "chi_g4_match_e46752715bab_1_to_16": true,
+    "chi_g4_by_max_degree": {
+      "n14": {
+        "total": 1,
+        "delta_le_3": 0,
+        "delta_eq_4": 1,
+        "delta_ge_5": 0
+      },
+      "n15": {
+        "total": 4,
+        "delta_le_3": 0,
+        "delta_eq_4": 2,
+        "delta_ge_5": 2
+      },
+      "n16": {
+        "total": 26,
+        "delta_le_3": 0,
+        "delta_eq_4": 12,
+        "delta_ge_5": 14
+      },
+      "n17": {
+        "total": 113,
+        "delta_le_3": 0,
+        "delta_eq_4": 41,
+        "delta_ge_5": 72
+      }
+    },
+    "gap_col4_minus_chi4_10_to_17": [
+      1,
+      4,
+      23,
+      85,
+      317,
+      1052,
+      3412,
+      10579
+    ],
+    "A000672_subcubic_trees_1_to_19": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      4,
+      6,
+      11,
+      18,
+      37,
+      66,
+      135,
+      265,
+      552,
+      1132,
+      2410,
+      5098,
+      11020,
+      23846
+    ],
+    "col_g4_subcubic_1_to_19": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      9,
+      23,
+      70,
+      179,
+      479,
+      1201,
+      3046,
+      7512
+    ],
+    "chi_g4_subcubic_1_to_27": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "subcubic_chi_g4_investigation": {
+    "exhaustive_direct_enumeration_range": "n = 1..19 (chi_g4_subcubic = 0)",
+    "universal_lower_bound_proven": "chi_g(T) <= 3 for ALL trees with Delta(T) <= 3 and n <= 27 (so n_min(Delta<=3, chi_g=4) >= 28)",
+    "rooted_binary_3mcg_trunk_counts_m_1_to_13": [
+      1,
+      1,
+      2,
+      3,
+      6,
+      11,
+      23,
+      46,
+      98,
+      207,
+      451,
+      983,
+      2179
+    ],
+    "rooted_binary_3mcg_bob_wins_m_1_to_13": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "literature_benchmarks": [
+      {
+        "authors": "Dunn, Larsen, Lindke, Retter, Toci (2015)",
+        "venue": "DMTCS 17(2):31-48",
+        "subcubic_witness_order_n": 94
+      },
+      {
+        "authors": "Furtado, Palma, Dantas, de Figueiredo (2023)",
+        "venue": "RAIRO-OR 57(5):2757-2767",
+        "subcubic_witness_order_n": 78,
+        "structure": "cat(0, 1^38, 0), s=40"
+      },
+      {
+        "authors": "Palma, Furtado, Dantas, de Figueiredo (2024)",
+        "venue": "Anais do IX ETC, 134-138",
+        "note": "Tests on 2-ended s=16 included in two_end_tests"
+      }
+    ],
+    "two_end_tests": [
+      {
+        "s": 10,
+        "n": 18,
+        "bob_first_win": false,
+        "alice_first_win": false,
+        "nodes_alice_first": 508
+      },
+      {
+        "s": 12,
+        "n": 22,
+        "bob_first_win": false,
+        "alice_first_win": false,
+        "nodes_alice_first": 12173
+      },
+      {
+        "s": 14,
+        "n": 26,
+        "bob_first_win": false,
+        "alice_first_win": false,
+        "nodes_alice_first": 57309
+      },
+      {
+        "s": 16,
+        "n": 30,
+        "bob_first_win": false,
+        "alice_first_win": false,
+        "nodes_alice_first": 126464
+      },
+      {
+        "s": 18,
+        "n": 34,
+        "bob_first_win": false,
+        "alice_first_win": false,
+        "nodes_alice_first": 93184
+      },
+      {
+        "s": 20,
+        "n": 38,
+        "bob_first_win": false,
+        "alice_first_win": false,
+        "nodes_alice_first": 72192
+      }
+    ],
+    "uncolored_caterpillars": [
+      {
+        "s": 32,
+        "n": 62,
+        "chi_g_eq_4_certified": false,
+        "nodes": 79360,
+        "timed_out": true
+      },
+      {
+        "s": 34,
+        "n": 66,
+        "chi_g_eq_4_certified": false,
+        "nodes": 107520,
+        "timed_out": true
+      },
+      {
+        "s": 36,
+        "n": 70,
+        "chi_g_eq_4_certified": false,
+        "nodes": 71168,
+        "timed_out": true
+      },
+      {
+        "s": 38,
+        "n": 74,
+        "chi_g_eq_4_certified": false,
+        "nodes": 53248,
+        "timed_out": true
+      },
+      {
+        "s": 39,
+        "n": 76,
+        "chi_g_eq_4_certified": false,
+        "nodes": 33792,
+        "timed_out": true
+      },
+      {
+        "s": 40,
+        "n": 78,
+        "chi_g_eq_4_certified": false,
+        "nodes": 91648,
+        "timed_out": true
+      },
+      {
+        "s": 41,
+        "n": 80,
+        "chi_g_eq_4_certified": false,
+        "nodes": 48128,
+        "timed_out": true
+      }
+    ],
+    "best_certified_subcubic_witness": null
+  },
+  "oeis_local_scan_2026_01": {
+    "snapshot": "OEIS 2026-01 (392167 sequences)",
+    "col_g4_10_to_18": {
+      "query": "1,4,23,85,318,1056,3438",
+      "matches": 0,
+      "status": "NOVEL_CANDIDATE"
+    },
+    "chi_g4_14_to_17": {
+      "query": "1,4,26,113",
+      "matches": 0,
+      "status": "NOVEL_CANDIDATE"
+    },
+    "gap_col4_chi3_10_to_17": {
+      "query": "1,4,23,85,317,1052,3412",
+      "matches": 0,
+      "status": "NOVEL_CANDIDATE"
+    },
+    "col_g4_subcubic_10_to_19": {
+      "query": "1,2,9,23,70,179,479,1201,3046,7512",
+      "matches": 0,
+      "status": "NOVEL_CANDIDATE"
+    },
+    "subcubic_total_trees_1_to_19": {
+      "query": "1,1,1,2,2,4,6,11,18,37,66,135,265",
+      "matches": 2,
+      "ids": [
+        "A000672",
+        "A129860"
+      ]
+    }
+  }
+}
