@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 test_konu4_bfv_increasing_root_profiles.py
 Unit test suite (100% Python stdlib unittest, chr(36) == 0) cross-checking

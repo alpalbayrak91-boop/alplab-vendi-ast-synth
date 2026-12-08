@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Unit tests for KONU-4 Bouvel-Fertin-Vialette Bezout Y-fork converse and r(1..200) verifier."""
 from __future__ import annotations
 

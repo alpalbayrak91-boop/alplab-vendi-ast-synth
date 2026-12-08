@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Unit tests for KONU-4 Multi-Commodity Maximal-Chain Obstruction Theory at n = 180."""
 from __future__ import annotations
 

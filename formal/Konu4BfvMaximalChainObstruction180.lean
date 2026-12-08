@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 /-
 Copyright (c) 2026 AlpLab Research. All rights reserved.
 Pure-Init Lean 4 Formalization (0 Mathlib imports, 0 sorryAx, --trust=0):

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 konu4_bfv_positive_cone_r100.py
 KONU-4-ONCU-ARGE-VITRIN (ultra-5)

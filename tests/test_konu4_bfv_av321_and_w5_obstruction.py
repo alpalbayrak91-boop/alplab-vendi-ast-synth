@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 import unittest
 
 from tools.konu4_bfv_av321_and_w5_obstruction import (
