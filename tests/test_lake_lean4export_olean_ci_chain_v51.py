@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Unit and adversarial tests for the chained LakeComparator v5.1 + Lean4Export + OleanMmap CI gate."""
 
 from __future__ import annotations

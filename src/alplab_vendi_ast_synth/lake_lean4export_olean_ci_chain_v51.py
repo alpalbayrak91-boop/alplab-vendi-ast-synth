@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Chained CI verifier for LakeComparator v5.1, Lean4Export, and OleanMmap.
 
 Enforces two hard release invariants across the unified chain:
