@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 KONU-4 Showcase Dual-Engine Verifier (100% Pure Python Standard Library, Zero External Dependencies):
 Bouvel-Fertin-Vialette (arXiv:2612.05879v1, Sections 5.2 & 6)

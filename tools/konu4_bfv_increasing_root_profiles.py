@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 konu4_bfv_increasing_root_profiles.py
 KONU-4-ONCU-ARGE-VITRIN (ultra-5)
