@@ -45,6 +45,11 @@ def partition_groups(files: list[str], group_size: int = 3) -> list[list[str]]:
     return [files[i : i + group_size] for i in range(0, len(files), group_size)]
 
 
+def _format_test_key(test_id: str) -> str:
+    parts = test_id.split(".")
+    return ".".join(parts[-2:]) if len(parts) >= 2 else test_id
+
+
 class _TimedResult(unittest.TestResult):
     def __init__(self) -> None:
         super().__init__()
@@ -57,12 +62,12 @@ class _TimedResult(unittest.TestResult):
 
     def stopTest(self, test: unittest.TestCase) -> None:
         dt = time.perf_counter() - self._t0
-        self.per_test_s[test.id().split(".")[-1]] = round(dt, 4)
+        self.per_test_s[_format_test_key(test.id())] = round(dt, 4)
         super().stopTest(test)
 
 
 def run_single_test_file(filename: str, tests_dir: pathlib.Path = TESTS_DIR) -> dict[str, Any]:
-    """Load and run one unittest file and return structured PASS/FAIL timings."""
+    """Load and run one unittest file and return structured PASS/FAIL/EMPTY timings."""
     _ensure_repo_paths()
     t_load0 = time.perf_counter()
     loader = unittest.TestLoader()
@@ -76,7 +81,22 @@ def run_single_test_file(filename: str, tests_dir: pathlib.Path = TESTS_DIR) -> 
 
     failures = [f"{t.id()}: {tb.splitlines()[-1]}" for t, tb in res.failures]
     errors = [f"{t.id()}: {tb.splitlines()[-1]}" for t, tb in res.errors]
-    passed = res.testsRun - len(res.failures) - len(res.errors) - len(res.skipped)
+    unexp = [f"{t.id()}: unexpected success" for t in res.unexpectedSuccesses]
+    exp_fail = len(res.expectedFailures)
+    passed = (
+        res.testsRun
+        - len(res.failures)
+        - len(res.errors)
+        - len(res.skipped)
+        - len(res.unexpectedSuccesses)
+        - exp_fail
+    )
+    if res.testsRun == 0:
+        status = "EMPTY"
+    elif res.wasSuccessful():
+        status = "PASS"
+    else:
+        status = "FAIL"
     return {
         "file": filename,
         "run": res.testsRun,
@@ -84,11 +104,13 @@ def run_single_test_file(filename: str, tests_dir: pathlib.Path = TESTS_DIR) -> 
         "fail": len(res.failures),
         "err": len(res.errors),
         "skip": len(res.skipped),
-        "status": "PASS" if (res.testsRun > 0 and not failures and not errors) else ("EMPTY" if res.testsRun == 0 else "FAIL"),
+        "expected_failure": exp_fail,
+        "unexpected_success": len(res.unexpectedSuccesses),
+        "status": status,
         "load_s": round(load_s, 4),
         "run_s": round(run_s, 4),
         "per_test_s": res.per_test_s,
-        "defects": failures + errors,
+        "defects": failures + errors + unexp,
     }
 
 
@@ -99,6 +121,8 @@ def run_file_group(
     workers: int = 1,
 ) -> dict[str, Any]:
     """Run a group of test files, optionally pre-loading alplab_vendi_ast_synth before fork."""
+    if workers < 1:
+        raise ValueError("workers must be >= 1")
     _ensure_repo_paths()
     t_wall0 = time.perf_counter()
     pkg_import_s = 0.0
@@ -120,6 +144,17 @@ def run_file_group(
     tot_pass = sum(r["pass"] for r in records)
     tot_fail = sum(r["fail"] for r in records)
     tot_err = sum(r["err"] for r in records)
+    tot_unexp = sum(r["unexpected_success"] for r in records)
+    empty_files = [r["file"] for r in records if r["status"] == "EMPTY"]
+    all_passed = (
+        len(records) > 0
+        and tot_run > 0
+        and tot_fail == 0
+        and tot_err == 0
+        and tot_unexp == 0
+        and not empty_files
+        and all(r["status"] == "PASS" for r in records)
+    )
     return {
         "files": list(files),
         "workers": workers,
@@ -129,7 +164,9 @@ def run_file_group(
         "total_pass": tot_pass,
         "total_fail": tot_fail,
         "total_err": tot_err,
-        "status": "PASS" if (tot_run > 0 and tot_fail == 0 and tot_err == 0) else "FAIL",
+        "total_unexpected_success": tot_unexp,
+        "empty_files": empty_files,
+        "status": "PASS" if all_passed else "FAIL",
         "records": records,
     }
 
@@ -160,6 +197,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
 
+    if args.group_size < 1:
+        print(f"ERROR: --group-size must be >= 1 (got {args.group_size})", file=sys.stderr)
+        return 2
+    if args.workers < 1:
+        print(f"ERROR: --workers must be >= 1 (got {args.workers})", file=sys.stderr)
+        return 2
+
     all_files = discover_test_files()
     groups = partition_groups(all_files, group_size=args.group_size)
     if args.list_groups:
@@ -172,7 +216,20 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(payload, indent=2))
         return 0
 
-    target = args.files if args.files else groups[args.group_index]
+    if args.files is not None:
+        if not args.files:
+            print("ERROR: --files requires at least one filename", file=sys.stderr)
+            return 2
+        target = args.files
+    else:
+        if not groups or args.group_index < 0 or args.group_index >= len(groups):
+            print(
+                f"ERROR: --group-index {args.group_index} out of range (0..{max(len(groups) - 1, 0)})",
+                file=sys.stderr,
+            )
+            return 2
+        target = groups[args.group_index]
+
     summary = run_file_group(
         target,
         preload_pkg=not args.no_preload,
