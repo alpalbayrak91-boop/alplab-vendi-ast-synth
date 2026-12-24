@@ -9,7 +9,7 @@ namespace Konu12MongeWqsCircularArcParametricFlowV31
 # Konu12MongeWqsCircularArcParametricFlowV31 (Pure-Init Lean 4.36.0)
 0 imports, 0 sorryAx, 0 warnings, 24 theorems.
 
-Formalizes IS-AHORTAZ-58B3F1 + KONU-4-ONCU-ARGE-VITRIN (v3.1.0):
+Formalizes IS-TASK-58B3F1 + KONU-4-ONCU-ARGE-VITRIN (v3.1.0):
 1. T01..T05: Single-pass parametric f(0..n) min-cost circulation curve via
    closed-form k=0 initial circulation and Tropical Min-Envelope Potential
    Interpolation p_delta(v) = pot(v) + min(dist(v), delta).

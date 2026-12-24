@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
 """STAX-Vendi-AST v2.1: Stepping-Stone Archive & Multi-Task Cross-Transfer AST Synthesizer.
 
-Work Item: ALLEAN-DZ-SAAT-fsporkulubu9-202611261820 / IS-K4-STAX-STEPPING-VENDI-AST-V21-20261128
+Work Item: ALLEAN-DZ-SAAT-workerh-202611261820 / IS-K4-STAX-STEPPING-VENDI-AST-V21-20261128
 Topic: KONU-4-ONCU-ARGE-VITRIN
 Package: alplab-vendi-ast-synth (dual-root synced: root src/ & alplab-vendi-ast-synth/src/)
 Builds on:
@@ -1631,7 +1631,7 @@ def run_full_stax_v2_verification(pbt_trials: int = 10000, seed: int = 20261126)
 
     report = {
         "work_item": "IS-K4-STAX-STEPPING-VENDI-AST-V21-20261128",
-        "remediated_audit_packet": "ALLEAN-DZ-SAAT-fsporkulubu9-202611261820",
+        "remediated_audit_packet": "ALLEAN-DZ-SAAT-workerh-202611261820",
         "package_version": "2.1.0",
         "operator_id": "konu4_stax_vendi_ast_xtransfer_gate_bps",
         "singleton_v21_operator_id": "konu4_stax_vendi_ast_xtransfer_v21_singleton_gate_bps",

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """KONU-4 ROVER-9 Positive-Head Knuth-Dijkstra Monotone Cone-Split Certifier,
 Sparse Benders Cone-Split Cutting-Plane Generator & Standalone Extraction-Gym
-Patch Hygiene Auditor (v7.1.0, IS-AFSPORK-83475C).
+Patch Hygiene Auditor (v7.1.0, IS-TASK-83475C).
 
 Closes:
   1. rover/box_filter_4iteration_egraph.json open dual gap [1152, 1635] -> 1635 == 1635
@@ -35,8 +35,8 @@ from alplab_vendi_ast_synth.rover9_monotone_conesplit_iai_v700 import (
 )
 
 MODULE_VERSION = "7.1.0"
-WORK_ITEM = "SAAT-fsporkulubu9-202611302120"
-IS_ID = "IS-AFSPORK-83475C"
+WORK_ITEM = "SAAT-workerh-202611302120"
+IS_ID = "IS-TASK-83475C"
 KONU_ID = "KONU-4-ONCU-ARGE-VITRIN"
 COST_USD = "0.0000 USD"
 

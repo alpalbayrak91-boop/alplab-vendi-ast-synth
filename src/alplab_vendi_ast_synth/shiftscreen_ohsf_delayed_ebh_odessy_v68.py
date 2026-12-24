@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v6.8.0:
 ShiftScreen-OHSF-eBH v2.0 (Delayed & Propensity-Thinned Hierarchical Online e-BH),
 Exact Rational B<=n vs B>n Covariate-Shift Phase Transition & Cohort Fireability Verifier,
 and ODeSSy Guarded-Loop / CreativeDC-IaI 40-Operator Vendi/qVS_2/VAS_2 Showcase.
 
-Work Item : IS-K4-OHSF-DELAYED-EBH-ODESSY-V68 (advances IS-AMULAYI-90CAAE,
+Work Item : IS-K4-OHSF-DELAYED-EBH-ODESSY-V68 (advances IS-TASK-90CAAE,
             FLEX-202611290305-472572, FLEX-202611290305-EC493E)
 Topic     : KONU-4-ONCU-ARGE-VITRIN
 Builds On : BLG-BF595DAC (Alpess 108 shipments = 5464.80 USD continuous pricing & escrow),
@@ -1093,7 +1093,7 @@ def run_full_v68_verification() -> Dict[str, Any]:
         "module_version": MODULE_VERSION_V68,
         "work_item": "IS-K4-OHSF-DELAYED-EBH-ODESSY-V68",
         "resolves_queue_items": [
-            "IS-AMULAYI-90CAAE",
+            "IS-TASK-90CAAE",
             "FLEX-202611290305-472572",
             "FLEX-202611290305-EC493E",
         ],

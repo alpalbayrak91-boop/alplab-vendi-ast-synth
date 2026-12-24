@@ -5,7 +5,7 @@ Leverage-Score Diversification, Per-Model Dissent Attribution, Guard-Aware Lean 
 AST Spec-Gaming Gate, Zero-Preserving Vendi VS_2/VAS_2, OASIS SARIF v2.1.0,
 CLI (`proofgate-g70-eg-lev-dissent-sarif`), and Cloud Run `/v1/audit/g70` Router.
 
-Closes IS-AKEREMP-74ACD7 for alplab-vendi-ast-synth (v6.3.0+ / v6.5.0) and proofgate-live.
+Closes IS-TASK-74ACD7 for alplab-vendi-ast-synth (v6.3.0+ / v6.5.0) and proofgate-live.
 Zero external runtime dependencies. Strict fail-closed validation (no bool/NaN/Inf
 bypass, adaptive cyclic Jacobi, no concave VS_2 inflation, 0 chr(36), USD only).
 """
@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 MODULE_VERSION_G70 = "7.0.0"
-WORK_ITEM_ID_G70 = "IS-AKEREMP-74ACD7"
+WORK_ITEM_ID_G70 = "IS-TASK-74ACD7"
 CLI_ENTRYPOINT_G70 = "proofgate-g70-eg-lev-dissent-sarif"
 
 G70_ROUTES: Tuple[str, ...] = (

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.5.1 (Allean Audit Remediation & Post-Hoc Ancestral DAGGER Frontier):
 Projective Convex Weighted Anchored DAGGER-eBH, True O(K^2) Vovk Convex Lower-Tangent Relative

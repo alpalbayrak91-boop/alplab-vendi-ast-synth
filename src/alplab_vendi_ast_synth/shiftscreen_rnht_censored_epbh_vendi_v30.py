@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth — ShiftScreen-RNHT-OHSF-Vendi v3.0.0.
 
-Work Item : IS-AFSPORK-D0BB41 (v3.0.0 Hardened Upgrade over v2.0.0 commit f3e83df)
-Package   : SAAT-fsporkulubu9-202611290520
+Work Item : IS-TASK-D0BB41 (v3.0.0 Hardened Upgrade over v2.0.0 commit f3e83df)
+Package   : SAAT-workerh-202611290520
 Topic     : KONU-4-ONCU-ARGE-VITRIN
 Builds On : BLG-BF595DAC (Alpess 108 PG17 shipments = 5464.80 USD, avg 50.50 km, Veron k>=3 BFT),
             BLG-D4A9869E (ProofGate 8-layer konu_sapmasi_pre_submit_guard),
@@ -45,11 +45,13 @@ import random
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 MODULE_VERSION_SHIFTSCREEN_RNHT_V30 = "3.0.0"
-WORK_ITEM_SHIFTSCREEN_RNHT_V30 = "IS-AFSPORK-D0BB41"
-PACKAGE_CODE_SHIFTSCREEN_RNHT_V30 = "SAAT-fsporkulubu9-202611290520"
+WORK_ITEM_SHIFTSCREEN_RNHT_V30 = "IS-TASK-D0BB41"
+PACKAGE_CODE_SHIFTSCREEN_RNHT_V30 = "SAAT-workerh-202611290520"
 OPERATOR_ID_SHIFTSCREEN_RNHT_V30 = "OP-K4-SHIFTSCREEN-RNHT-CENSORED-EPBH-V30-GATE-20261129"
 DEADEND_ID_SHIFTSCREEN_RNHT_V30 = "DEADEND-K4-OHSF-V20-ASYMHT-TIES-UNWEIGHTEDEB-LOOWSUM-20261129"
-DEFAULT_UCI_PRSA_CSV_DIR = "/home/alp/agent-hub/projects/veri/uci_prsa_beijing_501/PRSA_Data_20130301-20170228"
+DEFAULT_UCI_PRSA_CSV_DIR = os.environ.get(
+    "UCI_PRSA_CSV_DIR", "data/uci_prsa_beijing_501/PRSA_Data_20130301-20170228"
+)
 
 
 class CausalLeakageErrorV30(RuntimeError):

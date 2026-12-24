@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v6.5.0 Showcase & Reconciler
-(SAAT-fsporkulubu9-202611281350 | IS-K4-V650-RVSDG-PHIREC-TWCIRCUIT13-DEFUSESHA-20261128):
+(SAAT-workerh-202611281350 | IS-K4-V650-RVSDG-PHIREC-TWCIRCUIT13-DEFUSESHA-20261128):
 
 1. RVSDG Mutual-Recursion Region (`phi_region`) Extractor (`EffectfulPhiMutualRecRegionExtractorV65`):
    - Mutual recursion invariant pure sub-DAG hoisting (`Phi-LICM`) across mutually recursive arms
@@ -112,7 +112,7 @@ else:
 
 MODULE_VERSION_V65 = "6.5.0"
 WORK_ITEM_V65 = "IS-K4-V650-RVSDG-PHIREC-TWCIRCUIT13-DEFUSESHA-20261128"
-PACKAGE_CODE_V65 = "SAAT-fsporkulubu9-202611281350"
+PACKAGE_CODE_V65 = "SAAT-workerh-202611281350"
 DEADEND_CLOSED_V65 = "DEADEND-K4-V64-TENSAT-RESNET50-149BPS-VGG-6674BPS-20261128"
 DISCUSSION_ANSWERED_V65 = "TRT-775E62B6"
 CROSS_FINDINGS_USED_V65: Tuple[str, ...] = (
@@ -1204,7 +1204,7 @@ def run_13_real_extraction_gym_twcircuit_benchmark_v65(
 # ============================================================================
 
 class DualTierAstUnparseSealV65:
-    """Implements and hardens `TRT-775E62B6` (`keremp309@gmail.com`):
+    """Implements and hardens `TRT-775E62B6` (`worker-k@example.org`):
     1. `raw_unparse_sha256`: SHA-256 of `ast.unparse(ast.parse(src))` (strips comments/whitespace),
     2. `alpha_defuse_unparse_sha256`: Canonicalizes function name -> `_op`, strips module/function
        docstrings, identifies ONLY bound parameters/locals that are actually referenced in the body,

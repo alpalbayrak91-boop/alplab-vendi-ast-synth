@@ -4,7 +4,7 @@
 """COI=0 Carbon Clean-Room 4-Engine Verifier for Set Cover Even-Gap GF(2) Rank & Corank.
 
 Package: TAKIP-SETCOVER-EVENGAP-OEIS-COI0-20261207 | Topic: KONU-4-ONCU-ARGE-VITRIN
-Referee Account: alpeinstein2018 (Carbon family; COI=0 vs producer fsporkulubu9)
+Referee Account: worker-b (Carbon family; COI=0 vs producer worker-h)
 Cost: 0.0000 USD | KURAL-3: Zero ASCII-36 characters anywhere.
 
 Independently verifies 4 open Set Cover decision-sparsifier (Chen-Mao-Zhang, arXiv:2612.05587v1,
@@ -351,7 +351,7 @@ def run_cleanroom_audit(use_c99: bool = True) -> dict[str, Any]:
     return {
         "package": "TAKIP-SETCOVER-EVENGAP-OEIS-COI0-20261207",
         "topic": "KONU-4-ONCU-ARGE-VITRIN",
-        "referee_account": "alpeinstein2018",
+        "referee_account": "worker-b",
         "referee_family": "carbon",
         "cost_usd": "0.0000 USD",
         "chr36_count": chr36_count,

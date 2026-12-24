@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v5.6.0 — Work Item IS-AFSPORK-879B3C:
+"""alplab-vendi-ast-synth v5.6.0 — Work Item IS-TASK-879B3C:
 Coherent 2N DBM/Octagon ROBDD Guard-Lattice (`BddDominatorDbmOctagonDagExtractorV56`),
 Canonical 86-Op & Reconciled 98-Op Spectrum, ProofGate Gate 2.6 `lean4export` Spec-Diff,
 and Plateau-Free `29966 bps` Singleton Gate. Zero ASCII-36 bytes (USD only).
@@ -34,8 +34,8 @@ from alplab_vendi_ast_synth._dbm_octagon_bdd_core_v56 import (
 from alplab_vendi_ast_synth._v560_robdd_dbm_jit_gate import (
     GATE_SOURCE_879B3C_V56,
     assert_kural3_zero_chr36_v56,
-    konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps,
-    verify_is_afspork_879b3c_plateau_free_gate_v56,
+    konu4_is_task_879b3c_dbm_86op_g26_gate_bps,
+    verify_is_task_879b3c_plateau_free_gate_v56,
     verify_pure_ast_and_zero_dunder_gate_v56,
 )
 from alplab_vendi_ast_synth.v560_pep659_diff_guard import (
@@ -48,7 +48,7 @@ from alplab_vendi_ast_synth.v560_pep659_diff_guard import (
     compute_v560_diversity_summary,
 )
 
-# --- Pillar 2: Canonical 86-Op (`IS-AFSPORK-879B3C`) & Reconciled 98-Op Vendi Spectrum ---
+# --- Pillar 2: Canonical 86-Op (`IS-TASK-879B3C`) & Reconciled 98-Op Vendi Spectrum ---
 
 
 NEW_OPERATORS_4_879B3C_V56: Tuple[Tuple[str, str], ...] = (
@@ -178,7 +178,7 @@ _SPECTRUM_879B3C_CACHE: Optional[Dict[str, Any]] = None
 
 
 def compute_86_to_98op_reconciled_vendi_spectrum_v56() -> Dict[str, Any]:
-    """Evaluates canonical `86-Op` (`IS-AFSPORK-879B3C`) and full reconciled `98-Op` spectra."""
+    """Evaluates canonical `86-Op` (`IS-TASK-879B3C`) and full reconciled `98-Op` spectra."""
     global _SPECTRUM_879B3C_CACHE
     if _SPECTRUM_879B3C_CACHE is not None:
         return {k: (dict(v) if isinstance(v, dict) else v) for k, v in _SPECTRUM_879B3C_CACHE.items()}
@@ -912,9 +912,9 @@ def run_g26_lean4export_spec_diff_benchmark_v56() -> Dict[str, Any]:
     }
 
 
-def run_full_is_afspork_879b3c_verification(pkg_root: Optional[pathlib.Path] = None) -> Dict[str, Any]:
+def run_full_is_task_879b3c_verification(pkg_root: Optional[pathlib.Path] = None) -> Dict[str, Any]:
     gate_9952_rep = verify_pure_ast_and_zero_dunder_gate_v56(pbt_trials=2500)
-    gate_29966_rep = verify_is_afspork_879b3c_plateau_free_gate_v56(pbt_trials=2500)
+    gate_29966_rep = verify_is_task_879b3c_plateau_free_gate_v56(pbt_trials=2500)
     oct_bdd_rep = run_bdd_dbm_octagon_dag_benchmark_v56()
     spec_rep = compute_86_to_98op_reconciled_vendi_spectrum_v56()
     g26_rep = run_g26_lean4export_spec_diff_benchmark_v56()
@@ -944,7 +944,7 @@ def run_full_is_afspork_879b3c_verification(pkg_root: Optional[pathlib.Path] = N
         and ci_rep["chr36_violations"] == 0
     ) else 0
 
-    live_29966_bps = konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(
+    live_29966_bps = konu4_is_task_879b3c_dbm_86op_g26_gate_bps(
         s_oct, s_g26, s_vendi, s_gain, s_safety
     )
     assert live_29966_bps == 29966
@@ -984,12 +984,12 @@ def run_full_is_afspork_879b3c_verification(pkg_root: Optional[pathlib.Path] = N
 def main_cli_879b3c_v56(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="proofgate-dbm-octagon-86op-g26-v56",
-        description="alplab-vendi-ast-synth v5.6.0 (IS-AFSPORK-879B3C) Coherent DBM/Octagon BDD-DAG + 86/98-Op Spectrum + ProofGate Gate 2.6 lean4export Spec-Diff Verifier",
+        description="alplab-vendi-ast-synth v5.6.0 (IS-TASK-879B3C) Coherent DBM/Octagon BDD-DAG + 86/98-Op Spectrum + ProofGate Gate 2.6 lean4export Spec-Diff Verifier",
     )
     parser.add_argument("--json-out", default=None, help="Optional JSON receipt output path")
     parser.add_argument("--sarif-out", default=None, help="Optional OASIS SARIF v2.1.0 report output path")
     args = parser.parse_args(argv)
-    rep = run_full_is_afspork_879b3c_verification()
+    rep = run_full_is_task_879b3c_verification()
     txt = json.dumps(rep, indent=2, sort_keys=True)
     assert_kural3_zero_chr36_v56(txt)
     if args.json_out:
@@ -997,7 +997,7 @@ def main_cli_879b3c_v56(argv: Optional[Sequence[str]] = None) -> int:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(txt, encoding="utf-8")
     if args.sarif_out:
-        sarif_doc = ProofGateG26Lean4ExportSpecDiffV56.to_sarif({"findings": []}, uri="IS-AFSPORK-879B3C")
+        sarif_doc = ProofGateG26Lean4ExportSpecDiffV56.to_sarif({"findings": []}, uri="IS-TASK-879B3C")
         sarif_doc["properties"]["merkleSha256"] = rep["merkle_sha256"]
         s_txt = json.dumps(sarif_doc, indent=2, sort_keys=True)
         assert_kural3_zero_chr36_v56(s_txt)

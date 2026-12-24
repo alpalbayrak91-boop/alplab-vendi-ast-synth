@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.2.0 Public Entrypoint:
 1) Online Adaptive Donation e-LOND (O(log t) Exact-Rational Treap) + Closed e-LOND DP + Candidate e-SAFFRON

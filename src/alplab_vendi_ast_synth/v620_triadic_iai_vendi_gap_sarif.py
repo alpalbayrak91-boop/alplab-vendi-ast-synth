@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v6.2.0 / TVG Policy v6.2.1 (Reconciled Unified Bridge for
-IS-AFSPORK-9F3579 + FLEX-202611281046-46ECAA + FLEX-202611281046-8AC8A4 + FLEX-202611281252-EF3BE4):
+IS-TASK-9F3579 + FLEX-202611281046-46ECAA + FLEX-202611281046-8AC8A4 + FLEX-202611281252-EF3BE4):
 ProofGate Triadic-IaI-Vendi-Gap (TVG) v6.2.1 Soft-ReLU Noise-Floor Suppressed Default
 (soft tau=0.65 / C_i >= 0.33), Fail-Closed PSD Spectral Guard, PEP 634/572 Scope-Stack
 De Bruijn Alpha-Canonicalizer, Full-Sweep Cyclic Jacobi Eigensolver, 120-PR Python AST
@@ -49,7 +49,7 @@ if "__file__" in globals():
 
 MODULE_VERSION_V62 = "6.2.0"
 TVG_POLICY_VERSION_V621 = "6.2.1"
-WORK_ITEM_PRIMARY_V62 = "IS-AFSPORK-9F3579"
+WORK_ITEM_PRIMARY_V62 = "IS-TASK-9F3579"
 WORK_ITEM_FLEX_BRIDGE_V62 = "FLEX-202611281046-46ECAA"
 WORK_ITEM_FLEX_CALIB_V62 = "FLEX-202611281046-8AC8A4"
 WORK_ITEM_FLEX_UPGRADE_V621 = "FLEX-202611281252-EF3BE4"

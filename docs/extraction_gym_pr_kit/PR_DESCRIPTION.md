@@ -40,7 +40,7 @@ Adds a zero-reallocation, acyclic-verified post-pass extractor (`FasterGreedyDag
 +        ),
 ```
 
-## Live Verification Status (`SAAT-fsporkulubu9-202611282250` / `IS-AFSPORK-BF0914`)
+## Live Verification Status (`SAAT-workerh-202611282250` / `IS-TASK-BF0914`)
 - **Rust `cargo test --release` (`rustc 1.87.0 (17067e9ac 2025-05-09)` pinned by `rust-toolchain.toml`, `RUSTFLAGS="-D warnings"`)**: **16/16 tests PASSED** with `0` warnings across **80,500 random cyclic multi-root e-graphs** (`test::check0..check7` + `passes_500_random_cyclic_egraphs_and_tree_bound`), `test::run_on_test_egraphs` (`test_data/*.json`), and unit tests.
 - **Canonical Real-13 Rust vs Python Exact Micro-Cost Parity**: **13/13 benchmarks (`0` micro-unit discrepancy)** across `bottom-up`, `faster-greedy-dag`, `faster-greedy-dag-postpass`, and `qvs-beam-4` (with pre-[PR #53](https://github.com/egraphs-good/extraction-gym/pull/53) dangling-root `lean_act3.json` / `lean_explosion2.json` audited and canonicalized to [`Activations_1.json`](https://github.com/marcusrossel/extraction-gym/blob/d1e56955a0bb60e2eeec067e459a53cd2dd41f15/data/lean-egg/Activations_1.json) & [`Explosion_1.json`](https://github.com/marcusrossel/extraction-gym/blob/d1e56955a0bb60e2eeec067e459a53cd2dd41f15/data/lean-egg/Explosion_1.json)).
 - **Formal Lean 4.36.0 soundness**: `formal/ExtractionGymSharedHubQuotientQvsSoundness.lean` (`10/10` theorems `#print axioms`, `0 sorry`, `0 sorryAx`, `0.0000 USD` runtime cost).

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 AlpLab Research (gugilokan7@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """Unit tests for tools/sharded_unittest_runner.py (STRAT-96DCF3C26E + IS-BLG-A461863E)."""
 

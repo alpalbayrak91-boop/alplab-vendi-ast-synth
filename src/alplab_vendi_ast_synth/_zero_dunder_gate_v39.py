@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """Zero-dunder CPython [-5..200] immortal-singleton pointer-identity pure-AST gate (v3.9.0)."""
 from __future__ import annotations

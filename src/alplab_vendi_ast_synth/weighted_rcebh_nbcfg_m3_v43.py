@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.3.0:
 Sun & Wang Admissible Weighted-Mean Closed e-BH, Bai & Ramdas Recertified Closed e-BH (RC-eBH)

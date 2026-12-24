@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v3.7.0: Exact-Rational Two-Variables-Per-Inequality (TVPI: a*x + b*y <= c)
 Abstract Domain with Open/Closed Endpoint Calculus, Singleton-Verified Pure-AST Supermodular Gate,

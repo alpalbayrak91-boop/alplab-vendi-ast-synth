@@ -354,7 +354,7 @@ def audit_r6_r7_lean_certificate(
     if run_compiler:
         lean_bin = shutil.which("lean")
         if lean_bin is None:
-            fallback = Path("/home/alp/.elan/bin/lean")
+            fallback = Path.home() / ".elan/bin/lean"
             if fallback.is_file():
                 lean_bin = str(fallback)
         if lean_bin is not None:

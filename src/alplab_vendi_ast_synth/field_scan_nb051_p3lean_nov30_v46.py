@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.6.0:
 Live Open-Source Python/Jupyter/Lean4 Field-Scan Auditor, LeakSpec v0.5.1 Deep Subscript/Loop/

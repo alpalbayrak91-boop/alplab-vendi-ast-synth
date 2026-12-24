@@ -733,7 +733,7 @@ class HashConsedExactRatEGraphV32:
             uniq = sorted(set(args), key=lambda i: self.hashes[i])
             return uniq[0] if len(uniq) == 1 else self._intern((op,) + tuple(uniq))
         if op == "Call":
-            # fsporkulubu9 2026-11-28 (IS-K4-GITHUB-PUBLISH-V32): symmetric math.hypot canonicalization
+            # 2026-11-28 (IS-K4-GITHUB-PUBLISH-V32): symmetric math.hypot canonicalization
             fn_name = args[0]
             call_args = list(args[1:])
             if fn_name == "math.hypot" and len(call_args) == 2:

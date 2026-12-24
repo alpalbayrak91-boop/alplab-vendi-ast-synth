@@ -1,5 +1,5 @@
 /-
-SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+SPDX-FileCopyrightText: 2026 AlpLab Research
 SPDX-License-Identifier: MIT
 
 Pure-Init Lean 4.36.0 Soundness Proof for Abelian Sandpile Dual-Hub Sign Reversal
@@ -16,7 +16,7 @@ and Algebraic Refutation of BLG-D2A82BA8 OEIS Novelty Claim:
 
 Zero external imports, zero sorry, zero decide. KURAL-3 compliant (0 chr(36)).
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye (ORCID 0009-0008-9737-4477)
-Package: KOTA-K4-fsporkulub-202612050705 | Work Item: IS-BLG-D2A82BA8
+Package: KOTA-K4-workerh-202612050705 | Work Item: IS-BLG-D2A82BA8
 -/
 
 namespace AbelianSandpileDualHubReversalSoundness

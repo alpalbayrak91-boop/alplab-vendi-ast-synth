@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
 """Pure-AST Zero-Dunder Zero-Subscript Zero-FloorDiv Zero-Loop Zero-Dead-Store 111-Singleton
-Supermodular Gate for IS-AFSPORK-E3CC4B (AxiomSplicer / vendi-ast-forge v1.0.0 & alplab-vendi-ast-synth v5.7.0).
+Supermodular Gate for IS-TASK-E3CC4B (AxiomSplicer / vendi-ast-forge v1.0.0 & alplab-vendi-ast-synth v5.7.0).
 
 Closes AXS-D4 (v5.6.0 FloorDiv 7x6=42-point flat plateaus & 555 BINARY_SUBSCR operations) via
 named CPython [-5..105] immortal-singleton tuple unpacking (`co_names == ()`, `555` `IS_OP`,

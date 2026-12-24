@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
 /**
- * KONU-4-ONCU-ARGE-VITRIN | HIBRIT-KESIF-202612031037-64F3B8 | IS-AALPESS-F3A112
+ * KONU-4-ONCU-ARGE-VITRIN | HIBRIT-KESIF-202612031037-64F3B8 | IS-TASK-F3A112
  * 1. WebCrypto (crypto.subtle) SHA-256 hashing of 1000 random agent IDs
  * 2. Merkle tree construction and Ed25519 root signature via WebCrypto
  * 3. Leaf-by-leaf verification of all 1000 leaves + Shared-Cone Frontier Deduplication latency in ms
@@ -157,8 +157,8 @@ async function runBenchmark() {
   return {
     paket_kodu: "HIBRIT-KESIF-202612031037-64F3B8",
     konu: "KONU-4-ONCU-ARGE-VITRIN",
-    hesap: "parska97",
-    is_id: "IS-AALPESS-F3A112",
+    hesap: "worker-q",
+    is_id: "IS-TASK-F3A112",
     maliyet_usd: "0.0000 USD",
     webcrypto_runtime: "Node.js " + process.version + " (W3C WebCrypto crypto.subtle SHA-256 + Ed25519)",
     agent_count: N,

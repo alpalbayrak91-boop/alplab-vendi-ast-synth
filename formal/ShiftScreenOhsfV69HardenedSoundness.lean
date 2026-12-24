@@ -1,9 +1,9 @@
 /-
-SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Research (fsporkulubu9@gmail.com)
+SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Research
 SPDX-License-Identifier: MIT
 
 Module      : ShiftScreenOhsfV69HardenedSoundness.lean
-Package     : SAAT-fsporkulubu9-202611290350
+Package     : SAAT-workerh-202611290350
 Work Item   : IS-K4-V690-SHIFTSCREEN-SPLITPOOL-STRICTSEL-HARDENED
 Topic       : KONU-4-ONCU-ARGE-VITRIN
 Dependencies: Pure Lean 4 Init only (zero Mathlib imports, zero sorryAx, zero ASCII-36 bytes).

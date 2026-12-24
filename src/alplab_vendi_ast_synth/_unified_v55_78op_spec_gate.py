@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Pure-AST Zero-Dunder Zero-Loop Zero-Dead-Store 111-Singleton Supermodular Gate (9860 bps)
 and CPython PEP 659 Adaptive Bytecode Specialization Auditor for alplab-vendi-ast-synth v5.5.0.
-Work Item: IS-AFSPORK-4CB972 (coupled with IS-AFSPORK-9E0D29).
+Work Item: IS-TASK-4CB972 (coupled with IS-TASK-9E0D29).
 Zero external dependencies. Zero ASCII-36 bytes (USD only, KURAL-3)."""
 from __future__ import annotations
 

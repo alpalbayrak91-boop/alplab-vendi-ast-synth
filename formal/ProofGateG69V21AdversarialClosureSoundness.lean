@@ -1,9 +1,9 @@
 -- SPDX-License-Identifier: MIT
 /-!
 # ProofGate Gate 6.9 v2.1 Adversarial Closure Soundness (G69-V21-D1..D6)
-Task ID : IS-AALPESS-E0EC69 (IS-K4-G69-GH-SARIF-ACTION-02)
+Task ID : IS-TASK-E0EC69 (IS-K4-G69-GH-SARIF-ACTION-02)
 Topic   : KONU-3-LEAN4-META-DENETIM
-Package : SAAT-mahokardas1-202611300120
+Package : SAAT-workerm-202611300120
 Refs    : BLG-81F11F44 (INV-10), BLG-D4A9869E (Konu-Sapmasi), BLG-2FF06701 (INV-08 v10)
 Cost    : 0.0000 USD (Pure-Init Lean 4.36.0, --trust=0, -DwarningAsError=true, 0 sorryAx, 0 chr(36)).
 -/

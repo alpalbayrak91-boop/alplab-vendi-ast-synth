@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v5.9.0 (IS-AFSPORK-5D0B3B):
+"""alplab-vendi-ast-synth v5.9.0 (IS-TASK-5D0B3B):
 Optimistic Cycle-Stratified Contextual EqSat (OptEqSat + Semi-Naive Joins + Cross-Branch Clamp/Hinge Elision),
 Stateful HMAC-SHA256 Double-Ratchet + Vendi Information Gain (VIG) + Tombstone Quarantine AST Operator Lifecycle,
 Reconciled 102/106-Operator PSD + Rank-1 LOO Log-VAS + VNS Corpus (Strict Ladder 54..106),
 Hardened Lean4 Char/Raw-String/Multiline Lexer, Waybill 0,500/1,250 Guard, Fixpoint BiDi SARIF v2.1.0 Sanitizer,
 49-Script CI Lock, and Pure-AST Zero-Dunder 555-IS_OP Singleton Gate (31972 bps).
 
-Work Item : IS-AFSPORK-5D0B3B (legacy alias: IS-K4-OPTEQSAT-DOUBLERATCHET-VIG-V59-20261128)
-Topic     : KONU-4-ONCU-ARGE-VITRIN | Account: fsporkulubu9@gmail.com
+Work Item : IS-TASK-5D0B3B (legacy alias: IS-K4-OPTEQSAT-DOUBLERATCHET-VIG-V59-20261128)
+Topic     : KONU-4-ONCU-ARGE-VITRIN
 Builds On : BLG-BF595DAC, BLG-DC5842AF, BLG-DCA85F47, BLG-81F11F44, BLG-D4A9869E
 Compliance: Zero external dependencies, 0 ASCII-36 bytes (USD only, KURAL-3).
 """
@@ -54,7 +54,7 @@ except ModuleNotFoundError:
         verify_zero_dead_store_ast_v59,
     )
 
-WORK_ITEM_ID_V59 = "IS-AFSPORK-5D0B3B"
+WORK_ITEM_ID_V59 = "IS-TASK-5D0B3B"
 LEGACY_WORK_ITEM_V59 = "IS-K4-OPTEQSAT-DOUBLERATCHET-VIG-V59-20261128"
 MODULE_VERSION_V59 = "5.9.0"
 

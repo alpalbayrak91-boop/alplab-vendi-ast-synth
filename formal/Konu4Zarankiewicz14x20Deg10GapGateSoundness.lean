@@ -4,7 +4,7 @@
 ================================================================================
 Konu4Zarankiewicz14x20Deg10GapGateSoundness.lean
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-Package: SAAT-fsporkulubu9-202612060050 | Topic: KONU-4-ONCU-ARGE-VITRIN
+Package: SAAT-workerh-202612060050 | Topic: KONU-4-ONCU-ARGE-VITRIN
 Pure-Init Lean 4.36.0 (zero Mathlib imports, zero unproven obligations, zero decide)
 
 SCOPE DISCLOSURE (WHAT IS PROVED VS NOT PROVED):

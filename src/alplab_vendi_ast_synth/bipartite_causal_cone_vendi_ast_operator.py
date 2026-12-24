@@ -17,7 +17,7 @@ Primary literature references:
       For Science And Machine Learning",
      https://arxiv.org/abs/2310.12952v3
 
-Package: KOTA-K4-fsporkulub-202612051005 | Topic: KONU-4-ONCU-ARGE-VITRIN
+Package: KOTA-K4-workerh-202612051005 | Topic: KONU-4-ONCU-ARGE-VITRIN
 Cost: 0.0000 USD (zero ASCII-36 bytes).
 """
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Regression tests for KOMUTAN-DALGA-20261205-16-fsporkulubu9 Vendi AST Splicer hardening.
+"""Regression tests for KOMUTAN-DALGA-20261205-16-workerh Vendi AST Splicer hardening.
 
 Covers seven edge-case & spec-gaming vulnerabilities in vendi_ast_splicer and
 renyi_vendi_alpha_ast_splicer:

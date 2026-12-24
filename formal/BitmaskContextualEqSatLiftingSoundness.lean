@@ -4,7 +4,7 @@ KONU-12-NE-YAPABILIRIZ: Bitmask-Guarded Contextual Equality Saturation (BG-CEqSa
 Universal Lean 4 (pure-Init) soundness proofs for:
   1. Boolean case-split lifting over arbitrary world-indexed relations
   2. Contextual congruence of conditional guards (ite)
-  3. Exact hinge specialization & IS-AFSPORK-5D0B3B critical-pair elision
+  3. Exact hinge specialization & IS-TASK-5D0B3B critical-pair elision
   4. Contextual Witness Materialization (additive cross-branch lifting)
   5. Depth-2 nested tariff guard collapse & redundant inner guard elimination
 Zero `decide` finite-number checks, zero `sorry`, zero `import Mathlib`.
@@ -53,7 +53,7 @@ theorem hinge_eq_max_zero_sub (d inc : Int) :
   · simp [h]
     omega
 
-/-- Theorem 6: IS-AFSPORK-5D0B3B critical-pair elision (`ite(d ≤ inc, 0, d - inc) = hingeInt`). -/
+/-- Theorem 6: IS-TASK-5D0B3B critical-pair elision (`ite(d ≤ inc, 0, d - inc) = hingeInt`). -/
 theorem ite_hinge_elision_from_sub (d inc : Int) :
     (if d ≤ inc then (0 : Int) else d - inc) = max 0 (d - inc) := by
   rw [← hinge_eq_max_zero_sub]

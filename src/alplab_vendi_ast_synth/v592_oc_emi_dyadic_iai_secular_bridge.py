@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v5.9.2 (IS-AFSPORK-0B4925 / SAAT-fsporkulubu9-202611281235):
+"""alplab-vendi-ast-synth v5.9.2 (IS-TASK-0B4925 / SAAT-workerh-202611281235):
 Self-Contained Hardened OC-EMI v4 D0..D9 Closure Verifier, Dyadic-Triadic-TwoParent IaI Bridge Gate,
 PSD-Guarded Vendi VS_1/VS_2 Engine, Exact O(n) Incremental Frobenius q=2 Vendi Selector,
 Reconciled 114->118->122->126->130->134 Operator Corpus, and OASIS SARIF v2.1.0 Exporter.
@@ -76,8 +76,8 @@ else:
     )
 
 MODULE_VERSION_V592 = "5.9.2"
-WORK_ITEM_V592 = "IS-AFSPORK-0B4925"
-PACKAGE_CODE_V592 = "SAAT-fsporkulubu9-202611281235"
+WORK_ITEM_V592 = "IS-TASK-0B4925"
+PACKAGE_CODE_V592 = "SAAT-workerh-202611281235"
 DEADEND_CLOSED_V592 = "DEADEND-K4-V592-WALRUSGUARD-AUGFLOAT-DIV0DSE-NESTEDDEF-DYADICK2-NONPSD-20261128"
 
 

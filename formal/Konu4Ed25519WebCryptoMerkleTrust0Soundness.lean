@@ -1,7 +1,7 @@
 /-
 SPDX-FileCopyrightText: 2026 AlpLab Research (KONU-4-ONCU-ARGE-VITRIN)
 SPDX-License-Identifier: MIT
-Paket: HIBRIT-KESIF-202612010435-552FC3 | Hesap: alpeinstein2018
+Paket: HIBRIT-KESIF-202612010435-552FC3
 
 Pure-Init Lean 4.36.0 (--trust=0 -DwarningAsError=true) Constructive Soundness Proofs:
   - Modular Ed25519 cofactorless & cofactored signature verification completeness

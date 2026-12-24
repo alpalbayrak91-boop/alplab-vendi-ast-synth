@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v6.9.0:
 Hardened Split-Pool ShiftScreen-OHSF-eBH v2.1 (Closes v6.8.0 D1 Double-Tilt, D2 In-Prefix
@@ -7,7 +7,7 @@ Shrinkage, and D4 Tie-Order Asymmetry), Strict-Selection Exact Rational B/n Swee
 (Lim arXiv:2611.21509v1 Theorem 5, Theorem 6 & Remark 88), Mutation/Iterator-Safe
 ODeSSy Loop-Guard Cloner, and 46-Operator CreativeDC/IaI Vendi/qVS_2/VAS_2 Showcase.
 
-Package   : SAAT-fsporkulubu9-202611290435
+Package   : SAAT-workerh-202611290435
 Work Item : IS-K4-V690-SHIFTSCREEN-SPLITPOOL-STRICTSEL-HARDENED
 Topic     : KONU-4-ONCU-ARGE-VITRIN
 Builds On : BLG-BF595DAC (Alpess 108 shipments = 5464.80 USD),

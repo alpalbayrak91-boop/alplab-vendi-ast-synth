@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.2.0 Core Gate & Streaming FDR Controller:
 Online Donation e-LOND (O(log t) Exact-Rational Order-Statistic Treap), Exact Integer-Scaled

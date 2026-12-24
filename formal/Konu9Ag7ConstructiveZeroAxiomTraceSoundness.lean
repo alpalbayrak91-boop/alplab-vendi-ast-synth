@@ -2,7 +2,7 @@
 /-!
 KONU-4-ONCU-ARGE-VITRIN & KONU-9-MIKRO-URUN-KREDI | EYLEM-818-11301350
 Modul: formal/Konu9Ag7ConstructiveZeroAxiomTraceSoundness.lean
-Kaynak Referans: formal/Konu9Ag7AutoTopupCircuitBreaker.lean (IS-AVEIRA8-C88E80, 18 teorem)
+Kaynak Referans: formal/Konu9Ag7AutoTopupCircuitBreaker.lean (IS-TASK-C88E80, 18 teorem)
 Hedef Derleyici: Lean 4.36.0 (Saf Init, autoImplicit=false, warningAsError=true, 0 aksiyom, 0 ASCII-36)
 Birim: 1 USD = 1,000,000 mikro_usd (1 cent = 10,000 mikro_usd)
 

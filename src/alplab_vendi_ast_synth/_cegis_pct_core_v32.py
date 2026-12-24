@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """Core engine for alplab-vendi-ast-synth v3.2.0:
 - Strict-Int 0-Call/0-Attr Gate closing V31-D01 (float/NaN/Inf/str/container bypass)

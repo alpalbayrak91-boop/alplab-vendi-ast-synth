@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.4.0 (Exact Sun-Wang Deficit Sieve + Cholesky Ridge Leverage-Vendi +
 LeakSpec v0.4.0 Multi-Lineage .ipynb CFG + FaithAlign-600 3-Valued Context & M3 Verifier):

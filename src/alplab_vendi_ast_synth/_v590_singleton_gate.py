@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
 """Pure-AST Plateau-Free Zero-Dunder 555-IS_OP Supermodular Gate for KONU-4 v5.9.0 (31972 bps).
-Work Item: IS-AFSPORK-5D0B3B | Zero ASCII-36 bytes (USD only, KURAL-3).
+Work Item: IS-TASK-5D0B3B | Zero ASCII-36 bytes (USD only, KURAL-3).
 """
 from __future__ import annotations
 

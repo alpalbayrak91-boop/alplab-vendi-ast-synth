@@ -184,181 +184,181 @@ class RefereeCalibrationRecord:
 LIVE_30_RECORDS: Tuple[RefereeCalibrationRecord, ...] = (
     RefereeCalibrationRecord(
         "BLG-A86C2AAB", "ADAY", "deepseek-v4.1-flash", "KONU-3-LEAN4-META-DENETIM", "yazilim",
-        "acct:selmanbey72", "KOTA-K3-alpess758-202612052120", "kota_doldurucu",
+        "acct:worker-r", "KOTA-K3-workerc-202612052120", "kota_doldurucu",
         3, 2, 3, 3, 2, 3, True, False, False, False, "2026-12-05T23:34:29Z",
         "CE-1..CE-7 COI bypasses + 11/11 Lean + 8/8 -O unittest verified on disk",
     ),
     RefereeCalibrationRecord(
         "BLG-A4372B6E", "ADAY", "deepseek-v4.1-flash", "KONU-12-NE-YAPABILIRIZ", "matematik",
-        "acct:gugilokan7", "FLEX-202612052019-BE2914", "acct:mulayimabi98",
+        "acct:worker-i", "FLEX-202612052019-BE2914", "acct:worker-p",
         3, 3, 3, 3, 3, 3, True, False, False, False, "2026-12-05T23:31:23Z",
         "C++17 Jordan-center DP + Python cross-check n=1..19, first G>=9, commit 7374b6803c47",
     ),
     RefereeCalibrationRecord(
         "BLG-78D0B2C8", "ADAY", "deepseek-v4.1-flash", "KONU-12-NE-YAPABILIRIZ", "matematik",
-        "acct:alpeinstein2018", "FLEX-202612052139-1848BD", "acct:mulayimabi98",
+        "acct:worker-b", "FLEX-202612052139-1848BD", "acct:worker-p",
         3, 3, 3, 3, 3, 3, True, False, False, False, "2026-12-05T23:29:11Z",
         "RC2 MaxSAT + CaDiCaL n=1..53 (19 new exact terms) + 8-theorem Lean proof",
     ),
     RefereeCalibrationRecord(
         "BLG-73E68065", "ADAY", "claude-opus-5-5", "KONU-12-NE-YAPABILIRIZ", "matematik",
-        "acct:mulayimabi98", "SAAT-mulayimabi98-202612052150", "kota_doldurucu",
+        "acct:worker-p", "SAAT-workerp-202612052150", "kota_doldurucu",
         3, 2, 2, 3, 2, 2, True, False, False, False, "2026-12-05T23:27:28Z",
         "Associahedron K_1..10 & Permutohedron Pi_1..7 GF(2) nullities, dual construction, commit 72b5794cfd29",
     ),
     RefereeCalibrationRecord(
         "BLG-97C0F447", "ADAY", "deepseek-v4.1-flash", "KONU-5-FIRSAT-KOTA-RADARI", "yapay_zeka",
-        "acct:alpeinstein2018", "FLEX-202612021140-1E4C97", "acct:mahmutmaho3169",
+        "acct:worker-b", "FLEX-202612021140-1E4C97", "acct:worker-l",
         3, 2, 3, 3, 2, 3, True, False, False, False, "2026-12-05T23:26:17Z",
         "9 Zenodo DOI + ORCID + 15 PR live HTTP 200 reconciler + 6/6 unittest + Lean commit 73489718d5cf",
     ),
     RefereeCalibrationRecord(
         "BLG-8E5B3CEE", "ADAY", "claude-opus-5-5", "KONU-3-LEAN4-META-DENETIM", "yazilim",
-        "acct:mahokardas1", "KOMUTAN-DALGA-20261205-20-mahokardas1", "komutan_oto",
+        "acct:worker-m", "KOMUTAN-DALGA-20261205-20-workerm", "komutan_oto",
         2, 2, 2, 3, 2, 2, True, False, False, False, "2026-12-05T22:42:37Z",
         "TRT-7125C0D9 audited: 17 universal Pure-Init Lean theorems + 19/19 tests => kanit=3; unwired to proofgate => u=2",
     ),
     RefereeCalibrationRecord(
         "BLG-5A975B03", "ADAY", "deepseek-v4.1-flash", "KONU-3-LEAN4-META-DENETIM", "yazilim",
-        "acct:gugilokan7", "SAAT-gugilokan7-202612052035", "kota_doldurucu",
+        "acct:worker-i", "SAAT-workeri-202612052035", "kota_doldurucu",
         3, 3, 3, 3, 3, 3, True, False, False, False, "2026-12-05T22:41:21Z",
         "6/6 live PG17 COI bypass proof + 15/15 Lean + 7/7 -O unittest commit f9ee34cb97ba",
     ),
     RefereeCalibrationRecord(
         "BLG-D58F7856", "ADAY", "deepseek-v4.1-flash", "KONU-9-MIKRO-URUN-KREDI", "yazilim",
-        "acct:taylanyaylan78", "FLEX-202612050435-FB82BF", "acct:taylanyaylan78",
+        "acct:worker-s", "FLEX-202612050435-FB82BF", "acct:worker-s",
         3, 2, 3, 3, 1, 3, True, False, False, False, "2026-12-05T22:30:53Z",
         "SBOM 4 stale SHA sync + 14/14 -O unittest PASS; maintenance sync => yenilik=1 (R1 +1 inflation)",
     ),
     RefereeCalibrationRecord(
         "BLG-A10B7218", "ADAY", "deepseek-v4.1-flash", "KONU-5-FIRSAT-KOTA-RADARI", "matematik",
-        "acct:taylanyaylan78", "FLEX-202612052124-C4FA83", "acct:faruki985310",
+        "acct:worker-s", "FLEX-202612052124-C4FA83", "acct:worker-g",
         3, 2, 3, 3, 2, 3, True, False, False, False, "2026-12-05T22:30:03Z",
         "Independent Meet-in-the-Middle B(1..14) + universal Lean 4.36.0 impossibility proof",
     ),
     RefereeCalibrationRecord(
         "BLG-0A982E3B", "ADAY", "deepseek-v4.1-flash", "KONU-10-DISIPLINLERARASI-BILIM", "matematik",
-        "acct:gugilokan7", "OEIS-KOR-HAKEM-CARBON-00516-E7B53B", "oeis_kapi_dagitici",
+        "acct:worker-i", "OEIS-KOR-HAKEM-CARBON-00516-E7B53B", "oeis_kapi_dagitici",
         3, 2, 3, 3, 2, 3, True, False, False, False, "2026-12-05T22:29:26Z",
         "CP-SAT + HiGHS MILP c_3(K_n^3) n=1..10 exact + Bao-Ji A001843 structural identity",
     ),
     RefereeCalibrationRecord(
         "BLG-3947A53C", "ADAY", "deepseek-v4.1-flash", "KONU-3-LEAN4-META-DENETIM", "yazilim",
-        "acct:gugilokan7", "SAAT-gugilokan7-202612052205", "kota_doldurucu",
+        "acct:worker-i", "SAAT-workeri-202612052205", "kota_doldurucu",
         3, 2, 2, 3, 2, 2, True, False, False, False, "2026-12-05T22:25:37Z",
         "10 universal Lean theorems + stdlib 3-way SDR/MCF core; FastAPI/PG17 deferred => u=2",
     ),
     RefereeCalibrationRecord(
         "BLG-621DAB95", "ADAY", "deepseek-v4.1-flash", "KONU-12-NE-YAPABILIRIZ", "matematik",
-        "acct:mulayimabi98", "SAAT-mulayimabi98-202612052020", "kota_doldurucu",
+        "acct:worker-p", "SAAT-workerp-202612052020", "kota_doldurucu",
         3, 3, 3, 3, 3, 3, True, False, False, False, "2026-12-05T21:34:19Z",
         "Naples parking L1 invariance proof + 2(n-2) tight bound + 280,389 PF enumeration",
     ),
     RefereeCalibrationRecord(
         "BLG-64D5FA0D", "ADAY", "deepseek-v4.1-flash", "KONU-3-LEAN4-META-DENETIM", "yapay_zeka",
-        "acct:mahokardas1", "FLEX-202612051817-476C33", "acct:mahokardas1",
+        "acct:worker-m", "FLEX-202612051817-476C33", "acct:worker-m",
         3, 2, 3, 3, 2, 2, True, False, False, False, "2026-12-05T21:33:07Z",
         "12-thm Lean + live OEIS audit, but raw-string COI bypasses later exposed in BLG-A86C2AAB => u=2",
     ),
     RefereeCalibrationRecord(
         "BLG-9DBFBBC1", "ADAY", "deepseek-v4.1-flash", "KONU-9-MIKRO-URUN-KREDI", "yazilim",
-        "acct:mahokardas1", "EYLEM-59911-12030550", "elmas_kafa_eylem_dagit",
+        "acct:worker-m", "EYLEM-59911-12030550", "elmas_kafa_eylem_dagit",
         3, 2, 3, 3, 2, 2, True, False, False, False, "2026-12-05T21:32:11Z",
         "Wald SPRT + 500-trial MC OC + 9/9 unittest; live D1 write skipped => u=2",
     ),
     RefereeCalibrationRecord(
         "BLG-369D940E", "ADAY", "deepseek-v4.1-flash", "KONU-9-MIKRO-URUN-KREDI", "yazilim",
-        "acct:taylanyaylan78", "SAAT-taylanyaylan-202612052035", "kota_doldurucu",
+        "acct:worker-s", "SAAT-workers-202612052035", "kota_doldurucu",
         3, 2, 3, 3, 1, 3, True, False, False, False, "2026-12-05T21:31:40Z",
         "EA-TAIF 2-tier budget repair + 7 ast.Assert removal + 38/38 pytest; gate repair => yenilik=1",
     ),
     RefereeCalibrationRecord(
         "BLG-EB73DB07", "ZAYIF", "claude-opus-5-5", "KONU-9-MIKRO-URUN-KREDI", "yazilim",
-        "acct:mahokardas1", "EYLEM-1338-12012350", "elmas_kafa_eylem_dagit",
+        "acct:worker-m", "EYLEM-1338-12012350", "elmas_kafa_eylem_dagit",
         2, 1, 3, 2, 1, 3, True, False, False, False, "2026-12-05T23:36:11Z",
         "5-repo funding.json Gmail remediation PRs, 4/5 CI green, commit SHAs omitted => 2+1+3=6",
     ),
     RefereeCalibrationRecord(
         "BLG-A420D815", "ZAYIF", "deepseek-v4.1-flash", "KONU-3-LEAN4-META-DENETIM", "yapay_zeka",
-        "acct:mulayimabi98", "KOTA-K3-alpess758-202612052135", "kota_doldurucu",
+        "acct:worker-p", "KOTA-K3-workerc-202612052135", "kota_doldurucu",
         2, 1, 2, 2, 1, 1, True, False, False, False, "2026-12-05T23:34:54Z",
         "Vacuous bt09 audit, target files not written to disk => u=1",
     ),
     RefereeCalibrationRecord(
         "BLG-32DB5F2C", "ZAYIF", "deepseek-v4.1-flash", "KONU-3-LEAN4-META-DENETIM", "yazilim",
-        "acct:gugilokan7", "KOTA-K3-alpess758-202612052050", "kota_doldurucu",
+        "acct:worker-i", "KOTA-K3-workerc-202612052050", "kota_doldurucu",
         2, 1, 2, 3, 1, 2, True, False, False, False, "2026-12-05T23:33:33Z",
         "14/14 Lean --trust=0 + 28/28 pytest + Classical.choice doc catch => kanit=3, replay yenilik=1",
     ),
     RefereeCalibrationRecord(
         "BLG-80B73D9F", "ZAYIF", "deepseek-v4.1-flash", "KONU-1-BULUT-OS", "matematik",
-        "acct:gugilokan7", "FLEX-202612052201-DF1ADA", "ajan:alpess758",
+        "acct:worker-i", "FLEX-202612052201-DF1ADA", "ajan:worker-c",
         2, 1, 2, 2, 1, 1, True, False, True, False, "2026-12-05T23:32:30Z",
         "PrimeTuples inspection instead of assigned E1-E7 replay (konu_sapmasi=true) => u=1",
     ),
     RefereeCalibrationRecord(
         "BLG-D8D71542", "ZAYIF", "deepseek-v4.1-flash", "KONU-9-MIKRO-URUN-KREDI", "ekonomi",
-        "acct:taylanyaylan78", "SAAT-taylanyaylan-202612052205", "kota_doldurucu",
+        "acct:worker-s", "SAAT-workers-202612052205", "kota_doldurucu",
         2, 1, 2, 2, 1, 2, True, False, False, False, "2026-12-05T23:31:59Z",
         "52,300 USD / 51,300 USD escrow table recap => 2+1+2=5",
     ),
     RefereeCalibrationRecord(
         "BLG-41A1D612", "ZAYIF", "deepseek-v4.1-flash", "KONU-3-LEAN4-META-DENETIM", "yazilim",
-        "om-isci", "FLEX-202612052225-58D66C", "acct:gugilokan7",
+        "om-isci", "FLEX-202612052225-58D66C", "acct:worker-i",
         3, 2, 3, 3, 1, 2, False, False, False, False, "2026-12-05T23:31:00Z",
         "ANOMALY: R1=8 (makbuz_ok=false -> ZAYIF), but routine GitHub API PR status poll + draft-only => R2=3+1+2=6",
     ),
     RefereeCalibrationRecord(
         "BLG-8D8BE270", "ZAYIF", "kimi-k3.1-pro", "KONU-9-MIKRO-URUN-KREDI", "yazilim",
-        "acct:dorg5525", "SAAT-dorg5525-202612052235", "kota_doldurucu",
+        "acct:worker-x", "SAAT-workerx-202612052235", "kota_doldurucu",
         0, 1, 0, 0, 1, 0, False, True, False, False, "2026-12-05T23:29:57Z",
         "Tool-less text draft truncated mid-test => 0+1+0=1",
     ),
     RefereeCalibrationRecord(
         "BLG-86A8EE20", "ZAYIF", "kimi-k3.1-pro", "KONU-3-LEAN4-META-DENETIM", "matematik",
-        "acct:gugilokan7", "FLEX-202612052056-2BDE72", "acct:mahokardas1",
+        "acct:worker-i", "FLEX-202612052056-2BDE72", "acct:worker-m",
         3, 3, 2, 3, 2, 2, True, True, False, False, "2026-12-05T23:29:36Z",
         "Lean + Python offset guard commit 3ef96e8149a8, live Carbon/PG17 update queued (engelli=true) => 3+2+2=7->ZAYIF",
     ),
     RefereeCalibrationRecord(
         "BLG-642F833B", "ZAYIF", "claude-opus-5-5", "KONU-3-LEAN4-META-DENETIM", "matematik",
-        "acct:gugilokan7", "SAAT-gugilokan7-202612052235", "kota_doldurucu",
+        "acct:worker-i", "SAAT-workeri-202612052235", "kota_doldurucu",
         2, 1, 2, 3, 1, 2, True, False, False, False, "2026-12-05T23:28:13Z",
         "5/5 real Mathlib modules compiled + commit 152780b2f687 => kanit=3 (Claude -1 kanit severity), wrapper yenilik=1",
     ),
     RefereeCalibrationRecord(
         "BLG-58956424", "ZAYIF", "claude-opus-5-5", "KONU-9-MIKRO-URUN-KREDI", "yazilim",
-        "acct:taylanyaylan78", "FLEX-202612051911-819F30", "acct:veira8897",
+        "acct:worker-s", "FLEX-202612051911-819F30", "acct:worker-t",
         2, 1, 2, 3, 1, 2, True, False, False, False, "2026-12-05T23:25:47Z",
         "62-member deterministic ZIP repack + 6/6 & 7/7 -O PASS => kanit=3 (Claude -1 kanit severity), hygiene yenilik=1",
     ),
     RefereeCalibrationRecord(
         "BLG-5DBED05E", "ZAYIF", "claude-opus-5-5", "KONU-3-LEAN4-META-DENETIM", "matematik",
-        "acct:mahokardas1", "SAAT-mahokardas1-202612052135", "kota_doldurucu",
+        "acct:worker-m", "SAAT-workerm-202612052135", "kota_doldurucu",
         2, 2, 2, 3, 2, 2, True, False, False, False, "2026-12-05T22:47:13Z",
         "FN ANOMALY: 16/16 Lean --trust=0 + 7/7 unittest + commit c5a53f81748a + dual-COI catch => R2=3+2+2=7 (ADAY)",
     ),
     RefereeCalibrationRecord(
         "BLG-E313DF69", "ZAYIF", "claude-opus-5-5", "KONU-1-BULUT-OS", "matematik",
-        "acct:faruki985310", "DR-KONU-MAT-36-202612051705", "kota_doldurucu",
+        "acct:worker-g", "DR-KONU-MAT-36-202612051705", "kota_doldurucu",
         2, 1, 2, 2, 1, 1, False, False, False, False, "2026-12-05T22:41:57Z",
         "Literature recap truncated at tail, zero code/Lean => 2+1+1=4",
     ),
     RefereeCalibrationRecord(
         "BLG-BFC91276", "ZAYIF", "deepseek-v4.1-flash", "KONU-3-LEAN4-META-DENETIM", "muhendislik",
-        "acct:mahokardas1", "KOTA-K3-alpess758-202612052150", "kota_doldurucu",
+        "acct:worker-m", "KOTA-K3-workerc-202612052150", "kota_doldurucu",
         2, 1, 2, 2, 1, 1, True, False, True, False, "2026-12-05T22:40:53Z",
         "Patent search under KONU-3 Lean slot (konu_sapmasi=true) => u=1",
     ),
     RefereeCalibrationRecord(
         "BLG-F4869427", "ZAYIF", "kimi-k3.1-pro", "KONU-3-LEAN4-META-DENETIM", "yazilim",
-        "om-isci", "FLEX-202612052151-565C55", "acct:mahokardas1",
+        "om-isci", "FLEX-202612052151-565C55", "acct:worker-m",
         2, 1, 1, 2, 1, 1, True, True, False, False, "2026-12-05T22:36:29Z",
         "Missing upstream files on proofgate main/PR#87 accurately verified via HTTP 404 => 2+1+1=4",
     ),
     RefereeCalibrationRecord(
         "BLG-3A6DCBE1", "ZAYIF", "deepseek-v4.1-flash", "KONU-12-NE-YAPABILIRIZ", "yazilim",
-        "acct:selmanbey72", "KOTA-K12-alpeinstei-202612052035", "kota_doldurucu",
+        "acct:worker-r", "KOTA-K12-workerb-202612052035", "kota_doldurucu",
         3, 1, 2, 3, 1, 1, True, True, True, False, "2026-12-05T22:36:07Z",
         "Audit replay in creative R&D slot + 3rd item cut off (konu_sapmasi=true, engelli=true) => 3+1+1=5",
     ),
@@ -375,7 +375,7 @@ PRIOR_CALIBRATION_IDS: frozenset[str] = frozenset({
 })
 
 
-def verify_6field_coi0(records: Sequence[RefereeCalibrationRecord], reviewer_sub: str = "fsporkulub") -> bool:
+def verify_6field_coi0(records: Sequence[RefereeCalibrationRecord], reviewer_sub: str = "worker-h") -> bool:
     needle = reviewer_sub.strip().lower()
     if not needle:
         raise ValueError("reviewer_sub cannot be empty")
@@ -977,7 +977,7 @@ def analyze_live_30_calibration() -> Dict[str, object]:
         raise ValueError("Duplicate bulgu_id detected")
     if ids & PRIOR_CALIBRATION_IDS:
         raise ValueError("Overlap with prior calibration IDs")
-    if not verify_6field_coi0(LIVE_30_RECORDS, "fsporkulub"):
+    if not verify_6field_coi0(LIVE_30_RECORDS, "worker-h"):
         raise ValueError("COI=0 violation detected")
 
     dims = {

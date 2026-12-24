@@ -71,17 +71,17 @@ class TestKrigingMirtVendiRefereeCalibrator(unittest.TestCase):
 
     def test_05_6field_coi0_and_zero_prior_overlap(self) -> None:
         self.assertEqual(len(kmrc.LIVE_30_RECORDS), 30)
-        self.assertTrue(kmrc.verify_6field_coi0(kmrc.LIVE_30_RECORDS, "fsporkulub"))
+        self.assertTrue(kmrc.verify_6field_coi0(kmrc.LIVE_30_RECORDS, "worker-h"))
         ids = {r.bulgu_id for r in kmrc.LIVE_30_RECORDS}
         self.assertEqual(len(ids & kmrc.PRIOR_CALIBRATION_IDS), 0)
 
         leaked = kmrc.RefereeCalibrationRecord(
             "BLG-F0EA532E", "ADAY", "deepseek-v4.1-flash", "KONU-4-ONCU-ARGE-VITRIN", "matematik",
-            "acct:fsporkulubu9", "KOTA-K4-fsporkulub-202612051935", "kota_doldurucu",
+            "acct:worker-h", "KOTA-K4-workerh-202612051935", "kota_doldurucu",
             3, 2, 3, 3, 2, 3, True, False, False, False, "2026-12-05T21:26:18Z",
             "Proxy-agent COI leak witness",
         )
-        self.assertFalse(kmrc.verify_6field_coi0([leaked], "fsporkulub"))
+        self.assertFalse(kmrc.verify_6field_coi0([leaked], "worker-h"))
 
     def test_06_exact_rational_kappa_moment_parity_and_prevalence_paradox(self) -> None:
         skew_r1 = [3] * 26 + [2, 2, 2, 0]

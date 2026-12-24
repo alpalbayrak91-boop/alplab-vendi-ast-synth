@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any, Dict, FrozenSet, List, Mapping, Optional, Sequence, Set, Tuple
 
 MODULE_VERSION = "7.0.0"
-WORK_ITEM = "SAAT-fsporkulubu9-202611301920"
+WORK_ITEM = "SAAT-workerh-202611301920"
 KONU_ID = "KONU-4-ONCU-ARGE-VITRIN"
 COST_USD = "0.0000 USD"
 

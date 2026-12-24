@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""IS-AFSPORK-E3CC4B Bridge Module for alplab-vendi-ast-synth v5.7.0:
+"""IS-TASK-E3CC4B Bridge Module for alplab-vendi-ast-synth v5.7.0:
 AxiomSplicer (vendi-ast-forge v1.0.0) IaI AST Operators, Integer Octagon Tight-Closure ROBDD
 Regime Splicer, 48-Pool VS_2 -> VS_1 Cascade Selector (308 -> 28 Jacobi solves = 11.0x speedup),
 PEP 744 _GUARD_IP Stencil Cost Model, 6x6 TW-DAG Kuhn-Munkres Veron Corridor Router,
@@ -502,7 +502,7 @@ def run_full_v570_verification() -> Dict[str, Any]:
     assert live_score == 31180
 
     summary: Dict[str, Any] = {
-        "work_item_id": "IS-AFSPORK-E3CC4B",
+        "work_item_id": "IS-TASK-E3CC4B",
         "module_version": MODULE_VERSION_V57,
         "defects_axs_d1_to_d4": defects,
         "axiomsplicer_48pool_cascade": cascade,
@@ -521,7 +521,7 @@ def run_full_v570_verification() -> Dict[str, Any]:
 def main_cli_v57(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="axiomsplicer-v57-verify",
-        description="IS-AFSPORK-E3CC4B AxiomSplicer + Octagon + 48-Pool Cascade Verifier",
+        description="IS-TASK-E3CC4B AxiomSplicer + Octagon + 48-Pool Cascade Verifier",
     )
     parser.add_argument("--json-out", default=None)
     parser.add_argument("--sarif-out", default=None)

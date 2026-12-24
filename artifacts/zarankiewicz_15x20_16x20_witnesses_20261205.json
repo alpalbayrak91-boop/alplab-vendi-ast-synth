@@ -53,7 +53,7 @@
     "kr": 0,
     "kc": 0,
     "sha256": "ce70ff4a47ffe565b3fbdc5c6529644612b743feeb0156289af7eea446e3d249",
-    "derivation": "Coordinate exact row/col LNS from 16x19(w=141)+4=145 -> 146 and exact 1-col BnB from veira 16x19(w=142)+4=146",
+    "derivation": "Coordinate exact row/col LNS from 16x19(w=141)+4=145 -> 146 and exact 1-col BnB from an earlier 16x19(w=142)+4=146",
     "delta_vs_bhan_nobili_langer_2026_16x19_132": 14,
     "delta_vs_saurabh_2026_16x19_136": 10,
     "delta_vs_16x18_137": 9,

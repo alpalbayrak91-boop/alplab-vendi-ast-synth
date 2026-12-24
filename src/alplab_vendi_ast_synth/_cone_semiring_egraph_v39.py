@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """Lexicographic Cone-Distortion Provenance-Semiring Colored E-Graph Engine (v3.9.0)."""
 from __future__ import annotations

@@ -12,7 +12,7 @@
     "w137_rejected_bps": 0
   },
   "unconditional_w136_proof": {
-    "certificate_json_sha256": "539c8b9b287b185e731a76e4ec9ad8a0798c81c008157c5d6eaf185384892381",
+    "certificate_json_sha256": "550c1f5226368b9ca292d8025a5b9e7e5d5cb7ca57ac407f7d3ef8542ad560fd",
     "five_dgh_profiles_at_w137": 5,
     "kissat_lrat_cores": [
       {

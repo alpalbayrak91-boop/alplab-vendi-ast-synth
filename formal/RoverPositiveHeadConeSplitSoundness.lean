@@ -1,7 +1,7 @@
 -- SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 -- SPDX-License-Identifier: MIT
 /-
-  KONU-4-ONCU-ARGE-VITRIN | SAAT-fsporkulubu9-202611302120 | IS-AFSPORK-83475C
+  KONU-4-ONCU-ARGE-VITRIN | SAAT-workerh-202611302120 | IS-TASK-83475C
   Pure-Init Lean 4.36.0 (--trust=0 -DwarningAsError=true) Constructive Soundness Module:
     1. Positive-Head Multi-Path Unfolding Partition Identity (M_phi^+ Law)
     2. Knuth-Dijkstra Free-Set Antimonotonicity & Active-Witness Leaf Invariance

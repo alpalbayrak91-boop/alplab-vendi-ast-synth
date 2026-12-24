@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """ProofGate-Live /v1/audit/tvg & /v1/audit/v62/tvg-sarif FastAPI Router, CLI & OASIS SARIF v2.1.0 Bridge.
 
-Work Items: IS-AGUGILO-C589AF + FLEX-202611281046-46ECAA + FLEX-202611281252-EF3BE4 | Topic: KONU-4-ONCU-ARGE-VITRIN
+Work Items: IS-TASK-C589AF + FLEX-202611281046-46ECAA + FLEX-202611281252-EF3BE4 | Topic: KONU-4-ONCU-ARGE-VITRIN
 Connects:
   - alplab-vendi-ast-synth v622_tvg_v31_conformal_calibrator.py (TVG Policy v6.2.2:
     finite-sample split-conformal alpha=0.05 -> q_hat=0.3569 [exact 0.356929], alpha=0.025 ->
@@ -46,7 +46,7 @@ import urllib.parse
 from typing import Any, Dict, FrozenSet, List, Mapping, Optional, Sequence, Tuple
 
 ROUTER_VERSION = "3.2.0"
-WORK_ITEM_ID = "IS-AGUGILO-C589AF"
+WORK_ITEM_ID = "IS-TASK-C589AF"
 V621_POLICY_VERSION = "6.2.1"
 V622_POLICY_VERSION = "6.2.2"
 DEFAULT_V621_SOFT_TAU = 0.65

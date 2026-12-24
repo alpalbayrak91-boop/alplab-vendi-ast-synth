@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """
 Monge-WQS-MultiCover-Flow v3.1 & KONU-4 Parametric Circular-Arc AST-Vendi Operator
-(IS-AHORTAZ-58B3F1 + KONU-4-ONCU-ARGE-VITRIN)
+(IS-TASK-58B3F1 + KONU-4-ONCU-ARGE-VITRIN)
 
 Primary Scientific & Algorithmic Contributions:
   1. Single-Pass Parametric f(0..n) Min-Cost Circulation Curve:
@@ -1180,7 +1180,7 @@ def konu4_monge_wqs_circarc_v31_gate_bps(
 
 
 def run_v31_comprehensive_benchmark() -> Dict[str, Any]:
-    """Runs end-to-end validation & scaling benchmarks for IS-AHORTAZ-58B3F1 + KONU-4."""
+    """Runs end-to-end validation & scaling benchmarks for IS-TASK-58B3F1 + KONU-4."""
     rng = random.Random(2026112911)
 
     lin_checks = 0
@@ -1299,7 +1299,7 @@ def run_v31_comprehensive_benchmark() -> Dict[str, Any]:
         98,
     )
     return {
-        "is_id": "IS-AHORTAZ-58B3F1",
+        "is_id": "IS-TASK-58B3F1",
         "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
         "version": "v3.1.0",
         "cash_cost_usd": 0.0,

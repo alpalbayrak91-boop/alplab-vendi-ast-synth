@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Bulkhead-Aware AST-Cost LPT Chunk Scheduler & RFC 6962 Verifier (v7.4.1).
 
-Addresses three empirical failure modes measured on alp-bulut CI verification:
+Addresses three empirical failure modes measured in CI verification:
 1. Monolithic test discovery exceeding 24s gateway/sandbox wall-clock deadlines
    (DEADLINE_EXCEEDED across 73+ test modules).
 2. Parallel sandbox fan-out exceeding narrow semaphore bulkheads

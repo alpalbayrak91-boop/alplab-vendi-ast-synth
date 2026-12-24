@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""KONU-4-ONCU-ARGE-VITRIN — ProofGate Inventa-JevRSI-AutoQS & CloudRun v1.1 (IS-AFSPORK-A4EA21)
+"""KONU-4-ONCU-ARGE-VITRIN — ProofGate Inventa-JevRSI-AutoQS & CloudRun v1.1 (IS-TASK-A4EA21)
 + alplab-vendi-ast-synth v5.5.0 Unified 78-Operator Corpus & CPython PEP 659 Specialization Bridge.
 KURAL-3: Strictly USD; zero ASCII-36 bytes anywhere in source or output.
 """
@@ -556,7 +556,7 @@ def run_full_v55_and_a4ea21_verification() -> Dict[str, Any]:
     live_gate_bps = konu4_inventa_jevrsi_v55_gate_bps(x1_ok, x2_ok, x3_vendi, x4_inventa, x5_pep_jev)
     assert (x1_ok, x2_ok, x3_vendi, x4_inventa, x5_pep_jev) == (1, 1, 98, 92, 96) and live_gate_bps == 27304
     report: Dict[str, Any] = {
-        "work_item": "IS-AFSPORK-A4EA21", "package_version": MODULE_VERSION_V55,
+        "work_item": "IS-TASK-A4EA21", "package_version": MODULE_VERSION_V55,
         "builds_on": ["BLG-BF595DAC", "BLG-DC5842AF", "BLG-DCA85F47", "BLG-81F11F44", "BLG-D4A9869E", "PITCH-1F4DB351A967"],
         "github_alplab_vendi_ast_synth_live_status": {"repo_url": "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth", "http_status": 404},
         "pillar1_hrd_v11_defect_closure": hrd_v11_rep,

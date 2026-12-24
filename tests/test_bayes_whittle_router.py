@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
-"""Unit and property-based tests for IS-AMAHMUT-1EA291:
+"""Unit and property-based tests for IS-TASK-1EA291:
 BayesWhittle-ResetRouter, Langfuse-Axiom Hybrid OTel Bridge, Vendi-Pareto
 diversity tie-breaking, and AlpLab v15 live router adapter.
 """

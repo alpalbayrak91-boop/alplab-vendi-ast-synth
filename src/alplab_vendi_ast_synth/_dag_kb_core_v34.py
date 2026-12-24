@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """Core E-Graph Exact Founded-Acyclic DAG Extractor (arXiv:2606.10644) and
 Knuth-Bendix Local-Confluence Completer (arXiv:2610.01246) for alplab-vendi-ast-synth v3.4.0.

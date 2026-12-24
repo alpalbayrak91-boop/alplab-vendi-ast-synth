@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.4.0 (ABI-synced in v4.5.0 for V44-D05 cross-module parity):
 Exact y-Floor Matroid Sun & Wang Weighted-Mean Closed e-BH, Ramdas Anchored e-Closure,

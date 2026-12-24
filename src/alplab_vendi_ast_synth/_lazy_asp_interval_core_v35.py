@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v3.5.0 Core: RFC 8785 JCS, RFC 6962 Merkle, Schur-Complement Quality-Weighted
 Vendi Spectrum, ASP Modulo Congruence Demand-Driven Lazy Extractor, and Exact-Rational Interval Domain.

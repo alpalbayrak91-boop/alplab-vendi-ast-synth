@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 SPDX-License-Identifier: MIT
 
-Formal Soundness Certificate for IS-AFSPORK-BF0914 (SAAT-fsporkulubu9-202611282250):
+Formal Soundness Certificate for IS-TASK-BF0914 (SAAT-workerh-202611282250):
   egraphs-good/extraction-gym FasterGreedyDagCoupledPostPassExtractor & QvsBeamDagExtractor
   Rust 1.87.0 cargo test --release & Canonical Real-13 Parity Verification.
   Zero custom axioms, zero Classical.choice, 0.0000 USD runtime cost, 0 ASCII-36 bytes.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """CALIBURN-CRC-ConeSemiring v3.9.0: Distribution-Free Conformal Risk Control + Exact-Rational
 Pool-Adjacent-Violators (PAV) Isotonic Calibration for ProofGate PR SARIF v2.1.0 Autonomous Gating,

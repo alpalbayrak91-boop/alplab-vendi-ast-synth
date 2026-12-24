@@ -54,7 +54,7 @@ def patch_main_and_mod(work_dir: pathlib.Path) -> None:
 
 def main() -> None:
     env = dict(os.environ)
-    env['PATH'] = '/home/alp/.cargo/bin:/usr/local/bin:/usr/bin:/bin'
+    env['PATH'] = os.path.expanduser('~/.cargo/bin') + ':/usr/local/bin:/usr/bin:/bin'
     env['RUSTFLAGS'] = '-D warnings'
 
     subprocess.run(['git', 'checkout', '-f', 'src/main.rs', 'src/extract/mod.rs'], cwd=WORK_DIR, check=True)

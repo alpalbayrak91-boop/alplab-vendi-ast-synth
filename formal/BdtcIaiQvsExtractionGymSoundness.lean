@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: MIT
 /-!
 # BDTC + Incumbent-as-Ingredient + Schur-PSD qVS Extraction-Gym Soundness
-Package: KOTA-K4-fsporkulub-202611300450
+Package: KOTA-K4-workerh-202611300450
 Work Item: IS-K4-BDTC-IAI-QVS-EXTRACTION-GYM-20261130
 Topic: KONU-4-ONCU-ARGE-VITRIN
 Literature:

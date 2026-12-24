@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """ProofGate Triadic-IaI-Vendi-Gap (TVG) v3.1 AST Structural Diversity & Sybil Attribution Gate.
 
-Cross-domain synthesis for KONU-4-ONCU-ARGE-VITRIN (is_id=IS-AFSPORK-9F3579) grounded in
+Cross-domain synthesis for KONU-4-ONCU-ARGE-VITRIN (is_id=IS-TASK-9F3579) grounded in
 eleven primary peer-reviewed / arXiv / open-source sources:
 1. Triadic Stress Index per-node attribution diag(A^3) (Acedo 2026, https://arxiv.org/abs/2608.10788)
 2. Vendi Anomaly Scores (VAS) leave-one-out diversity (Pasarkar & Dieng 2026, https://arxiv.org/html/2611.12871)

@@ -15,7 +15,7 @@ Formal Pure-Init Lean 4 soundness proofs for:
    - Shift-invariance of cost excess `c - c0` across signed MaxSAT and positive Set-Cover domains
    - Strict dominance of CreativeDC-IaI two-phase selection and 5-ring supermodular gate invariants
 
-Package: SAAT-fsporkulubu9-202611282220 | Cost: 0.0000 USD | ASCII-36 bytes: 0
+Package: SAAT-workerh-202611282220 | Cost: 0.0000 USD | ASCII-36 bytes: 0
 -/
 
 namespace AlpLab.ExtractionGymBeamPr48Qvs

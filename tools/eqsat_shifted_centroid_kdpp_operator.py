@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Shifted-Cosine Moving-Centroid Lazy-Kernel MAP k-DPP AST Operator.
 
-KONU-4-ONCU-ARGE-VITRIN / KOMUTAN-DALGA-20261203-12-keremp309.
+KONU-4-ONCU-ARGE-VITRIN / KOMUTAN-DALGA-20261203-12-workerk.
 Zero-dependency Python module resolving two mathematical limits identified in
 BLG-F42F0BD4 (tools/eqsat_residual_kdpp_ast_operator.py):
   1. Signed-cosine antipodal collapse: cos(u, -u) = -1 => k^2 = 1 => d2 -> 0.

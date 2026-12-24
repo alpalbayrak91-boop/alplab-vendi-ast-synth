@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-FileCopyrightText: 2026 AlpLab Research (KONU-4-ONCU-ARGE-VITRIN)
 // SPDX-License-Identifier: MIT
-// Paket: HIBRIT-KESIF-202612010435-552FC3 | Hesap: alpeinstein2018
+// Paket: HIBRIT-KESIF-202612010435-552FC3
 // Zero-dependency W3C WebCrypto (crypto.subtle) Ed25519 + RFC 8785 JCS Agent Metadata
 // SHA-256 + Streaming Dyadic Frontier RFC 9162 Merkle Log + Pippenger Odd-Scalar Batch
 // Verifier + 1000-Iteration Latency & 10-Vector Integrity / Consensus-Split Benchmark.
@@ -939,7 +939,7 @@ export async function run1000IterBenchmark(seed = DEFAULT_SEED, iterations = 100
   return {
     paket_kodu: 'HIBRIT-KESIF-202612010435-552FC3',
     konu_kodu: 'KONU-4-ONCU-ARGE-VITRIN',
-    hesap: 'alpeinstein2018',
+    hesap: 'worker-b',
     cost_usd: '0.0000 USD',
     node_version: process.version,
     seed,

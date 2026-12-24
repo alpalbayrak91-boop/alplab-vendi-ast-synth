@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Pre-PR Hygiene, Lean --trust=0 Compiler Check, and Full-Repo Test Suite Runner
-for KONU-4 Wave-16 (`feat/KOMUTAN-DALGA-20261130-16-fsporkulubu9`).
+for KONU-4 Wave-16 (`feat/KOMUTAN-DALGA-20261130-16-workerh`).
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import subprocess
 import sys
 from typing import Dict, List, Tuple
 
-REPO_DIR = pathlib.Path("/home/alp/agent-hub/projects/github/alplab-vendi-ast-synth")
+REPO_DIR = pathlib.Path(__file__).resolve().parent.parent
 WT_DIR = pathlib.Path("/tmp/wt_vendi_wave16_ci")
 
 WAVE16_REL_PATHS: List[str] = [

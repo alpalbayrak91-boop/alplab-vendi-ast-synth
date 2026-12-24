@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v6.4.0 (SAAT-fsporkulubu9-202611281320 | IS-K4-V640-RVSDG-THETA-EXTRACTIONGYM-RECONCILE-20261128):
+"""alplab-vendi-ast-synth v6.4.0 (SAAT-workerh-202611281320 | IS-K4-V640-RVSDG-THETA-EXTRACTIONGYM-RECONCILE-20261128):
 RVSDG Tail-Controlled `theta_loop` Region-State Extractor & LICM Reassociation Optimizer,
 Hardened Upstream `egraphs-good/extraction-gym` Adapter (closing V64-D1 babble De Bruijn slots,
 V64-D2 lean-egg phantom roots, V64-D3 tensat IEEE-754 f32 cost quantization),
@@ -78,7 +78,7 @@ else:
         )
 
 MODULE_VERSION_V64 = "6.4.0"
-PACKAGE_CODE_V64 = "SAAT-fsporkulubu9-202611281320"
+PACKAGE_CODE_V64 = "SAAT-workerh-202611281320"
 WORK_ITEM_V64 = "IS-K4-V640-RVSDG-THETA-EXTRACTIONGYM-RECONCILE-20261128"
 DEADEND_CLOSED_V64 = (
     "DEADEND-K4-V64-BABBLEDEBRUIJN-LEANEGGROOT3-TENSATF32-THETAFLATLICM-SPLITBRAIN126-20261128"

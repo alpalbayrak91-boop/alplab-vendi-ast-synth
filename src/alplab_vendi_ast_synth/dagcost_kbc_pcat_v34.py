@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v3.4.0: Exact Founded DAG-Cost Extraction (ASP/BnB Shared-Subexpression Cost),
 Knuth-Bendix Local-Confluence Completion with Guarded Partial-Function Preconditions,

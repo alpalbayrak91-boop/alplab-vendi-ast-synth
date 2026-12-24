@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v5.5.0: Unified 78-Operator LCA+SubsetMeet Guarded DAG,
 Hybrid EOP + Block-Minimum Resetting, Depth-2 AST Multiplicity Ruzicka Vendi Kernel,
-and CPython PEP 659 Adaptive Bytecode Specialization Auditor (IS-AFSPORK-4CB972 & IS-AFSPORK-9E0D29).
+and CPython PEP 659 Adaptive Bytecode Specialization Auditor (IS-TASK-4CB972 & IS-TASK-9E0D29).
 Zero external dependencies. Zero ASCII-36 bytes (USD only, KURAL-3).
 """
 from __future__ import annotations
@@ -529,7 +529,7 @@ def run_full_unified_v55_verification() -> Dict[str, Any]:
     assert live_gate_bps == 9860
 
     summary: Dict[str, Any] = {
-        "work_items": ["IS-AFSPORK-4CB972", "IS-AFSPORK-9E0D29"],
+        "work_items": ["IS-TASK-4CB972", "IS-TASK-9E0D29"],
         "module_version": MODULE_VERSION_V55,
         "builds_on": ["BLG-BF595DAC", "BLG-DC5842AF", "BLG-DCA85F47", "BLG-81F11F44", "BLG-D4A9869E"],
         "defects_closed": [
@@ -538,7 +538,7 @@ def run_full_unified_v55_verification() -> Dict[str, Any]:
             "V54-D2b: lca_v54 hist[-8:] truncation support-barrier panic closed via Hybrid EOP + Block-Minimum post-sigma cutoff",
             "V54-D3: CPython PEP 659 adaptive bytecode specialization audited (0 CALL/LOAD_ATTR, 555 IS_OP)",
             "V54-D4: CITATION.cff v4.6.0 & README/pyproject v5.4.0 synchronized to v5.5.0",
-            "WL-D1..WL-D4 (IS-AFSPORK-9E0D29): Depth-2 alpha-canonical AST subtree multiplicity Ruzicka Mercer-PSD kernel",
+            "WL-D1..WL-D4 (IS-TASK-9E0D29): Depth-2 alpha-canonical AST subtree multiplicity Ruzicka Mercer-PSD kernel",
         ],
         "gate": gate_rep,
         "pillar1_unified_lca_subset_guarded_dag_extractor": dag_rep,

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Contextual Knuth-Bendix Critical-Pair Confluence & Eager-Import Cliff Auditor v1.0.
 
-Born from the KONU-12 / IS-KAPANIS-AFSPORK-5D0B3B forensic audit:
+Born from the KONU-12 / IS-KAPANIS-TASK-5D0B3B forensic audit:
   1. Detects unclosed contextual critical pairs between destructive branch
      specialization (e.g. max2(0, d - incl) -> d - incl under d > incl) and
      syntactic unconditional guard-elision rules (e.g. ite(d <= incl, 0, hinge) -> hinge).

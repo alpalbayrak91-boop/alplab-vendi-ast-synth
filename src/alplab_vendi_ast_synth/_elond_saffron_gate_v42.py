@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.2.0 Core: Complete 5-Slot [-5..105] Zero-Dunder Gate & Online
 Adaptive e-LOND / Candidate-Masked e-SAFFRON Sequential PR FDR Controller.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v5.9.1 (IS-AFSPORK-C7FB2A / KONU-4-ONCU-ARGE-VITRIN):
+"""alplab-vendi-ast-synth v5.9.1 (IS-TASK-C7FB2A / KONU-4-ONCU-ARGE-VITRIN):
 Hardened ProofGate Gate 2.6+ v4 OC-EMI <-> DNF-Guarded Contextual Egglog E-Graph Bridge,
 Mine (2006) Closed-Octagon Existential Forget Projection & Invertible Affine Shift Transfer,
 Strict Certified-Discrete Two-Pass EMI Canonicalizer, Palomar DNF Proof Verifier,
@@ -50,8 +50,8 @@ else:
     )
 
 MODULE_VERSION_V591 = "5.9.1"
-WORK_ITEM_V591 = "IS-AFSPORK-0B4925"
-LEGACY_WORK_ITEM_V591 = "IS-AFSPORK-C7FB2A"
+WORK_ITEM_V591 = "IS-TASK-0B4925"
+LEGACY_WORK_ITEM_V591 = "IS-TASK-C7FB2A"
 DEADEND_CLOSED_V591 = "DEADEND-K4-OCEMI-V591-NONSSAFORGET-TWOPASSSTRIP-PUREMAXBAN-HALFINTOCT-DNFITE-20261128"
 DEADEND_CLOSED_0B4925_V591 = "DEADEND-K4-OCEMI-0B4925-TRYCLOBBER-MATCHNAMEERR-WITHINDENT-DNFJOIN-CONTDISEQ-20261128"
 _INF_OCT = 10**15
@@ -3370,7 +3370,7 @@ def main_cli_v591(argv: Optional[Sequence[str]] = None) -> int:
     return 0
 
 
-# IS-AFSPORK-28EF82 Frame-Suspension Octagon Barrier Hook (v5.9.3)
+# IS-TASK-28EF82 Frame-Suspension Octagon Barrier Hook (v5.9.3)
 try:
     if __package__:
         from ._oc_emi_frame_suspension_transformer_v593 import FrameSuspensionHardenedOcEmiTransformerV593 as _FsTransformerV593

@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: MIT
 """Extraction-Gym v6.8.0 Zero-Alloc CSR + Base-Residual O(deg) 1-Opt & PR #48 D1..D7 Verifier.
 
-Package: SAAT-fsporkulubu9-202611290405 | KONU-4-ONCU-ARGE-VITRIN
-Work Item: IS-AFSPORK-56C21D
+Package: SAAT-workerh-202611290405 | KONU-4-ONCU-ARGE-VITRIN
+Work Item: IS-TASK-56C21D
 Compliance: Zero external dependencies, 0 ASCII-36 bytes (USD only, KURAL-3).
 """
 from __future__ import annotations
@@ -545,8 +545,8 @@ def run_v680_full_verification() -> Dict[str, Any]:
     assert gate_score > 34800
 
     summary = {
-        "package_code": "SAAT-fsporkulubu9-202611290405",
-        "work_item_id": "IS-AFSPORK-56C21D",
+        "package_code": "SAAT-workerh-202611290405",
+        "work_item_id": "IS-TASK-56C21D",
         "version": "6.8.0",
         "marginal_cost_usd": "0.0000 USD",
         "kural3_chr36_bytes": 0,

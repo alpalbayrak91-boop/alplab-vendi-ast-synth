@@ -3,7 +3,7 @@
 """Core Lexical Closure-Cell Partitioner, Mine (2006) Closed-Octagon Frame-Suspension
 Invalidation Barrier (ast.Yield, ast.YieldFrom, ast.Await, ast.AsyncFor, ast.AsyncWith),
 ODeSSy Abductive Partial Post-Suspension Guard Simplifier, Closure-Pinned DSE, and
-6,000-Trial Generator/Coroutine PBT Engine for IS-AFSPORK-28EF82 (v5.9.3).
+6,000-Trial Generator/Coroutine PBT Engine for IS-TASK-28EF82 (v5.9.3).
 Zero external dependencies; USD only (0 ASCII-36 bytes, KURAL-3).
 """
 from __future__ import annotations

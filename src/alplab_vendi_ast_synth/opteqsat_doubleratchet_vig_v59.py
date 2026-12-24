@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v5.9.0 (IS-AFSPORK-5D0B3B):
+"""alplab-vendi-ast-synth v5.9.0 (IS-TASK-5D0B3B):
 Loop-Layered Grounded-Witness Contextual Semiring Optimistic Equality Saturation (OptEqSat),
 Double-Ratchet + Vendi Information Gain (VIG) Operator Lifecycle Bank, Unified 106-Operator
 Corpus Extension, Cross-Repo BLG-DC5842AF + BLG-DCA85F47 Defect Closure Verifier, and
 555-IS_OP 31972 bps Singleton Supermodular Gate.
 
-Work Item : IS-AFSPORK-5D0B3B (IS-K4-OPTEQSAT-DOUBLERATCHET-VIG-V59-20261128)
+Work Item : IS-TASK-5D0B3B (IS-K4-OPTEQSAT-DOUBLERATCHET-VIG-V59-20261128)
 Topic     : KONU-4-ONCU-ARGE-VITRIN | Project: DunyaLab Bilim / ProofGate
 Builds On : BLG-BF595DAC, BLG-DC5842AF, BLG-DCA85F47
 Compliance: Zero external dependencies, 0 ASCII-36 bytes (USD only, KURAL-3).
@@ -62,7 +62,7 @@ from alplab_vendi_ast_synth.v580_crt_octagon_tracetree import (
 )
 
 MODULE_VERSION_V59 = "5.9.0"
-WORK_ITEM_V59 = "IS-AFSPORK-5D0B3B"
+WORK_ITEM_V59 = "IS-TASK-5D0B3B"
 LEGACY_ALIAS_V59 = "IS-K4-OPTEQSAT-DOUBLERATCHET-VIG-V59-20261128"
 _D1_AUDIT_CACHE_V59: Optional[Dict[str, Any]] = None
 _D3_D6_AUDIT_CACHE_V59: Optional[Dict[str, Any]] = None

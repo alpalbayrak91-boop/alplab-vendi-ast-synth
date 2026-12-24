@@ -1,7 +1,7 @@
 -- SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 -- SPDX-License-Identifier: MIT
 /-
-  IS-AFSPORK-83475C | KONU-4-ONCU-ARGE-VITRIN
+  IS-TASK-83475C | KONU-4-ONCU-ARGE-VITRIN
   Pure-Init Lean 4.36.0 (--trust=0 -DwarningAsError=true) Zero-Axiom Soundness Proof:
     1. Acyclic Sink-Exit / Unfounded-Set & Lifted 2-Cycle / 3-Cycle Cutting Planes
     2. Cone-Conflict Clique & Odd-Hole (C5, C7) Chvatal-Gomory Cutting Planes

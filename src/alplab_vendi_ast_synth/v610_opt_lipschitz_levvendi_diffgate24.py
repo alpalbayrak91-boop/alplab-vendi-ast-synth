@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v6.1.0 (KOTA-K4-fsporkulub-202611272320 | IS-AFSPORK-F51CEA + IS-K4-OPTLIPSCHITZ-LEVVENDI-DG24-V610-20261128):
+"""alplab-vendi-ast-synth v6.1.0 (KOTA-K4-workerh-202611272320 | IS-TASK-F51CEA + IS-K4-OPTLIPSCHITZ-LEVVENDI-DG24-V610-20261128):
 Stratified Optimistic Interval & Piecewise-Affine Lipschitz/Subadditivity E-Class Analyzer,
 ProofGate DiffGate v2.4 (Namespace-Binding, Visibility-Preserving, Simultaneous Non-Colliding
 De Bruijn Binder Canonicalizer), Context-Indexed (cid, walk) Effectful Statewalk DAG Extractor,
@@ -61,7 +61,7 @@ else:
     )
 
 MODULE_VERSION_V61 = "6.1.0"
-WORK_ITEM_PRIMARY_V61 = "IS-AFSPORK-F51CEA"
+WORK_ITEM_PRIMARY_V61 = "IS-TASK-F51CEA"
 WORK_ITEM_EXTENSION_V61 = "IS-K4-OPTLIPSCHITZ-LEVVENDI-DG24-V610-20261128"
 DEADEND_CLOSED_V61 = "DEADEND-K4-V61-SPLITBRAIN-OPENSHADOW-TILDEV0-LEFTPAIR-NONPOSVAS-20261128"
 

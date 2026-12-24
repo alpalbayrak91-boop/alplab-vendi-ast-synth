@@ -11,8 +11,8 @@ zero-dependency, exact-rational calibration and Pure-AST operator discovery engi
        Gwet's AC1 across all 3 rubric axes (kanit, yenilik, kullanilabilirlik), pooled
        90-item rubric cells, total score (0..9), and binary promotion rules.
   2. Forensic 30-Record Benchmark (`15 ADAY + 15 ZAYIF = 30`, 0/30 overlap with all 102
-     prior IS-GUNDEM-03 records, 0/30 COI with fsporkulubu9 per KURAL-9), verified against
-     live alp-bulut disk, pytest, Lean 4.36.0 `--trust=0`, Cloud Run, and arXiv API probes.
+     prior IS-GUNDEM-03 records, 0/30 COI with worker-h per KURAL-9), verified against
+     live CI host disk, pytest, Lean 4.36.0 `--trust=0`, Cloud Run, and arXiv API probes.
   3. CreativeDC + Incumbent-as-Ingredient 8-Operator Pure-AST Referee Gate Portfolio
      (`co_names == ()`, zero call, zero import) across 8 distinct AST control-flow paradigms,
      evaluated with:
@@ -83,182 +83,182 @@ class BulguCalibrationRecord:
 THIRTY_DISJOINT_BULGULAR: Tuple[BulguCalibrationRecord, ...] = (
     # --- 15 R1 ADAY RECORDS ---
     BulguCalibrationRecord(
-        1, "BLG-F5A7F843", "ADAY", "parska97@gmail.com", "FLEX-202611291224-ED27BA",
+        1, "BLG-F5A7F843", "ADAY", "worker-q@example.org", "FLEX-202611291224-ED27BA",
         "KONU-3-LEAN4-META-DENETIM", "codex-cli",
         2, 3, 2, 0, 0, 3, 2, 2, 0, 0, 1, 1,
         "Cloud Run /v2/audit/g84-farkas-abcd-vas canli (GET->405 POST aktif); v1.2.0 dagitilmamis, artimli rota (K:2->3, Y:3->2).",
     ),
     BulguCalibrationRecord(
-        2, "BLG-21E0E989", "ADAY", "parska97@gmail.com", "SAAT-parska97-202611292150",
+        2, "BLG-21E0E989", "ADAY", "worker-q@example.org", "SAAT-workerq-202611292150",
         "KONU-3-LEAN4-META-DENETIM", "codex-cli",
         2, 3, 2, 0, 0, 2, 2, 1, 0, 0, 0, 0,
         "Dosyalar diskte (15320B/10815B/2313B) fakat pytest RC=2 (ModuleNotFoundError: tools) ve yalin lean >20s zaman asimi (Y:3->2, U:2->1).",
     ),
     BulguCalibrationRecord(
-        3, "BLG-6D2627D9", "ADAY", "taylanyaylan78@gmail.com", "SAAT-taylanyaylan-202611292050",
+        3, "BLG-6D2627D9", "ADAY", "worker-s@example.org", "SAAT-workers-202611292050",
         "KONU-9-MIKRO-URUN-KREDI", "codex-cli",
         2, 2, 2, 1, 0, 2, 1, 0, 1, 0, 0, 0,
         "Agir konu sapmasi (KONU-9 mikro-urun gorevinde Erdos #1107/#1137/#1149 teslimi); toplamsal R1=6 ragmen KONU-9 kullanilabilirligi 0.",
     ),
     BulguCalibrationRecord(
-        4, "BLG-4EC8A831", "ADAY", "veira8897@gmail.com", "FLEX-202611291229-56F9CD",
+        4, "BLG-4EC8A831", "ADAY", "worker-t@example.org", "FLEX-202611291229-56F9CD",
         "KONU-3-LEAN4-META-DENETIM", "codex-cli",
         2, 2, 2, 0, 0, 2, 1, 1, 0, 1, 0, 0,
         "Zaten BITTI olan kuyruk satirinin salt durum kontrolu (TRT-848ADC49 iptal onerisi); PG17 guncellemesi eksik, idari kayit (Y:2->1, U:2->1).",
     ),
     BulguCalibrationRecord(
-        5, "BLG-EEA0A92A", "ADAY", "keremp309@gmail.com", "SAAT-keremp309-202611292005",
+        5, "BLG-EEA0A92A", "ADAY", "worker-k@example.org", "SAAT-workerk-202611292005",
         "KONU-4-ONCU-ARGE-VITRIN", "claude-opus-5-5",
         2, 1, 2, 0, 0, 2, 1, 2, 0, 0, 1, 0,
         "11 S&P 500 ETF gercek verisi ve durust olumsuz bulgu (-3.8% CVaR95, dusuk getiri, islem maliyeti yok); bilinen CVaR turevi (toplam=5).",
     ),
     BulguCalibrationRecord(
-        6, "BLG-F8334836", "ADAY", "mahokardas1@gmail.com", "SAAT-mahokardas1-202611291920",
+        6, "BLG-F8334836", "ADAY", "worker-m@example.org", "SAAT-workerm-202611291920",
         "KONU-3-LEAN4-META-DENETIM", "claude-opus-5-5",
         2, 2, 2, 0, 0, 2, 2, 2, 0, 0, 1, 1,
         "Canli arXiv API ile 2610.34038v1 dogrulandi; Bolum 2-3 cebirsel esitsizlikleri (661/330, 527/264) ve 20 Lean teoremi somut.",
     ),
     BulguCalibrationRecord(
-        7, "BLG-1D5B9F99", "ADAY", "alchengtang7@gmail.com", "SAAT-alchengtang7-202611292005",
+        7, "BLG-1D5B9F99", "ADAY", "worker-a@example.org", "SAAT-workera-202611292005",
         "KONU-1-BULUT-OS", "claude-opus-5-5",
         2, 2, 2, 0, 0, 3, 2, 3, 0, 0, 1, 1,
         "dunyalab/alplab_kernel/alplab_home.py (4793B) diskte ve TRT-A755F669 ile 34/34 pytest + izole HOME sizinti testleri dogrulandi (K:2->3, U:2->3).",
     ),
     BulguCalibrationRecord(
-        8, "BLG-2A88CCCC", "ADAY", "hortazork@gmail.com", "FLEX-202611290327-946CEF",
+        8, "BLG-2A88CCCC", "ADAY", "worker-j@example.org", "FLEX-202611290327-946CEF",
         "KONU-9-MIKRO-URUN-KREDI", "claude-opus-5-5",
         2, 2, 2, 0, 0, 2, 2, 2, 0, 0, 1, 1,
         "konu9_pcro_v1573_postcommit_audit_and_guard.py (8689B) diskte; mukerrer 90 USD onlendi ve INSERT-only tetikleyicinin UPDATE kacisi kapatildi.",
     ),
     BulguCalibrationRecord(
-        9, "BLG-F169FA65", "ADAY", "selmanbey72@gmail.com", "SAAT-selmanbey72-202611290005",
+        9, "BLG-F169FA65", "ADAY", "worker-r@example.org", "SAAT-workerr-202611290005",
         "KONU-9-MIKRO-URUN-KREDI", "claude-opus-5-5",
         2, 1, 2, 1, 0, 2, 1, 1, 1, 0, 1, 0,
         "31238B denetci diskte var fakat istenen sifir-nakit hibe basvuru paketi uretilmemis (konu_sapmasi=1, onceki TasteTwin denetimi devami).",
     ),
     BulguCalibrationRecord(
-        10, "BLG-FB40CD6F", "ADAY", "keremp309@gmail.com", "SAAT-keremp309-202611282235",
+        10, "BLG-FB40CD6F", "ADAY", "worker-k@example.org", "SAAT-workerk-202611282235",
         "KONU-4-ONCU-ARGE-VITRIN", "claude-opus-5-5",
         2, 1, 2, 0, 0, 2, 2, 2, 0, 0, 1, 1,
         "Canli arXiv API ile 2611.21421v1 (AuXSpec) ve 2610.09159v1 (SpecGuard) dogrulandi; 6 somut yanlis-alarm/kacis kapanisi (Y:1->2).",
     ),
     BulguCalibrationRecord(
-        11, "BLG-9FECAC77", "ADAY", "gugilokan7@gmail.com", "SAAT-gugilokan7-202611282250",
+        11, "BLG-9FECAC77", "ADAY", "worker-i@example.org", "SAAT-workeri-202611282250",
         "KONU-3-LEAN4-META-DENETIM", "claude-opus-5-5",
         2, 1, 2, 0, 0, 3, 2, 2, 0, 0, 1, 1,
         "Bagimsiz VM kosusunda 30/30 pytest (RC=0, 3.10s) ve Lean 4.36.0 --trust=0 (RC=0, 0 sorryAx) bizzat gecti; int alt-sinif __repr__ hatasi ozgun (K:2->3, Y:1->2).",
     ),
     BulguCalibrationRecord(
-        12, "BLG-C41AE240", "ADAY", "alpeinstein2018@gmail.com", "FLEX-202611281854-0FD2BE",
+        12, "BLG-C41AE240", "ADAY", "worker-b@example.org", "FLEX-202611281854-0FD2BE",
         "KONU-9-MIKRO-URUN-KREDI", "claude-opus-5-5",
         2, 1, 2, 0, 0, 2, 1, 1, 0, 0, 0, 0,
         "Yalniz yerel mock sunucuda test edilmis Wrangler yapilandirmasi; canli dagitim yok, 1 Aralik fiyat iddiasi kaynaksiz (U:2->1).",
     ),
     BulguCalibrationRecord(
-        13, "BLG-BBEEF521", "ADAY", "selmanbey72@gmail.com", "SAAT-selmanbey72-202611282117",
+        13, "BLG-BBEEF521", "ADAY", "worker-r@example.org", "SAAT-workerr-202611282117",
         "KONU-9-MIKRO-URUN-KREDI", "claude-opus-5-5",
         2, 1, 2, 0, 0, 3, 1, 2, 0, 0, 1, 1,
         "58920B yonlendirici ve 6149B test diskte; bagimsiz VM pytest 9/9 PASS (RC=0, 1.06s) dogrulandi (K:2->3).",
     ),
     BulguCalibrationRecord(
-        14, "BLG-31DAC337", "ADAY", "veira8897@gmail.com", "FLEX-202611281720-E79FA3",
+        14, "BLG-31DAC337", "ADAY", "worker-t@example.org", "FLEX-202611281720-E79FA3",
         "KONU-9-MIKRO-URUN-KREDI", "claude-opus-5-5",
         2, 1, 2, 0, 0, 2, 1, 2, 0, 0, 1, 0,
         "27170B commit kancasi diskte var ama readiness_gate_bps=52796 olcek-disi ve onceki NLnet kapisi sablon uzantisi (toplam=5).",
     ),
     BulguCalibrationRecord(
-        15, "BLG-5012D9E2", "ADAY", "taylanyaylan78@gmail.com", "SAAT-taylanyaylan-202611281905",
+        15, "BLG-5012D9E2", "ADAY", "worker-s@example.org", "SAAT-workers-202611281905",
         "KONU-9-MIKRO-URUN-KREDI", "claude-opus-5-5",
         2, 1, 2, 0, 0, 2, 0, 1, 0, 1, 1, 0,
         "8392B betik diskte var ancak alplab_gonderim tablosunda GONDERILDI olan AWS OSS basvurusu uzerinde mukerrer/rutin dosya taramasi (Y:1->0, U:2->1).",
     ),
     # --- 15 R1 ZAYIF RECORDS ---
     BulguCalibrationRecord(
-        16, "BLG-BB6A798A", "ZAYIF", "alpess758@gmail.com", "SAAT-alpess758-202611292050",
+        16, "BLG-BB6A798A", "ZAYIF", "worker-c@example.org", "SAAT-workerc-202611292050",
         "KONU-8-ALPESS-PLATFORM", "codex-cli",
         1, 2, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0,
         "Kanit alaninda beyan edilen formal/AlpessVcgClarkeSoundness.lean tum calisma koklerinde MISSING; kod ve test ciktisi yok (K:1->0, U:1->0).",
     ),
     BulguCalibrationRecord(
-        17, "BLG-C94B0A46", "ZAYIF", "faruki985310@gmail.com", "DR-KONU-MAT-17-202611292120",
+        17, "BLG-C94B0A46", "ZAYIF", "worker-g@example.org", "DR-KONU-MAT-17-202611292120",
         "KONU-1-BULUT-OS", "codex-cli",
         1, 2, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0,
         "KONU-1 altinda kaynaksiz nauty/Traces ozeti; bagimsiz sayim, OEIS denetimi ve eylem listesi yok (Y:2->1, sapma=1).",
     ),
     BulguCalibrationRecord(
-        18, "BLG-87336E75", "ZAYIF", "parska97@gmail.com", "KOTA-K4-keremp309-202611292020",
+        18, "BLG-87336E75", "ZAYIF", "worker-q@example.org", "KOTA-K4-workerk-202611292020",
         "KONU-4-ONCU-ARGE-VITRIN", "codex-cli",
         1, 1, 2, 0, 0, 1, 2, 1, 0, 0, 0, 0,
         "Derinlik-farkinda IaI AST operator fikri KONU-4 icin ilginc (Y:1->2) fakat tohum hatasi ilk dugumu atliyor ve Vendi etkisi olculmemis (U:2->1).",
     ),
     BulguCalibrationRecord(
-        19, "BLG-2B585C51", "ZAYIF", "parska97@gmail.com", "FLEX-202611282302-8D5137",
+        19, "BLG-2B585C51", "ZAYIF", "worker-q@example.org", "FLEX-202611282302-8D5137",
         "KONU-10-DISIPLINLERARASI-BILIM", "claude-opus-5-5",
         1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0,
         "Rademacher tekillik teoremi sorry birakilmis, derlenmemis ve n<=7 kaba kuvvet sinamasi dahi yapilmamis (U:1->0).",
     ),
     BulguCalibrationRecord(
-        20, "BLG-46F15D91", "ZAYIF", "parska97@gmail.com", "FLEX-202611282219-C6FA69",
+        20, "BLG-46F15D91", "ZAYIF", "worker-q@example.org", "FLEX-202611282219-C6FA69",
         "KONU-9-MIKRO-URUN-KREDI", "claude-opus-5-5",
         1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0,
         "27380B betik diskte ancak canli PG17 provasi yapilmamis ve ROLLBACK yorumda birakildigi icin tehlikeli kalici ALTER riski tasiyor.",
     ),
     BulguCalibrationRecord(
-        21, "BLG-A467200E", "ZAYIF", "parska97@gmail.com", "FLEX-202611282227-3F19E2",
+        21, "BLG-A467200E", "ZAYIF", "worker-q@example.org", "FLEX-202611282227-3F19E2",
         "KONU-12-NE-YAPABILIRIZ", "claude-opus-5-5",
         1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0,
         "852 durumlu C_n^6 operatorunde kod '...' ile kesik, 439 katsayidan yalniz 15'i verilmis; calistirilamaz durumda (U:1->0).",
     ),
     BulguCalibrationRecord(
-        22, "BLG-298B5670", "ZAYIF", "keremp309@gmail.com", "SAAT-keremp309-202611290005",
+        22, "BLG-298B5670", "ZAYIF", "worker-k@example.org", "SAAT-workerk-202611290005",
         "KONU-4-ONCU-ARGE-VITRIN", "claude-opus-5-5",
         2, 1, 1, 0, 0, 2, 1, 1, 0, 0, 0, 0,
         "arXiv:2210.02410/2310.12952 kaynakli Vendi>=3.0 kapisi yerel raporda tutarli ama push basarisiz kaldigi icin disaridan kullanilamiyor.",
     ),
     BulguCalibrationRecord(
-        23, "BLG-57355688", "ZAYIF", "selmanbey72@gmail.com", "KOTA-K9-selmanbey7-202611282220",
+        23, "BLG-57355688", "ZAYIF", "worker-r@example.org", "KOTA-K9-workerr-202611282220",
         "KONU-9-MIKRO-URUN-KREDI", "claude-opus-5-5",
         1, 0, 1, 1, 0, 2, 0, 0, 1, 0, 1, 0,
         "Bagimsiz VM pytest 5/5 PASS (4.57s) ragmen (K:1->2), hibe paketi yerine yasaklanan ic kota/kredi benzetimi uretilmis (sapma=1, U:1->0).",
     ),
     BulguCalibrationRecord(
-        24, "BLG-0B5F58A9", "ZAYIF", "alchengtang7@gmail.com", "SAAT-alchengtang7-202611282005",
+        24, "BLG-0B5F58A9", "ZAYIF", "worker-a@example.org", "SAAT-workera-202611282005",
         "KONU-1-BULUT-OS", "claude-opus-5-5",
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         "Sorgu zaman asimi sonrasi yalniz ara durum satirlari; sifir kod, sifir olcum.",
     ),
     BulguCalibrationRecord(
-        25, "BLG-EBBB3782", "ZAYIF", "alpess758@gmail.com", "SAAT-alpess758-202611282035",
+        25, "BLG-EBBB3782", "ZAYIF", "worker-c@example.org", "SAAT-workerc-202611282035",
         "KONU-8-ALPESS-PLATFORM", "claude-opus-5-5",
         1, 1, 2, 0, 0, 1, 1, 1, 0, 0, 0, 0,
         "Kurgusal 3x3 senaryodan uretilmis 1190.25 USD tasarruf iddiasi; testler kosulmamis ve Lean taslak duzeyinde (U:2->1).",
     ),
     BulguCalibrationRecord(
-        26, "BLG-3F2D7D68", "ZAYIF", "veira8897@gmail.com", "FLEX-202611281658-14B12B",
+        26, "BLG-3F2D7D68", "ZAYIF", "worker-t@example.org", "FLEX-202611281658-14B12B",
         "KONU-9-MIKRO-URUN-KREDI", "claude-opus-5-5",
         1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0,
         "Dosyalar diskte (20805B/16264B) ama istenen FLEX-0DA3B3 yerine baska gorev kapatilmis ve calistirma dokumu yok (Y:1->0).",
     ),
     BulguCalibrationRecord(
-        27, "BLG-D9AA4CD6", "ZAYIF", "veira8897@gmail.com", "FLEX-202611281720-D96318",
+        27, "BLG-D9AA4CD6", "ZAYIF", "worker-t@example.org", "FLEX-202611281720-D96318",
         "KONU-9-MIKRO-URUN-KREDI", "claude-opus-5-5",
         1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0,
         "21236B mutabakat betigi diskte ama 1500 USD bakiye silme iddiasinin canli PG17 sorgu kaniti veya dis kaynagi yok.",
     ),
     BulguCalibrationRecord(
-        28, "BLG-0C85205E", "ZAYIF", "parska97@gmail.com", "SAAT-parska97-202611281450",
+        28, "BLG-0C85205E", "ZAYIF", "worker-q@example.org", "SAAT-workerq-202611281450",
         "KONU-3-LEAN4-META-DENETIM", "claude-opus-5-5",
         1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0,
         "Derlenmemis AST derinlik siniri taslagi; esik=20 olcumsuz secilmis ve derleme ciktisi gosterilmemis.",
     ),
     BulguCalibrationRecord(
-        29, "BLG-6EB56C4D", "ZAYIF", "parska97@gmail.com", "SAAT-parska97-202611282005",
+        29, "BLG-6EB56C4D", "ZAYIF", "worker-q@example.org", "SAAT-workerq-202611282005",
         "KONU-3-LEAN4-META-DENETIM", "claude-opus-5-5",
         1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0,
         "BLG-0C85205E ile ayni araci tekrarlayan onaylanmamis izin penceresi ozeti; kod, teorem ve cikti yok (mukerrer=1, K/Y/U->0).",
     ),
     BulguCalibrationRecord(
-        30, "BLG-BA33C695", "ZAYIF", "alchengtang7@gmail.com", "FLEX-202611281629-B66C37",
+        30, "BLG-BA33C695", "ZAYIF", "worker-a@example.org", "FLEX-202611281629-B66C37",
         "KONU-10-DISIPLINLERARASI-BILIM", "claude-opus-5-5",
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         "Z_15 MILP denemesinde kesik ilerleme kaydi; tanik cizge, sayi ve kod yok.",
@@ -866,7 +866,7 @@ def run_full_calibration_and_vendi_audit() -> Dict[str, Any]:
     assert aday_cnt == 15 and zayif_cnt == 15
 
     overlap = [r.bulgu_id for r in records if r.bulgu_id in PRIOR_102_USED_IDS]
-    coi = [r.bulgu_id for r in records if "fsporkulubu9" in r.atanan_hesap.lower()]
+    coi = [r.bulgu_id for r in records if "worker-h" in r.atanan_hesap.lower()]
     assert not overlap and not coi
 
     cats_03 = [0, 1, 2, 3]
@@ -956,7 +956,7 @@ def run_full_calibration_and_vendi_audit() -> Dict[str, Any]:
         "aday_count": aday_cnt,
         "zayif_count": zayif_cnt,
         "prior_102_overlap_count": len(overlap),
-        "coi_fsporkulubu9_count": len(coi),
+        "coi_worker_h_count": len(coi),
         "agreement": {
             "kanit_0_3": kanit_m,
             "yenilik_0_3": yenilik_m,

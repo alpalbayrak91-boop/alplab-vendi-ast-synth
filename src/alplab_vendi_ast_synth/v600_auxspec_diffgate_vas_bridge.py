@@ -9,7 +9,7 @@ Rank-1 LOO Log-VAS + VNS + VIG Corpus, 51-Script + CITATION.cff + .zenodo.json F
 Manifest Sync Lock, and Pure-Init Lean 4.36.0 32525 bps Zero-Dunder Gate.
 
 Work Item : IS-K4-VENDI-V60-DIFFGATE-AUXSPEC-PG02-20261128
-Topic     : KONU-4-ONCU-ARGE-VITRIN | Account: fsporkulubu9@gmail.com
+Topic     : KONU-4-ONCU-ARGE-VITRIN
 Builds On : BLG-BF595DAC, BLG-DC5842AF, BLG-DCA85F47
 Compliance: Zero external dependencies, 0 ASCII-36 bytes (USD only, KURAL-3).
 """

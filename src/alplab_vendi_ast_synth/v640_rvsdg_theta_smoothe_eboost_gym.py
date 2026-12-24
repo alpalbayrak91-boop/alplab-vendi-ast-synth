@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v6.4.0 Extension (SAAT-fsporkulubu9-202611281305 |
+"""alplab-vendi-ast-synth v6.4.0 Extension (SAAT-workerh-202611281305 |
 IS-K4-V640-RVSDG-THETA-SMOOTHE-GYM24-130OP-20261128):
 
 1. RVSDG Tail-Controlled Loop (`theta_region`) State-Linearity, Outer-State Capture
@@ -91,7 +91,7 @@ else:
 MODULE_VERSION_V64 = "6.4.0"
 RECONCILED_PACKAGE_VERSION_V64 = "6.2.0"
 WORK_ITEM_V64 = "IS-K4-V640-RVSDG-THETA-SMOOTHE-GYM24-130OP-20261128"
-PACKAGE_CODE_V64 = "SAAT-fsporkulubu9-202611281305"
+PACKAGE_CODE_V64 = "SAAT-workerh-202611281305"
 DEADEND_CLOSED_V64 = "DEADEND-K4-V64-THETAUNSUP-DFS1000-NEGMAXSAT-LEANEGG7-ROVER118-20261128"
 CROSS_FINDINGS_USED_V64 = (
     "BLG-BF595DAC",

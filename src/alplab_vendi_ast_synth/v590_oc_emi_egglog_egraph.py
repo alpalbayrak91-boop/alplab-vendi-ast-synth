@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v5.9.0 (IS-AFSPORK-C7FB2A / KONU-4-ONCU-ARGE-VITRIN):
+"""alplab-vendi-ast-synth v5.9.0 (IS-TASK-C7FB2A / KONU-4-ONCU-ARGE-VITRIN):
 ProofGate Gate 2.6+ v4 OC-EMI (Mine 2006 2N Integer Octagon Tight Closure) <->
 Relational Contextual Semiring Egglog E-Graph Simplifier, Unshrunk+Shrunk Vendi VS_2
 & Leave-One-Out LOO-VAS_2 Sybil Gate, Reconciled 102/106/110-Operator Corpus, and CLI.
@@ -52,7 +52,7 @@ else:
     )
 
 MODULE_VERSION_V59 = "5.9.0"
-WORK_ITEM_V59 = "IS-AFSPORK-C7FB2A"
+WORK_ITEM_V59 = "IS-TASK-C7FB2A"
 WORK_ITEM_OC_EMI_V59 = WORK_ITEM_V59
 _INF_OCT = 10**15
 _SAFE_BUILTINS = frozenset(

@@ -3,7 +3,7 @@
 
 Closes all 6 vulnerabilities documented in:
 DEADEND-K4-NAIVE-VENDI-AST-ALPHA-DEADCODE-JACOBI-SPECGAMING-20261202
-for AlpLab KONU-4-ONCU-ARGE-VITRIN (paket=KOMUTAN-DALGA-20261203-08-keremp309).
+for AlpLab KONU-4-ONCU-ARGE-VITRIN (paket=KOMUTAN-DALGA-20261203-08-workerk).
 
 Features:
 1. Deterministic DFS / De Bruijn-style alpha-renaming (v0, v1, ...) preserving

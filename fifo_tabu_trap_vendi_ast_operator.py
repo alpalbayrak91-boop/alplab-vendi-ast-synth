@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """FIFO-2 Tabu-Trap, Dual-Hub Sandpile Reversal, and FormalMATH-Lite Auditor.
 
-Package: KOTA-K4-fsporkulub-202612050705 | Topic: KONU-4-ONCU-ARGE-VITRIN
-Account: fsporkulubu9@gmail.com | Author: Alp Albayrak (ORCID 0009-0008-9737-4477)
+Package: KOTA-K4-workerh-202612050705 | Topic: KONU-4-ONCU-ARGE-VITRIN
+Author: Alp Albayrak (ORCID 0009-0008-9737-4477)
 
 Synthesizes:
   1. Pure-AST zero-call routing/pricing operators (__code__.co_names == ()) derived from:

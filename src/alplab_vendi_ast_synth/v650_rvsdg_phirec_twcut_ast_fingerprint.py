@@ -6,7 +6,7 @@ Alpha-AC-DefUse Canonical ast.unparse SHA-256 Policy Deduplicator (closing TRT-7
 and Reconciled 142-Operator Vendi Diversity Ladder.
 
 Work Item: IS-K4-V650-RVSDG-PHIREC-TWCUT-ZERO-GAP-ASTHASH-20261128
-Package: SAAT-fsporkulubu9-202611281705 (KONU-4-ONCU-ARGE-VITRIN)
+Package: SAAT-workerh-202611281705 (KONU-4-ONCU-ARGE-VITRIN)
 Currency rule: USD only (0 ASCII-36 bytes, KURAL-3).
 """
 from __future__ import annotations
@@ -41,7 +41,7 @@ from .v640_rvsdg_theta_smoothed_dag_reconciler import (
 )
 
 MODULE_VERSION_V65 = "6.5.0"
-PACKAGE_CODE_V65 = "SAAT-fsporkulubu9-202611281705"
+PACKAGE_CODE_V65 = "SAAT-workerh-202611281705"
 WORK_ITEM_V65 = "IS-K4-V650-RVSDG-PHIREC-TWCUT-ZERO-GAP-ASTHASH-20261128"
 DEADEND_CLOSED_V65 = "DEADEND-K4-V64-UNITSTARV-SHALLOWDOM-VGG6674-RESNET149-RAWUNPARSE-20261128"
 

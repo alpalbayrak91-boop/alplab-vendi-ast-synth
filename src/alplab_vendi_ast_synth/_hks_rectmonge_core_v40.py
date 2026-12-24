@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.0.0: Howe-King-Simon TVPI Landmark Polyhedral Widening & Narrowing
 for Bounded-Loop Tariff/Reconciliation Invariant Synthesis, Signed-Rectangle Monge DP PR/Corridor

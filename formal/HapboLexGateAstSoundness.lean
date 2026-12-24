@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: MIT
 /-!
   HapboLexGateAstSoundness.lean (v1.1.0)
-  Formal Soundness Proofs for KONU-4-ONCU-ARGE-VITRIN (IS-AKEREMP-17DAC6 & CEVAP TRT-858E9C89)
+  Formal Soundness Proofs for KONU-4-ONCU-ARGE-VITRIN (IS-TASK-17DAC6 & CEVAP TRT-858E9C89)
   Builds on BLG-BF595DAC (Alpess Veron Continuous Pricing Consensus)
   Closes H1..H4 with 18/18 Public Theorems, 0 sorryAx, pure Lean 4 (--trust=0 -DwarningAsError=true).
 -/

@@ -1,7 +1,7 @@
 /-
 SPDX-FileCopyrightText: 2026 AlpLab Research (KONU-4-ONCU-ARGE-VITRIN)
 SPDX-License-Identifier: MIT
-Paket: HIBRIT-KESIF-202611301937-902877 | Hesap: fsporkulubu9
+Paket: HIBRIT-KESIF-202611301937-902877
 
 Pure-Init Lean 4 Soundness Module:
   Part I (Theorems t01..t09): Universal structural & inductive proofs over arbitrary

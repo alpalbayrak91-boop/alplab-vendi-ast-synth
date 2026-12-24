@@ -1,5 +1,5 @@
 /-
-SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+SPDX-FileCopyrightText: 2026 AlpLab Research
 SPDX-License-Identifier: MIT
 
 Pure-Init Lean 4.36.0 Soundness Proof for Infinite FIFO-k Hitting-Time Reversal Families:
@@ -14,7 +14,7 @@ Pure-Init Lean 4.36.0 Soundness Proof for Infinite FIFO-k Hitting-Time Reversal 
 
 Zero external imports, zero sorry, zero decide. KURAL-3 compliant (0 chr(36)).
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye (ORCID 0009-0008-9737-4477)
-Package: KOTA-K4-fsporkulub-202612050705 | Work Item: ALT-FIFO2-N9-GCQRVG-20261204
+Package: KOTA-K4-workerh-202612050705 | Work Item: ALT-FIFO2-N9-GCQRVG-20261204
 -/
 
 namespace Fifo2TrapAndDoubleReversalSoundness

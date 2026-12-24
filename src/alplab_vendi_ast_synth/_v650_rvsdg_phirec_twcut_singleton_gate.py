@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
 """Pure-AST Plateau-Free Zero-Dunder Zero-Loop Zero-Dead-Store 111-Singleton Supermodular Gate
-for v6.5.0 (SAAT-fsporkulubu9-202611281705 / IS-K4-V650-RVSDG-PHIREC-TWCUT-ZERO-GAP-ASTHASH-20261128, 35822 bps).
+for v6.5.0 (SAAT-workerh-202611281705 / IS-K4-V650-RVSDG-PHIREC-TWCUT-ZERO-GAP-ASTHASH-20261128, 35822 bps).
 Matches Pure-Init Lean 4.36.0 `konu4V65RvsdgPhiRecTwCutGateBps`
 (`formal/VendiAstSynthV65RvsdgPhiRecTwCutSoundness.lean`, thm20..thm26)
 with 0 ast.FloorDiv, strict unit steps [172, 178, 184] bps across all 68,921 pass-domain points,

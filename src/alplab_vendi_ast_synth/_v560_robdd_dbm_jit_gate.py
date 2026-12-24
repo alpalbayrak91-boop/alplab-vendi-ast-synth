@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Pure-AST Zero-Dunder Zero-Loop Zero-Dead-Store 111-Singleton Supermodular Gate for v5.6.0 (9952 bps).
 Closes V56-REG-01 (`556 -> 555` IS_OP & `d == -5` hostile-argument bypass) and re-exports the
-IS-AFSPORK-879B3C plateau-free 29966-bps gate. Zero ASCII-36 bytes (USD only).
+IS-TASK-879B3C plateau-free 29966-bps gate. Zero ASCII-36 bytes (USD only).
 """
 from __future__ import annotations
 
@@ -12,10 +12,10 @@ import inspect
 import random
 from typing import Any, Dict, List, Set
 
-from alplab_vendi_ast_synth._is_afspork_879b3c_gate_v56 import (
+from alplab_vendi_ast_synth._is_task_879b3c_gate_v56 import (
     GATE_SOURCE_879B3C_V56,
-    konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps,
-    verify_is_afspork_879b3c_plateau_free_gate_v56,
+    konu4_is_task_879b3c_dbm_86op_g26_gate_bps,
+    verify_is_task_879b3c_plateau_free_gate_v56,
 )
 
 

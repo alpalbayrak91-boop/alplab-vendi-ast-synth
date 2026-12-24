@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """CALIBURN-CRC-PAV-Egglog v3.9.0 Public Entrypoint: PAV-Cone Tropical-Semiring Colored E-Graph
 Equality Saturation, Dual-Vendi AST+Behavior Diversity, AWS-OSS-NOV30-2026 Readiness Auditor,

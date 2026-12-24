@@ -1,6 +1,6 @@
 -- SPDX-FileCopyrightText: 2026 AlpLab Research
 -- SPDX-License-Identifier: MIT
--- IS-AMAHMUT-1EA291: Bi-Temporal PostgreSQL 17 Schema for BayesWhittle-ResetRouter,
+-- IS-TASK-1EA291: Bi-Temporal PostgreSQL 17 Schema for BayesWhittle-ResetRouter,
 -- Verified Ecosystem Opportunity Gates, and Langfuse-Axiom Hybrid OTel Lock-80 Ledger.
 -- Strict zero-chr(36) SQL DDL (USD-only monetary columns).
 

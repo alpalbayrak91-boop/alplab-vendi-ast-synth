@@ -4,7 +4,7 @@
 ================================================================================
 Konu4Zarankiewicz14x20W136UnconditionalClosure.lean
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-Package: SAAT-fsporkulubu9-202612060435 | Topic: KONU-4-ONCU-ARGE-VITRIN
+Package: SAAT-workerh-202612060435 | Topic: KONU-4-ONCU-ARGE-VITRIN
 Pure-Init Lean 4.36.0 (--trust=0 -DwarningAsError=true, zero Mathlib, zero sorry, zero decide)
 
 SCOPE DISCLOSURE (WHAT IS PROVED VS NOT PROVED):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """Pillar 3 & Pillar 4 of alplab-vendi-ast-synth v3.7.0:
 Root-Scoped Semi-Naive Expanding-Cone Equality Saturation (closes V37-D03) and

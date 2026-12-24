@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""IS-AFSPORK-83475C: Cutting-Plane, Odd-Hole & Shared-Bus Cone-Conflict Dual
+"""IS-TASK-83475C: Cutting-Plane, Odd-Hole & Shared-Bus Cone-Conflict Dual
 Certifier Closing rover/box_filter_4iteration_egraph.json [1152, 1635] -> [1635, 1635].
 
 Companion formal proof:
@@ -30,7 +30,7 @@ from alplab_vendi_ast_synth.rover9_monotone_conesplit_iai_v700 import (
     verify_dag_extraction,
 )
 
-WORK_ITEM_ID = "IS-AFSPORK-83475C"
+WORK_ITEM_ID = "IS-TASK-83475C"
 KONU_ID = "KONU-4-ONCU-ARGE-VITRIN"
 MARGINAL_COST_USD = "0.0000 USD"
 UPSTREAM_BASE_COMMIT = "903ba0f818b50608fe20ae9e0f03c35cb27bc50a"

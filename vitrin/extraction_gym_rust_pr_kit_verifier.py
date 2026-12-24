@@ -10,7 +10,7 @@ EXGYM-D1a/D1b/D2 closure auditor, and Vendi Score diversity benchmark for:
   - vitrin/extraction_gym_pr_kit/beam_qvs_orphan_gc_pr48_fix.rs
   - vitrin/extraction_gym_pr_kit/rust_cargo_real13_benchmark_receipt.json
 
-Package: SAAT-fsporkulubu9-202611290335 | KONU-4-ONCU-ARGE-VITRIN
+Package: SAAT-workerh-202611290335 | KONU-4-ONCU-ARGE-VITRIN
 Compliance: Zero external dependencies, 0 ASCII-36 bytes (USD only, KURAL-3).
 """
 from __future__ import annotations
@@ -925,7 +925,7 @@ def run_full_pr_kit_verification(
     total_fg = sum(r["faster_greedy_dag_micro"] for r in rows)
     total_pp = sum(r["coupled_postpass_dag_micro"] for r in rows)
     report: Dict[str, Any] = {
-        "package_code": "SAAT-fsporkulubu9-202611290335",
+        "package_code": "SAAT-workerh-202611290335",
         "currency": "USD",
         "marginal_api_cost_usd": "0.0000 USD",
         "kural3_chr36_bytes": 0,
