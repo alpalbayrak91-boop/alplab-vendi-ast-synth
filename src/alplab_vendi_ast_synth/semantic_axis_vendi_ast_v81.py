@@ -24,7 +24,7 @@ import random
 from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 MODULE_VERSION_V81 = "8.1.0"
-PACKAGE_CODE_V81 = "KOMUTAN-DALGA-20261205-16-fsporkulubu9"
+PACKAGE_CODE_V81 = "KOMUTAN-DALGA-20261205-16-workerh"
 TOPIC_CODE_V81 = "KONU-4-ONCU-ARGE-VITRIN"
 
 SEMANTIC_AXES_V81: Tuple[Tuple[str, Tuple[str, ...]], ...] = (

@@ -10,7 +10,7 @@ Primary reference:
   https://arxiv.org/abs/2612.05587v1
 
 Task / Closure:
-  FLEX-202612052345-38DFC5 & KONU-4-ONCU-ARGE-VITRIN (SAAT-fsporkulubu9-202612060005)
+  FLEX-202612052345-38DFC5 & KONU-4-ONCU-ARGE-VITRIN (SAAT-workerh-202612060005)
 
 ## What this file PROVES (Pure-Init Lean 4.36.0, --trust=0 -DwarningAsError=true):
 1. `xmat_eq_fromBlocks`: The exact Boolean submask poset matrix

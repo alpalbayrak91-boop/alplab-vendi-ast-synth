@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: MIT
 """ProofGate Gate 6.9 v2.0 Hardened (PDG + Schur-PSD Vendi + Incumbent-as-Ingredient + SARIF v2.1.0).
 
-Task ID  : IS-AALPESS-E0EC69 (IS-K4-G69-GH-SARIF-ACTION-02)
+Task ID  : IS-TASK-E0EC69 (IS-K4-G69-GH-SARIF-ACTION-02)
 Topic    : KONU-4-ONCU-ARGE-VITRIN
-Package  : SAAT-fsporkulubu9-202611291535
+Package  : SAAT-workerh-202611291535
 Cost     : 0.0000 USD (Pure local Python stdlib AST/PDG + Jacobi PSD + RFC 8785 JCS SHA-256; 0 chr(36)).
 
 Grounded Primary References:
@@ -1961,7 +1961,7 @@ def render_github_step_summary_markdown(report: Dict[str, Any]) -> str:
 def build_alpess_borsalab_bundle_dict() -> Dict[str, Any]:
     """Export canonical JSON bundle connecting Gate 6.9 to Alpess + BorsaLab continuous pricing AST pool."""
     bundle = {
-        "bundle_id": "IS-AALPESS-E0EC69-ALPESS-BORSALAB-G69-V2",
+        "bundle_id": "IS-TASK-E0EC69-ALPESS-BORSALAB-G69-V2",
         "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
         "currency": "USD",
         "incumbent_uri": "alpess/veron_continuous_pricing_reference.py",

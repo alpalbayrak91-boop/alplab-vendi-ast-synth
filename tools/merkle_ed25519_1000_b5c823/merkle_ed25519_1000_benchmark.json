@@ -1,7 +1,7 @@
 {
   "paket_kodu": "HIBRIT-KESIF-202612030135-B5C823",
   "konu": "KONU-4-ONCU-ARGE-VITRIN",
-  "hesap": "veira8897",
+  "hesap": "worker-t",
   "cost_usd": 0.0,
   "spec": {
     "node_count": 1000,

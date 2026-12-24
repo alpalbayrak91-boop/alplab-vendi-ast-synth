@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """
 KONU-12-NE-YAPABILIRIZ: Bitmask-Guarded Contextual Equality Saturation (BG-CEqSat)
-Extends IS-AFSPORK-5D0B3B / V15-TUR-20261201111105-589EB1 from 1-level ite hinge
+Extends IS-TASK-5D0B3B / V15-TUR-20261201111105-589EB1 from 1-level ite hinge
 elision to arbitrary depth-k nested conditional guards with exact Boolean-mask
 case-split lifting, contextual witness materialization, and zero critical-pair escape.
 Stdlib-only, deterministic, zero ASCII-36.
@@ -138,7 +138,7 @@ def _destructive_specialize(e: Expr, pos: Set[int], neg: Set[int]) -> Expr:
 
 
 def run_baseline_destructive(expr: Expr) -> Expr:
-    """Models IS-AFSPORK-5D0B3B failure: destructive branch specialization before unconditional rules."""
+    """Models IS-TASK-5D0B3B failure: destructive branch specialization before unconditional rules."""
     cur = _destructive_specialize(expr, set(), set())
     for _ in range(16):
         nxt = _uncond_rewrite_once(cur)
@@ -362,7 +362,7 @@ def run_bg_ceqsat(expr: Expr, k: int, materialize_witnesses: bool = True) -> Tup
 def build_benchmarks() -> List[Tuple[str, int, Expr, int]]:
     cases: List[Tuple[str, int, Expr, int]] = []
     h0, s0 = hinge(var("d0"), var("inc0")), sub(var("d0"), var("inc0"))
-    cases.append(("k1_classic_is_afspork_5d0b3b_hinge", 1, ite(pred(0), h0, h0), h0.cost()))
+    cases.append(("k1_classic_is_task_5d0b3b_hinge", 1, ite(pred(0), h0, h0), h0.cost()))
     cases.append(("k1_zero_then_hinge_else", 1, ite(pred(0), lit(0), h0), h0.cost()))
     cases.append(("k1_zero_then_sub_else", 1, ite(pred(0), lit(0), s0), h0.cost()))
     cases.append(("k1_redundant_nested_p0", 1, ite(pred(0), lit(0), ite(pred(0), lit(99), s0)), h0.cost()))
@@ -458,7 +458,7 @@ def run_benchmark_report() -> Dict[str, object]:
 
 
 class TestBGCEqSatConfluence(unittest.TestCase):
-    def test_01_reproduces_is_afspork_5d0b3b_escape_and_fixes_it(self) -> None:
+    def test_01_reproduces_is_task_5d0b3b_escape_and_fixes_it(self) -> None:
         h0 = hinge(var("d0"), var("inc0"))
         expr = ite(pred(0), h0, h0)
         self.assertGreater(run_baseline_destructive(expr).cost(), h0.cost())

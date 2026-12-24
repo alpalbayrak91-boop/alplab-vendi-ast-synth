@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""Pytest & 10,000-trial verification suite for vendi-ast-forge v1.1.0 (IS-AALPESS-5BB6F4)."""
+"""Pytest & 10,000-trial verification suite for vendi-ast-forge v1.1.0 (IS-TASK-5BB6F4)."""
 from __future__ import annotations
 
 import json
@@ -35,7 +35,7 @@ class TestVendiAstForgeEvo50(unittest.TestCase):
         proc = subprocess.run([sys.executable, "-I", str(mod_file)], capture_output=True, text=True, timeout=120, check=False)
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
         payload = json.loads(proc.stdout)
-        self.assertEqual(payload["is_id"], "IS-AALPESS-5BB6F4")
+        self.assertEqual(payload["is_id"], "IS-TASK-5BB6F4")
         self.assertEqual(proc.stdout.encode("utf-8").count(36), 0)
 
     def test_02_vaf_d1_commutative_and_flipped_relational_canonicalization(self) -> None:

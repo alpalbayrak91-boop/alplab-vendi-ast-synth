@@ -24,7 +24,7 @@ import random
 from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 MODULE_VERSION_V80 = "8.0.0"
-PACKAGE_CODE_V80 = "KOTA-K4-fsporkulub-202612051520"
+PACKAGE_CODE_V80 = "KOTA-K4-workerh-202612051520"
 WORK_ITEM_V80 = "IS-BLG-97E84046"
 
 

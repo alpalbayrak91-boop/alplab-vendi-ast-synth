@@ -39,7 +39,7 @@ def test_01_thirty_records_disjoint_and_coi_free() -> None:
     assert sum(1 for r in THIRTY_DISJOINT_BULGULAR if r.r1_durum == "ADAY") == 15
     assert sum(1 for r in THIRTY_DISJOINT_BULGULAR if r.r1_durum == "ZAYIF") == 15
     for r in THIRTY_DISJOINT_BULGULAR:
-        assert "fsporkulubu9" not in r.atanan_hesap.lower()
+        assert "worker-h" not in r.atanan_hesap.lower()
         assert 0 <= r.r1_k <= 3 and 0 <= r.r1_y <= 3 and 0 <= r.r1_u <= 3
         assert 0 <= r.r2_k <= 3 and 0 <= r.r2_y <= 3 and 0 <= r.r2_u <= 3
 

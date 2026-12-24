@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v3.5.0-r2: ASP Modulo Congruence Demand-Driven Lazy Saturation,
 ExactRat Interval Abstract Interpretation (Compile-Time Division-by-Zero & Overflow Proof with

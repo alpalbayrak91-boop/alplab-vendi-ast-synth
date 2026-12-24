@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v3.6.0 / v6.1+ Reconciled Bridge (SAAT-fsporkulubu9-202611280950 | IS-AFSPORK-5E8E1B):
+"""alplab-vendi-ast-synth v3.6.0 / v6.1+ Reconciled Bridge (SAAT-workerh-202611280950 | IS-TASK-5E8E1B):
 Effectful Region-State RVSDG E-Graph DAG Extractor (`EffectfulRegionDagExtractorV36`),
 Lazy CDCL Elementary-Cycle Conflict-Clause Propagator (`LazyAcyclicityPropagatorV36`),
 Zero-Dependency `egraphs-good/extraction-gym` & `egraph-serialize` JSON Loader/Verifier
@@ -78,8 +78,8 @@ else:
 
 MODULE_VERSION_V36 = "3.6.0"
 RECONCILED_PACKAGE_TARGET_V36 = "6.1.0"
-WORK_ITEM_V36 = "IS-AFSPORK-5E8E1B"
-PACKAGE_CODE_V36 = "SAAT-fsporkulubu9-202611280950"
+WORK_ITEM_V36 = "IS-TASK-5E8E1B"
+PACKAGE_CODE_V36 = "SAAT-workerh-202611280950"
 DEADEND_CLOSED_V36 = "DEADEND-K4-V36-TREEDOUBLE-GAMMAUNSUPPORTED-NOGOOD0-CHILDNODEID-ZEROEDGETIE-20261128"
 
 COST_SCALE_MICRO = 1_000_000
@@ -1425,7 +1425,7 @@ def run_full_v36_effectful_region_cdcl_verification() -> Dict[str, Any]:
 def main_cli_v36(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="proofgate-v36-effectful-region-dag-cdcl",
-        description="IS-AFSPORK-5E8E1B EffectfulRegionDagExtractorV36 + LazyAcyclicityPropagatorV36 + extraction-gym JSON Verifier",
+        description="IS-TASK-5E8E1B EffectfulRegionDagExtractorV36 + LazyAcyclicityPropagatorV36 + extraction-gym JSON Verifier",
     )
     parser.add_argument("--gym-json", default=None, help="Optional extraction-gym JSON input file to solve & verify")
     parser.add_argument("--json-out", default=None, help="Optional JSON verification receipt output path")

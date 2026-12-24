@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.2.0 Public Entrypoint: Online Adaptive e-LOND / Candidate-Masked
 e-SAFFRON PR Stream Controller, Treewidth Nice-Tree-Decomposition Exact Shared-DAG Extractor

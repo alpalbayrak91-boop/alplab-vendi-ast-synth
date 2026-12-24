@@ -639,7 +639,7 @@ def kohort_ozeti_uret(kohort: Sequence[BulguKaydi]) -> Dict[str, object]:
 def uret_gpt_devir_paketi() -> Dict[str, object]:
     return {
         "gpt_devir": {
-            "kaynak_hesap": "alpeinstein2018@gmail.com",
+            "kaynak_hesap": "worker-b@example.org",
             "hedef_rol": "KONU-4-ONCU-ARGE-VITRIN & KONU-5-FIRSAT-KOTA-RADARI / IS-GUNDEM-03",
             "tarih_utc": "2026-12-01T18:10:00Z",
             "referans_bulgular": [
@@ -654,14 +654,14 @@ def uret_gpt_devir_paketi() -> Dict[str, object]:
                     "gorev_kodu": "DR-KONU-FON-16-KISA-HIBE-3LU",
                     "baslik": "LTFF, Manifund AI Safety Regrants ve OpenSSF Dogrulanabilir Hesaplama Kisa Hibe Paketi",
                     "tavan_butce_usd": "10,000 USD - 50,000 USD",
-                    "dogrulama_komutu": "python3 -Werror tools/is_gundem_03_faruki_dec1_kalibrasyon_30.py",
+                    "dogrulama_komutu": "python3 -Werror tools/is_gundem_03_kural5_dec1_kalibrasyon_30.py",
                     "kabul_kriteri": "ProofGate INV-10 + Kural-5v2 (!sapma & !muk_etkin & makbuz_ok & k>=2 & u>=2 & T>=6) kanit paketiyle sifir ASCII-36 uyumlu 3 kisa basvuru metni.",
                 },
                 {
                     "gorev_kodu": "DR-DIGITAL-EMERGING-52-PARTNER-3LU",
                     "baslik": "HORIZON-CL4-2027-02-DIGITAL-EMERGING-52 Stage-1 Blind 10p Koordinator Eslestirmesi",
                     "tavan_butce_usd": "17,500,000 USD (konsorsiyum tavani)",
-                    "dogrulama_komutu": "lean --trust=0 -DwarningAsError=true -Dlinter.all=true formal/IsGundem03FarukiDec1Kalibrasyon20261201.lean",
+                    "dogrulama_komutu": "lean --trust=0 -DwarningAsError=true -Dlinter.all=true formal/IsGundem03Kural5Dec1Kalibrasyon20261201.lean",
                     "kabul_kriteri": "2 Subat 2027 Stage-1 Blind 10-sayfa kapisi icin 3 AB koordinator adayi (Inria, Fraunhofer FOKUS, CWI) teknik is paketi eslestirmesi.",
                 },
             ],
@@ -688,7 +688,7 @@ def rapor_uret() -> Dict[str, object]:
     }
 
 
-class TestIsGundem03FarukiDec1(unittest.TestCase):
+class TestIsGundem03Kural5Dec1(unittest.TestCase):
     def test_01_kohort_boyutu_ve_dagilimi(self) -> None:
         self.assertEqual(len(KOHORT_20261201_30), 30)
         self.assertEqual(sum(1 for r in KOHORT_20261201_30 if r.mevcut_durum == "ADAY"), 15)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """PAV-ICode-HoliDiv v3.8.0: Two-Stage I-Code AST Crossover with Exact-Rational Antitonic
 Pool-Adjacent-Violators (PAV) Subadditive Cone Repair, Leaderless Veron k>=3 BFT Trimmed-Midpoint

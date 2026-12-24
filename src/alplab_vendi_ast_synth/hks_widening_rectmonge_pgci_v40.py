@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.0.0 Public Entrypoint: Howe-King-Simon TVPI Landmark Widening & Narrowing,
 Signed-Rectangle Monge DP Partitioner (TRT-3FCD4AC8), ProofGate /v38 & /v40 SARIF v2.1.0 Bridge,

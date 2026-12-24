@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
 """Pure-AST Plateau-Free Zero-Dunder 555-IS_OP Supermodular Gate for alplab-vendi-ast-synth v5.9.0
-(IS-AFSPORK-C7FB2A: OC-EMI 2N Octagon <-> Egglog Contextual Semiring E-Graph Bridge, 32306 bps).
+(IS-TASK-C7FB2A: OC-EMI 2N Octagon <-> Egglog Contextual Semiring E-Graph Bridge, 32306 bps).
 Zero ASCII-36 bytes (USD only, KURAL-3).
 """
 from __future__ import annotations

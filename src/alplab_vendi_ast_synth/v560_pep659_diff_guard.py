@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v5.6.0 (IS-AFSPORK-828C83 & IS-AFSPORK-879B3C):
+"""alplab-vendi-ast-synth v5.6.0 (IS-TASK-828C83 & IS-TASK-879B3C):
 1) DBM / Difference-Bound Matrix (x - y <= c) Floyd-Warshall Transitive ROBDD Guard-Lattice
    (`DbmOctagonRobddGuardLatticeV56`), closing V56-D4 relational denominator non-zero & dead-branch
    blindness and statically certifying BLG-BF595DAC split-leg arbitrage (B - r*D >= 0).
@@ -576,7 +576,7 @@ def compute_v560_diversity_summary(
     return out
 
 
-# --- 3. DBM / Difference-Bound Matrix Transitive ROBDD Guard-Lattice (Closing V56-D4 & IS-AFSPORK-879B3C) ---
+# --- 3. DBM / Difference-Bound Matrix Transitive ROBDD Guard-Lattice (Closing V56-D4 & IS-TASK-879B3C) ---
 
 
 class DbmOctagonRobddGuardLatticeV56:
@@ -1360,7 +1360,7 @@ def run_full_v560_verification(pkg_root: Optional[pathlib.Path] = None) -> Dict[
     assert live_gate_bps == 9952
 
     summary: Dict[str, Any] = {
-        "work_items": ["IS-AFSPORK-828C83", "IS-AFSPORK-879B3C"],
+        "work_items": ["IS-TASK-828C83", "IS-TASK-879B3C"],
         "module_version": MODULE_VERSION_V56,
         "builds_on": ["BLG-BF595DAC", "BLG-DC5842AF", "BLG-DCA85F47", "BLG-81F11F44", "BLG-D4A9869E"],
         "defects_closed": [

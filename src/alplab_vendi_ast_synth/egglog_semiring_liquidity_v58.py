@@ -4,7 +4,7 @@
 Deep Sub-Root 3-Axis Product-Context Alpess/Veira Tariff Synthesizer, Unit-Diagonal Mercer-PSD
 Ruzicka Vendi Auditor, and Q4-2026..Q2-2027 Grant Liquidity Horizon Analyzer.
 
-Work Items: IS-AFSPORK-510B4E & IS-AFSPORK-5D0B3B (D1, D2a, D3 soundness closures)
+Work Items: IS-TASK-510B4E & IS-TASK-5D0B3B (D1, D2a, D3 soundness closures)
 Topic     : KONU-4-ONCU-ARGE-VITRIN | Project: ProofGate / DunyaLab Bilim
 Builds On : BLG-BF595DAC, BLG-DC5842AF, BLG-DCA85F47, BLG-81F11F44, BLG-D4A9869E
 Compliance: Zero external dependencies, 0 ASCII-36 bytes (USD only, KURAL-3).
@@ -23,17 +23,17 @@ import time
 from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 if __package__:
-    from ._is_afspork_510b4e_gate_v58 import (
+    from ._is_task_510b4e_gate_v58 import (
         GATE_SOURCE_510B4E_V58,
         assert_kural3_zero_chr36_v58,
-        konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps,
+        konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps,
         verify_singleton_gate_510b4e_v58,
     )
 else:
-    from _is_afspork_510b4e_gate_v58 import (
+    from _is_task_510b4e_gate_v58 import (
         GATE_SOURCE_510B4E_V58,
         assert_kural3_zero_chr36_v58,
-        konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps,
+        konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps,
         verify_singleton_gate_510b4e_v58,
     )
 
@@ -1259,7 +1259,7 @@ def run_contextual_benchmark_and_liquidity_audit_v58(crn_trials: int = 1000, see
     }
 
 
-def run_full_is_afspork_510b4e_v58_verification() -> Dict[str, Any]:
+def run_full_is_task_510b4e_v58_verification() -> Dict[str, Any]:
     t0 = time.perf_counter()
     if "__file__" in globals() and pathlib.Path(__file__).is_file():
         assert_kural3_zero_chr36_v58(pathlib.Path(__file__).read_text(encoding="utf-8"))
@@ -1269,9 +1269,9 @@ def run_full_is_afspork_510b4e_v58_verification() -> Dict[str, Any]:
     vendi_pct = min(100, max(60, int(round(vendi_audit["clean_16_vendi"]["dual_vendi_min"] * 7.8))))
     seminaive_pct = min(100, max(60, 40 + int(round(bench_liq["seminaive_vs_naive"]["tuple_scan_saving_pct"]))))
     cert_pct = 100
-    live_gate_bps = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, vendi_pct, seminaive_pct, cert_pct)
+    live_gate_bps = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, vendi_pct, seminaive_pct, cert_pct)
     report = {
-        "work_item": "IS-AFSPORK-510B4E",
+        "work_item": "IS-TASK-510B4E",
         "legacy_alias": "IS-K4-EGGLOG-DATALOG-SEMIRING-PROOFCERT-V35-20261126",
         "module_version": "5.8.0",
         "currency": "USD",
@@ -1292,7 +1292,7 @@ def run_full_is_afspork_510b4e_v58_verification() -> Dict[str, Any]:
 
 def main_cli_v58() -> int:
     """# agy 2026-11-28: CLI entrypoint for pyproject.toml registration."""
-    print(json.dumps(run_full_is_afspork_510b4e_v58_verification(), indent=2, sort_keys=True))
+    print(json.dumps(run_full_is_task_510b4e_v58_verification(), indent=2, sort_keys=True))
     return 0
 
 

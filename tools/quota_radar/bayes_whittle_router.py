@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
-"""IS-AMAHMUT-1EA291 (KONU-4-ONCU-ARGE-VITRIN): BayesWhittle-ResetRouter,
+"""IS-TASK-1EA291 (KONU-4-ONCU-ARGE-VITRIN): BayesWhittle-ResetRouter,
 Langfuse-Axiom Hybrid OTel Bridge, Vendi-Pareto Arm Diversity Tie-Breaker,
 and AlpLab Bulut v15 Live Router Adapter.
 
 Closes three mathematical/concurrency defects identified in the initial
-TASLAK_ONERI draft (SAAT-mahmutmaho31-202611272035):
+TASLAK_ONERI draft (SAAT-workerl-202611272035):
   1. Exact Gamma-Poisson / Negative-Binomial third-cumulant skewness:
      gamma_1 = (2 + beta) / sqrt(alpha * (1 + beta))
      (fixing the draft's (3 + beta) / sqrt(alpha * (1 + beta)) numerator slip).

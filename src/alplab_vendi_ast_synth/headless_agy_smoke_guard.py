@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: MIT
-"""Atomic Headless agy -p 420s Supervisor & AST Guard Vendi Smoke Gate (KONU-4 / IS-AWEBGEM-AFE1BE).
+"""Atomic Headless agy -p 420s Supervisor & AST Guard Vendi Smoke Gate (KONU-4 / IS-TASK-AFE1BE).
 
 Resolves:
   1. YARIM_KIRIK dd0d02e536bd1433 (Headless single-shot agy -p execution with 420s ceiling,
      explicit WaitMsBeforeAsync=10000 contract, POSIX process-group SIGTERM->SIGKILL cleanup on
      timeout, deterministic root-cause classification, and canonical pg_baglan() PG17 probe).
-  2. IS-AWEBGEM-AFE1BE (AST-safe transformation guard preservation paired with Vendi diversity
+  2. IS-TASK-AFE1BE (AST-safe transformation guard preservation paired with Vendi diversity
      beam selection so synthesized AST candidates never drop meta-audit Guard nodes).
 
 KURAL-3 & KURAL-7/8 compliant: zero ASCII-36 bytes, argv-only shell=False execution, SHA-256
@@ -388,7 +388,7 @@ def run_atomic_agy_headless(inner_task: str, cfg: Optional[HeadlessAgyConfig] = 
     )
 
 
-# --- AST Guard Soundness & Vendi Diversity Smoke Engine (IS-AWEBGEM-AFE1BE + KONU-4) ---
+# --- AST Guard Soundness & Vendi Diversity Smoke Engine (IS-TASK-AFE1BE + KONU-4) ---
 
 @dataclasses.dataclass(frozen=True)
 class ASTGuardExpr:
@@ -640,7 +640,7 @@ def run_builtin_smoke_suite(verify_pg17: bool = False, receipt_out: Optional[pat
     pg17_info = probe_pg17_canonical() if verify_pg17 else {"reachable": None, "skipped": True}
     completed = utc_iso_now()
     payload: Dict[str, Any] = {
-        "is_id": "IS-AWEBGEM-AFE1BE",
+        "is_id": "IS-TASK-AFE1BE",
         "yarim_kirik_item_hash": "dd0d02e536bd1433",
         "paket_kodu": "KIMI-A583CF2A8C",
         "operator_id": OPERATOR_ID,

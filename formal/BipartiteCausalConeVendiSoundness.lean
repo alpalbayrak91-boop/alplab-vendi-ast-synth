@@ -44,7 +44,7 @@ WHAT IS NOT CLAIMED:
     not claimed as closed-form formulas in Lean.
 
 Zero external imports. Zero ASCII-36 bytes. Cost: 0.0000 USD.
-Package: KOTA-K4-fsporkulub-202612051005 | Topic: KONU-4-ONCU-ARGE-VITRIN
+Package: KOTA-K4-workerh-202612051005 | Topic: KONU-4-ONCU-ARGE-VITRIN
 -/
 
 namespace BipartiteCausalConeVendiSoundness

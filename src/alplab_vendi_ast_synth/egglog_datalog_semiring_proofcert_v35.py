@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v3.5.1 (Egglog-Datalog-Semiring-ProofCert):
 1. Semi-Naive Relational E-Matching & Commutative Idempotent Tropical Provenance Semiring E-Graph Engine

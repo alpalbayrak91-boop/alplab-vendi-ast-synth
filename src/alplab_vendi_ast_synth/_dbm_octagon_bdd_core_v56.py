@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v5.6.0 — Work Item IS-AFSPORK-879B3C:
+"""alplab-vendi-ast-synth v5.6.0 — Work Item IS-TASK-879B3C:
 1) Coherent 2N Integer DBM & Octagon (`+-x +- y <= c`, Mine 2006 https://arxiv.org/abs/cs/0703084v2)
    Transitive Closure + `BddDominatorDbmOctagonDagExtractorV56` subclassing
    `BddDominatorGuardLatticeDagExtractorV55` (Singher & Itzhaky 2023 https://arxiv.org/abs/2305.19203v1),
@@ -40,7 +40,7 @@ except ImportError:
     BddDominatorGuardLatticeDagExtractorV55 = object  # type: ignore[assignment,misc]
     _HAS_BDD_CORE_V55 = False
 
-WORK_ITEM_ID_879B3C = "IS-AFSPORK-879B3C"
+WORK_ITEM_ID_879B3C = "IS-TASK-879B3C"
 _INF_OCT = 10**15
 
 STANDARD_LEAN4_AXIOMS_V56: FrozenSet[str] = frozenset(

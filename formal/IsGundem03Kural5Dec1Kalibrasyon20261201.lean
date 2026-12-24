@@ -8,7 +8,7 @@
   sifir aksiyom (0 Classical.choice, 0 propext, 0 Quot.sound), sifir uyari, sifir ASCII-36.
 -/
 
-namespace IsGundem03FarukiDec1Kalibrasyon20261201
+namespace IsGundem03Kural5Dec1Kalibrasyon20261201
 
 /-- Ortak bulgu kalibrasyon satiri: R1 puanlari, bayraklar, fiziksel denetim ve R2 referans karari. -/
 structure BulguRow where
@@ -530,4 +530,4 @@ theorem thm18_dalga2_ikili_kappa_kesir_siralamasi :
 #print axioms thm17_birlesik60_kural5v2_sonuc
 #print axioms thm18_dalga2_ikili_kappa_kesir_siralamasi
 
-end IsGundem03FarukiDec1Kalibrasyon20261201
+end IsGundem03Kural5Dec1Kalibrasyon20261201

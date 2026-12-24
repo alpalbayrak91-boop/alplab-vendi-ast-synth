@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """Set Cover GF(2) Roth-Sylvester Involution, R=5 Exact Rank & Pure-AST Vendi Gate.
 
-Package: SAAT-fsporkulubu9-202612060005 | Topic: KONU-4-ONCU-ARGE-VITRIN
+Package: SAAT-workerh-202612060005 | Topic: KONU-4-ONCU-ARGE-VITRIN
 Closure: FLEX-202612052345-38DFC5 (General-R GF(2) Doubling Formalization & Verification)
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
 
@@ -572,7 +572,7 @@ def run_full_verification(run_cpp17: bool = True, cpp_max_h: int = 15) -> dict[s
     terms_sha256 = hashlib.sha256(terms_csv.encode("utf-8")).hexdigest()
 
     return {
-        "package": "SAAT-fsporkulubu9-202612060005",
+        "package": "SAAT-workerh-202612060005",
         "closure_task": "FLEX-202612052345-38DFC5",
         "cost_usd": "0.0000 USD",
         "chr36_count": chr36_count,

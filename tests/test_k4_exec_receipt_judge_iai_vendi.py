@@ -67,7 +67,7 @@ def test_03_calibration_30_records_balance_and_zero_coi() -> None:
     assert len(set(ids)) == 30
     assert sum(1 for r in CALIBRATION_30_RECORDS if r.r1_label == "ADAY") == 15
     assert sum(1 for r in CALIBRATION_30_RECORDS if r.r1_label == "ZAYIF") == 15
-    assert all("fsporkulub" not in r.author_account.lower() for r in CALIBRATION_30_RECORDS)
+    assert all("worker-h" not in r.author_account.lower() for r in CALIBRATION_30_RECORDS)
 
 
 def test_04_exact_cohen_kappa_identities() -> None:
@@ -82,7 +82,7 @@ def test_04_exact_cohen_kappa_identities() -> None:
 def test_05_exec_receipt_gate_eliminates_all_false_positives() -> None:
     res = evaluate_calibration_policies()
     assert res["n_records"] == 30
-    assert res["coi_fsporkulubu9_count"] == 0
+    assert res["coi_worker_h_count"] == 0
     assert res["r1_aday_count"] == 15
     assert res["r2_aday_count"] == 12
     p1 = res["policies"]["P1_Additive_T5"]

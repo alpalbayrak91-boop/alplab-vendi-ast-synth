@@ -4,7 +4,7 @@
 
 KONU-4-ONCU-ARGE-VITRIN showcase module closing 4 live structural defects discovered on
 vitrin/proofgate_triadic_iai_vendi_gap_gate.py (v3.0.0) plus v6.2.2 rc_sn_z2 split-conformal
-and LOCO-CV C_strong policy support (IS-AGUGILO-C589AF), integrating verified primary sources:
+and LOCO-CV C_strong policy support (IS-TASK-C589AF), integrating verified primary sources:
 1. Vendi Anomaly Scores (VAS) (Pasarkar & Dieng, NeurIPS 2026, https://arxiv.org/abs/2611.12871v1)
 2. Gap Detection: Demand x Defensibility (Yu et al., Oct 2026, https://arxiv.org/abs/2610.20162v2)
 3. Scalable Data Diversification via Leverage Score Sampling (Ma et al., Sep 2026, https://arxiv.org/abs/2609.32484v1)

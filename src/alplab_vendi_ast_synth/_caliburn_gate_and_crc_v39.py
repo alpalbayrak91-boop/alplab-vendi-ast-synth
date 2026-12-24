@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """CALIBURN-CRC-PAV-Egglog v3.9.0 Core: Zero-Dunder Immortal-Singleton Pure-AST Gate,
 Exact-Rational Isotonic & Antitonic PAV Projectors, Conformal Risk Control (arXiv:2605.24696v2;

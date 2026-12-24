@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""Zero-Dunder 555-IS_OP CPython [-5..105] Singleton Supermodular Gate for IS-AFSPORK-510B4E (v5.8.0).
+"""Zero-Dunder 555-IS_OP CPython [-5..105] Singleton Supermodular Gate for IS-TASK-510B4E (v5.8.0).
 Zero external dependencies, co_names == (), 0 FloorDiv plateaus, 0 ASCII-36 bytes (USD only).
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ def assert_kural3_zero_chr36_v58(text: str) -> None:
         raise AssertionError("KURAL-3 violation: forbidden ASCII-36 byte detected; write USD only")
 
 
-def konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(
+def konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(
     a: Any, b: Any, c: Any, d: Any, e: Any
 ) -> int:
     t = (-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105)
@@ -137,7 +137,7 @@ def konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(
     return 4200 + 144 * u1 + 148 * u2 + 152 * u3 + 2 * (u1 * u2 + u1 * u3 + u2 * u3)
 
 
-GATE_SOURCE_510B4E_V58 = inspect.getsource(konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps)
+GATE_SOURCE_510B4E_V58 = inspect.getsource(konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps)
 
 
 def verify_singleton_gate_510b4e_v58(pbt_trials: int = 10000, seed: int = 20261128) -> Dict[str, Any]:
@@ -163,7 +163,7 @@ def verify_singleton_gate_510b4e_v58(pbt_trials: int = 10000, seed: int = 202611
     dead_vars = sorted(assigned - loaded)
     assert len(dead_vars) == 0, f"Dead store vars: {dead_vars}"
 
-    co_obj = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps.__code__
+    co_obj = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps.__code__
     assert len(co_obj.co_names) == 0
     ins_list = list(dis.get_instructions(co_obj))
     is_op_count = sum(1 for ins in ins_list if ins.opname == "IS_OP")
@@ -203,7 +203,7 @@ def verify_singleton_gate_510b4e_v58(pbt_trials: int = 10000, seed: int = 202611
         for bad in hostile_items:
             args: List[Any] = [1, 1, 98, 97, 100]
             args[slot] = bad
-            assert konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(*args) == -30000
+            assert konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(*args) == -30000
             hostile_rejected += 1
     assert hostile_rejected == 175 and dunder_calls[0] == 0
 
@@ -215,13 +215,13 @@ def verify_singleton_gate_510b4e_v58(pbt_trials: int = 10000, seed: int = 202611
         c_v = rng.randint(60, 99)
         d_v = rng.randint(60, 99)
         e_v = rng.randint(60, 99)
-        g000 = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v, d_v, e_v)
-        g100 = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v + 1, d_v, e_v)
-        g010 = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v, d_v + 1, e_v)
-        g001 = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v, d_v, e_v + 1)
-        g110 = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v + 1, d_v + 1, e_v)
-        g101 = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v + 1, d_v, e_v + 1)
-        g011 = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v, d_v + 1, e_v + 1)
+        g000 = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v, d_v, e_v)
+        g100 = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v + 1, d_v, e_v)
+        g010 = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v, d_v + 1, e_v)
+        g001 = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v, d_v, e_v + 1)
+        g110 = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v + 1, d_v + 1, e_v)
+        g101 = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v + 1, d_v, e_v + 1)
+        g011 = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, c_v, d_v + 1, e_v + 1)
         min_unit_step = min(min_unit_step, g100 - g000, g010 - g000, g001 - g000)
         h_tup = (g110 + g000 - g100 - g010, g101 + g000 - g100 - g001, g011 + g000 - g010 - g001)
         hessians.add(h_tup)
@@ -229,11 +229,11 @@ def verify_singleton_gate_510b4e_v58(pbt_trials: int = 10000, seed: int = 202611
             pockets += 1
     assert pockets == 0 and hessians == {(2, 2, 2)} and min_unit_step >= 144
 
-    min_pass = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, 60, 60, 60)
-    max_pass = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, 100, 100, 100)
-    canon_witness = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, 96, 95, 100)
-    live_witness = konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, 98, 97, 100)
-    sep_gap = min_pass - konu4_is_afspork_510b4e_egglog_semiring_singleton_gate_bps(1, 1, 59, 100, 100)
+    min_pass = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, 60, 60, 60)
+    max_pass = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, 100, 100, 100)
+    canon_witness = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, 96, 95, 100)
+    live_witness = konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, 98, 97, 100)
+    sep_gap = min_pass - konu4_is_task_510b4e_egglog_semiring_singleton_gate_bps(1, 1, 59, 100, 100)
     assert min_pass == 4200 and max_pass == 31560 and canon_witness == 28844 and live_witness == 30040 and sep_gap == 30200
     return {
         "ast_forbidden_violations": 0,

@@ -5,7 +5,7 @@
 Dual-Polarity Merge, Admissible Partial-Cutoff Repair, and Shift-Invariant
 Quality-Weighted Vendi (`qVS_2`) Beam DAG Extractor.
 
-Package: SAAT-fsporkulubu9-202611282220 | Topic: KONU-4-ONCU-ARGE-VITRIN
+Package: SAAT-workerh-202611282220 | Topic: KONU-4-ONCU-ARGE-VITRIN
 Work Item: IS-K4-EXGYM-PR48-QVS-BEAM-V670-20261128
 Zero external dependencies | 0 ASCII-36 bytes (KURAL-3: USD only).
 
@@ -942,7 +942,7 @@ def run_self_test_and_optional_gym(gym_dir: Optional[pathlib.Path] = None) -> Di
 
     cert_bps = op_k4_v670_pr48_qvs_beam_gate_bps(100, 100, 96, 98, 100)
     report: Dict[str, Any] = {
-        "package_code": "SAAT-fsporkulubu9-202611282220",
+        "package_code": "SAAT-workerh-202611282220",
         "work_item_id": "IS-K4-EXGYM-PR48-QVS-BEAM-V670-20261128",
         "topic": "KONU-4-ONCU-ARGE-VITRIN",
         "marginal_cost_usd": "0.0000 USD",

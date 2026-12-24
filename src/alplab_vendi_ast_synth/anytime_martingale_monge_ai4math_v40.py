@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.0.0 Flagship Module:
 1) Anytime-Valid Predictable ONS/Kelly Betting E-Process (Waudby-Smith & Ramdas 2024, arXiv:2010.09686),
@@ -11,7 +11,7 @@
    Benchmark Engine, 20-Operator VAS/Vendi Diversity Spectrum (arXiv:2611.12871), and
    Zero-Dunder CPython [-5..105] Immortal-Singleton Pure-AST Gate.
 
-Work Item : IS-K4-V40-ANYTIME-MARTINGALE-MONGE-LEAN4 | Package: SAAT-fsporkulubu9-202611270320
+Work Item : IS-K4-V40-ANYTIME-MARTINGALE-MONGE-LEAN4 | Package: SAAT-workerh-202611270320
 Zero external dependencies (Python 3.10+ stdlib only). Zero literal ASCII-36 (USD only, KURAL-3).
 """
 from __future__ import annotations
@@ -1587,7 +1587,7 @@ def run_full_anytime_martingale_monge_ai4math_v40_verification(
 
     report = {
         "work_item": "IS-K4-V40-ANYTIME-MARTINGALE-MONGE-LEAN4",
-        "package_code": "SAAT-fsporkulubu9-202611270320",
+        "package_code": "SAAT-workerh-202611270320",
         "version": "4.0.0",
         "operator_id": "konu4_anytime_martingale_monge_v40_gate_bps",
         "kural3_chr36_count": 0,

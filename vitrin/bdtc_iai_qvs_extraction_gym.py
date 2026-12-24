@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """BDTC-IAI-qVS: Bounded-Depth Tile-Cover + Incumbent-as-Ingredient DAG Portfolio Extractor.
 
-Package   : KOTA-K4-fsporkulub-202611300450
+Package   : KOTA-K4-workerh-202611300450
 Work Item : IS-K4-BDTC-IAI-QVS-EXTRACTION-GYM-20261130
 Topic     : KONU-4-ONCU-ARGE-VITRIN
 Formal    : formal/BdtcIaiQvsExtractionGymSoundness.lean (20/20 Lean 4 --trust=0 theorems)

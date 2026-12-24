@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
 """Plateau-free (0 ast.FloorDiv, step >= +145 bps) 5-Slot 111-Singleton Supermodular Gate
-(`konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps = 29966 bps`) for IS-AFSPORK-879B3C.
+(`konu4_is_task_879b3c_dbm_86op_g26_gate_bps = 29966 bps`) for IS-TASK-879B3C.
 Closes DEADEND-K3-INV24V1-FLOATNAN-DU-PLATEAU-20261128. Zero ASCII-36 bytes (USD only).
 """
 from __future__ import annotations
@@ -32,7 +32,7 @@ def _dead_store_check_879b3c(func_src: str) -> Dict[str, Any]:
     return {"assigned_vars": sorted(assigned), "dead_store_vars": dead_vars, "dead_store_count": len(dead_vars)}
 
 
-def konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(a: Any, b: Any, c: Any, d: Any, e: Any) -> int:
+def konu4_is_task_879b3c_dbm_86op_g26_gate_bps(a: Any, b: Any, c: Any, d: Any, e: Any) -> int:
     t = (-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105)
     x1_0 = (
         -5 if a is t[0] else -4 if a is t[1] else -3 if a is t[2] else -2 if a is t[3] else -1 if a is t[4] else 0 if a is t[5] else 1 if a is t[6] else 2 if a is t[7] else 3 if a is t[8] else 4 if a is t[9] else
@@ -136,10 +136,10 @@ def konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(a: Any, b: Any, c: Any, d: Any
     return 4200 + 145 * u1 + 150 * u2 + 155 * u3 + 2 * (u1 * u2 + u1 * u3 + u2 * u3)
 
 
-GATE_SOURCE_879B3C_V56 = inspect.getsource(konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps)
+GATE_SOURCE_879B3C_V56 = inspect.getsource(konu4_is_task_879b3c_dbm_86op_g26_gate_bps)
 
 
-def verify_is_afspork_879b3c_plateau_free_gate_v56(pbt_trials: int = 10000, seed: int = 20261128) -> Dict[str, Any]:
+def verify_is_task_879b3c_plateau_free_gate_v56(pbt_trials: int = 10000, seed: int = 20261128) -> Dict[str, Any]:
     _assert_zero_chr36_879b3c(GATE_SOURCE_879B3C_V56)
     tree = ast.parse(GATE_SOURCE_879B3C_V56)
     forbidden_strict = (
@@ -153,7 +153,7 @@ def verify_is_afspork_879b3c_plateau_free_gate_v56(pbt_trials: int = 10000, seed
     dead_rep = _dead_store_check_879b3c(GATE_SOURCE_879B3C_V56)
     assert dead_rep["dead_store_count"] == 0
 
-    co_obj = konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps.__code__
+    co_obj = konu4_is_task_879b3c_dbm_86op_g26_gate_bps.__code__
     is_op_cnt = sum(1 for ins in dis.get_instructions(co_obj) if ins.opname == "IS_OP")
     assert len(co_obj.co_names) == 0 and is_op_cnt == 555
 
@@ -172,8 +172,8 @@ def verify_is_afspork_879b3c_plateau_free_gate_v56(pbt_trials: int = 10000, seed
         for slot in range(5):
             args: List[Any] = [1, 1, 98, 96, 100]
             args[slot] = bad
-            assert konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(*args) == -30000
-    assert konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(1, 1, 98, -5, EvilSubInt(98)) == -30000
+            assert konu4_is_task_879b3c_dbm_86op_g26_gate_bps(*args) == -30000
+    assert konu4_is_task_879b3c_dbm_86op_g26_gate_bps(1, 1, 98, -5, EvilSubInt(98)) == -30000
     assert dunders[0] == 0
 
     rng = random.Random(seed)
@@ -181,22 +181,22 @@ def verify_is_afspork_879b3c_plateau_free_gate_v56(pbt_trials: int = 10000, seed
     min_unit_step = 999999
     for _ in range(pbt_trials):
         x3, x4, x5 = rng.randint(60, 99), rng.randint(60, 99), rng.randint(60, 99)
-        g000 = konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(1, 1, x3, x4, x5)
-        g100 = konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(1, 1, x3 + 1, x4, x5)
-        g010 = konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(1, 1, x3, x4 + 1, x5)
-        g001 = konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(1, 1, x3, x4, x5 + 1)
-        g110 = konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(1, 1, x3 + 1, x4 + 1, x5)
-        g101 = konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(1, 1, x3 + 1, x4, x5 + 1)
-        g011 = konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(1, 1, x3, x4 + 1, x5 + 1)
+        g000 = konu4_is_task_879b3c_dbm_86op_g26_gate_bps(1, 1, x3, x4, x5)
+        g100 = konu4_is_task_879b3c_dbm_86op_g26_gate_bps(1, 1, x3 + 1, x4, x5)
+        g010 = konu4_is_task_879b3c_dbm_86op_g26_gate_bps(1, 1, x3, x4 + 1, x5)
+        g001 = konu4_is_task_879b3c_dbm_86op_g26_gate_bps(1, 1, x3, x4, x5 + 1)
+        g110 = konu4_is_task_879b3c_dbm_86op_g26_gate_bps(1, 1, x3 + 1, x4 + 1, x5)
+        g101 = konu4_is_task_879b3c_dbm_86op_g26_gate_bps(1, 1, x3 + 1, x4, x5 + 1)
+        g011 = konu4_is_task_879b3c_dbm_86op_g26_gate_bps(1, 1, x3, x4 + 1, x5 + 1)
         min_unit_step = min(min_unit_step, g100 - g000, g010 - g000, g001 - g000)
         if (g110 + g000 - g100 - g010, g101 + g000 - g100 - g001, g011 + g000 - g010 - g001) != (2, 2, 2):
             pockets += 1
     assert pockets == 0 and min_unit_step == 145
 
-    min_pass = konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(1, 1, 60, 60, 60)
-    max_pass = konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(1, 1, 100, 100, 100)
-    live_29966 = konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(1, 1, 98, 96, 100)
-    sep_gap = min_pass - konu4_is_afspork_879b3c_dbm_86op_g26_gate_bps(1, 1, 59, 100, 100)
+    min_pass = konu4_is_task_879b3c_dbm_86op_g26_gate_bps(1, 1, 60, 60, 60)
+    max_pass = konu4_is_task_879b3c_dbm_86op_g26_gate_bps(1, 1, 100, 100, 100)
+    live_29966 = konu4_is_task_879b3c_dbm_86op_g26_gate_bps(1, 1, 98, 96, 100)
+    sep_gap = min_pass - konu4_is_task_879b3c_dbm_86op_g26_gate_bps(1, 1, 59, 100, 100)
     assert min_pass == 4200 and max_pass == 31800 and live_29966 == 29966 and sep_gap == 30200
     return {
         "ast_forbidden_violations": 0,

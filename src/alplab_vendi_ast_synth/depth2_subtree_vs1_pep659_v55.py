@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v5.5.0 & IS-AFSPORK-9E0D29:
+"""alplab-vendi-ast-synth v5.5.0 & IS-TASK-9E0D29:
 Canonical Alpha-Normalized, Docstring/Pass-Scrubbed Depth-2 Rooted AST Subtree Multiplicity
 Mercer-PSD Kernel & Vendi VS_1 (q=1) Diversity Gate + CPython PEP 659 Adaptive Bytecode
 Specialization Telemetry + Unified 78/82-Operator Corpus.
@@ -824,7 +824,7 @@ def _build_unified_78_and_82_corpora_v55() -> Tuple[Tuple[Tuple[str, str], ...],
 OPERATOR_CORPUS_78_UNIFIED_V55, OPERATOR_CORPUS_82_V55 = _build_unified_78_and_82_corpora_v55()
 
 
-def run_is_afspork_9e0d29_depth2_vs1_benchmark_v55() -> Dict[str, Any]:
+def run_is_task_9e0d29_depth2_vs1_benchmark_v55() -> Dict[str, Any]:
     pg17_strata = (("L1", 18, 18), ("K1", 16, 16), ("K3", 11, 11), ("K2", 9, 9))
     total_shipments = sum(n50 + n51 for _, n50, n51 in pg17_strata)
     total_cents = sum(n50 * 5000 + n51 * 5120 for _, n50, n51 in pg17_strata)
@@ -1093,7 +1093,7 @@ def run_pep659_and_82op_unified_corpus_benchmark_v55() -> Dict[str, Any]:
 
 def run_full_depth2_subtree_vs1_pep659_v55_verification() -> Dict[str, Any]:
     gate_rep = verify_pure_ast_and_zero_dunder_gate_v55()
-    d2_bench = run_is_afspork_9e0d29_depth2_vs1_benchmark_v55()
+    d2_bench = run_is_task_9e0d29_depth2_vs1_benchmark_v55()
     corp_bench = run_pep659_and_82op_unified_corpus_benchmark_v55()
 
     clone_ok = 1 if (
@@ -1117,7 +1117,7 @@ def run_full_depth2_subtree_vs1_pep659_v55_verification() -> Dict[str, Any]:
     assert live_gate_bps == 9890
 
     summary: Dict[str, Any] = {
-        "work_item": "IS-AFSPORK-9E0D29",
+        "work_item": "IS-TASK-9E0D29",
         "module_version": MODULE_VERSION_V55,
         "builds_on": ["BLG-BF595DAC", "BLG-DC5842AF", "BLG-DCA85F47", "BLG-81F11F44", "BLG-D4A9869E"],
         "github_repo_audit_20261127": {
@@ -1134,7 +1134,7 @@ def run_full_depth2_subtree_vs1_pep659_v55_verification() -> Dict[str, Any]:
             "ASTV1-D5: v5.4.0 split-brain op71..op74 merged into 78-op unified + 82-op v5.5 corpus with CPython PEP 659 adaptive bytecode telemetry",
         ],
         "gate": gate_rep,
-        "pillar1_is_afspork_9e0d29_depth2_subtree_vs1_gate": d2_bench,
+        "pillar1_is_task_9e0d29_depth2_subtree_vs1_gate": d2_bench,
         "pillar2_pep659_and_unified_78_82op_corpus": corp_bench,
         "aws_oss_nov30_2026_lock80": {
             "deadline_utc": "2026-11-30",

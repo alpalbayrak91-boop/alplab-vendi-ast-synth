@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """Pytest Suite for BDTC-IAI-qVS Extraction-Gym Operator & Portfolio Engine.
 
-Package   : KOTA-K4-fsporkulub-202611300450
+Package   : KOTA-K4-workerh-202611300450
 Work Item : IS-K4-BDTC-IAI-QVS-EXTRACTION-GYM-20261130
 Topic     : KONU-4-ONCU-ARGE-VITRIN
 Compliance: Zero warnings under python3 -W error, zero ASCII-36 bytes (USD only).
@@ -99,7 +99,6 @@ class TestBdtcIaiQvsExtractionGym(unittest.TestCase):
         candidates = [
             root / "alplab-vendi-ast-synth" / "benchmarks" / "extraction_gym_real13",
             root / "benchmarks" / "extraction_gym_real13",
-            Path("/home/alp/workspace/agent-hub/projects/alplab-vendi-ast-synth/benchmarks/extraction_gym_real13"),
         ]
         bench_dir = next((c for c in candidates if c.is_dir()), None)
         self.assertIsNotNone(bench_dir, "extraction_gym_real13 benchmark directory must exist")

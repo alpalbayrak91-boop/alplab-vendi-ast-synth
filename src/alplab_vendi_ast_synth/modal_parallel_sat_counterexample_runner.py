@@ -5,7 +5,7 @@ Offloads Cube-and-Conquer SAT shards, Ramsey R(3, k) circulant/bicirculant
 counterexample scans, and AST rewrite counterexample fuzzing to Modal's
 Starter free tier (30.00 USD/month card-verified, 5.00 USD/month strict
 zero-card base) via standard @app.function().starmap() while enforcing
-exact integer micro-USD cost guards and zero alp-bulut CPU overload.
+exact integer micro-USD cost guards and zero host CPU overload.
 
 All currency values are expressed strictly in integer micro-USD (1.00 USD =
 1,000,000 micro-USD) or USD text (zero ASCII 36 characters).

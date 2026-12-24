@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
 """vendi-ast-forge v1.1.0 — Self-Contained 50-Step Evolutionary AST Synthesis & PG17 Backtest
-(IS-AALPESS-5BB6F4 / KONU-4-ONCU-ARGE-VITRIN / Paket KOTA-K4-keremp309-202611290450).
+(IS-TASK-5BB6F4 / KONU-4-ONCU-ARGE-VITRIN / Paket KOTA-K4-workerk-202611290450).
 
 Closes VAF-D0 (sandbox self-containment), VAF-D1 (commutative & flipped-relational AST
 canonicalization), VAF-D2 (tariff slope 100 vs 120 cents/km bucket separation), and
@@ -23,8 +23,8 @@ import random
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 EVO50_VERSION = "1.1.0"
-EVO50_WORK_ITEM_ID = "IS-AALPESS-5BB6F4"
-EVO50_PACKAGE_CODE = "KOTA-K4-keremp309-202611290450"
+EVO50_WORK_ITEM_ID = "IS-TASK-5BB6F4"
+EVO50_PACKAGE_CODE = "KOTA-K4-workerk-202611290450"
 
 
 def assert_kural3_zero_chr36_evo(text: str) -> None:
@@ -59,7 +59,7 @@ PG17_CIKTI_ARSIV_INVENTORY: Dict[str, Any] = {
 PG17_CIKTI_ARSIV_8_SEEDS: Tuple[Dict[str, Any], ...] = (
     {
         "seed_slot": 0,
-        "gorev_anahtari": "SAAT-fsporkulubu9-202611290820",
+        "gorev_anahtari": "SAAT-workerh-202611290820",
         "kip": "task",
         "karakter": 6520,
         "sha256": "db67ebd0fe90388c29c3745da3f0601175bfc143f902ca4452fe055d68cd0891",
@@ -68,7 +68,7 @@ PG17_CIKTI_ARSIV_8_SEEDS: Tuple[Dict[str, Any], ...] = (
     },
     {
         "seed_slot": 1,
-        "gorev_anahtari": "SAAT-keremp309-202611290505",
+        "gorev_anahtari": "SAAT-workerk-202611290505",
         "kip": "task",
         "karakter": 8949,
         "sha256": "980df650483b8608193a4858011718df569c05c8565bed533bea3045a2c0452d",
@@ -95,7 +95,7 @@ PG17_CIKTI_ARSIV_8_SEEDS: Tuple[Dict[str, Any], ...] = (
     },
     {
         "seed_slot": 4,
-        "gorev_anahtari": "SAAT-fsporkulubu9-202611290505",
+        "gorev_anahtari": "SAAT-workerh-202611290505",
         "kip": "task",
         "karakter": 6037,
         "sha256": "dee84e25692f875070f7864bb82c6b3ca466e681f900f8f10dc1bc4966c1200c",
@@ -104,7 +104,7 @@ PG17_CIKTI_ARSIV_8_SEEDS: Tuple[Dict[str, Any], ...] = (
     },
     {
         "seed_slot": 5,
-        "gorev_anahtari": "KOTA-K4-fsporkulub-202611290335",
+        "gorev_anahtari": "KOTA-K4-workerh-202611290335",
         "kip": "task",
         "karakter": 7790,
         "sha256": "91c5a14544e9e6cbd1c8935fd330c5c8b07a2b91ad7ada391b3c7c8323f1466d",
@@ -113,7 +113,7 @@ PG17_CIKTI_ARSIV_8_SEEDS: Tuple[Dict[str, Any], ...] = (
     },
     {
         "seed_slot": 6,
-        "gorev_anahtari": "KOTA-K4-keremp309-202611290335",
+        "gorev_anahtari": "KOTA-K4-workerk-202611290335",
         "kip": "task",
         "karakter": 5028,
         "sha256": "ba2b1f9391c742b4b12e566f4d2ed828b13432023a6c0c8cc98a92207c3a9416",

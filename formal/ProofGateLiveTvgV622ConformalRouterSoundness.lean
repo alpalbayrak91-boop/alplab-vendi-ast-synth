@@ -2,7 +2,7 @@
 /-!
 # ProofGate-Live TVG v6.2.2 Split-Conformal & LOCO-CV Router Formal Soundness (Pure Lean 4.36.0 Core)
 
-Work Item: IS-AGUGILO-C589AF | Package: SAAT-fsporkulubu9-202611282350 | Topic: KONU-4-ONCU-ARGE-VITRIN
+Work Item: IS-TASK-C589AF | Package: SAAT-workerh-202611282350 | Topic: KONU-4-ONCU-ARGE-VITRIN
 Zero imports, `--trust=0 -DwarningAsError=true`, `0 sorryAx`, `0` ASCII-36 bytes (USD only).
 
 Proves 17 machine-checked theorems backing `vitrin/proofgate_live_tvg_sarif_router.py` (v3.2.0)

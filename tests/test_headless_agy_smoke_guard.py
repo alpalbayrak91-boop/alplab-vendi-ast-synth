@@ -140,7 +140,7 @@ class HeadlessAgySmokeGuardTests(unittest.TestCase):
             self.assertEqual(payload["exit_code"], 0)
             self.assertTrue(out.is_file())
             parsed = json.loads(out.read_text(encoding="utf-8"))
-            self.assertEqual(parsed["is_id"], "IS-AWEBGEM-AFE1BE")
+            self.assertEqual(parsed["is_id"], "IS-TASK-AFE1BE")
             self.assertEqual(parsed["wait_ms_before_async"], 10000)
             self.assertEqual(parsed["timeout_ceiling_sec"], 420)
 

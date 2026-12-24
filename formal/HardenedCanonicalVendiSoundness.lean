@@ -6,7 +6,7 @@ import Mathlib.Data.Fintype.Fin
 SPDX-License-Identifier: MIT
 # Hardened Canonical Vendi-2 Soundness & Quality-Gated CreativeDC Dominance
 
-Package: `KONU-4-ONCU-ARGE-VITRIN` (`KOMUTAN-DALGA-20261203-08-keremp309`)
+Package: `KONU-4-ONCU-ARGE-VITRIN` (`KOMUTAN-DALGA-20261203-08-workerk`)
 Closes item 6 of `DEADEND-K4-NAIVE-VENDI-AST-ALPHA-DEADCODE-JACOBI-SPECGAMING-20261202`
 ("lean_lines=15 trivial wrappers") with universal algebraic, order-theoretic, and
 kernel-invariance theorems over `ℕ`, `ℝ`, and arbitrary types `α, β`.

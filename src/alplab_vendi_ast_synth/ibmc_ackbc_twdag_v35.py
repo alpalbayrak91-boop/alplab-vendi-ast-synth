@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v3.5.0: Incremental Bounded-Horizon Congruence Equivalence Checker
 (ASP Modulo Equivalence / BMC G_k Fixpoint), AC-Modulo Knuth-Bendix Completion (Peterson-Stickel

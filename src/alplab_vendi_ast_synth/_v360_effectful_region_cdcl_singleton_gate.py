@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
 """Pure-AST Plateau-Free Zero-Dunder Zero-Loop Zero-Dead-Store 111-Singleton Supermodular Gate
-for IS-AFSPORK-5E8E1B (alplab-vendi-ast-synth EffectfulRegionDagExtractorV36 + LazyAcyclicityPropagatorV36
+for IS-TASK-5E8E1B (alplab-vendi-ast-synth EffectfulRegionDagExtractorV36 + LazyAcyclicityPropagatorV36
 + extraction-gym JSON Adapter + 126-Operator Reconciled Spectrum, 33633 bps).
 Matches Pure-Init Lean 4.36.0 `konu4V36EffectfulRegionCdclGateBps`
 (`formal/EffectfulRegionDagCdclV36Soundness.lean`, thm20..thm28)

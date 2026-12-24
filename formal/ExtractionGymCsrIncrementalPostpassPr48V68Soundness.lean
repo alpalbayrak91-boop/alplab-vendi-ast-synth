@@ -20,7 +20,7 @@ soundness proofs for `egraphs-good/extraction-gym` PR #48 & `QvsBeamDagExtractor
 3. Zero-Allocation Epoch Scratch, Global `inc_cost` Pruning, Incremental Frobenius `qVS_2`,
    16-Dataset Live `rustc 1.100.1` Dominance Witnesses, and 6-Ring Supermodular Gate (`+2 bps` Hessian).
 
-Package: SAAT-fsporkulubu9-202611290405 | Work Item: IS-AFSPORK-56C21D | Cost: 0.0000 USD | chr36: 0
+Package: SAAT-workerh-202611290405 | Work Item: IS-TASK-56C21D | Cost: 0.0000 USD | chr36: 0
 -/
 
 namespace AlpLab.ExtractionGymCsrQvsV68

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v3.4.0: Multivariate Fraction-Field Canonicalization (Q(x_1,...,x_k)),
 Domain-Guarded Removable-Singularity AST Compression, Linear-Time O(N*r^2 + r^3) Adaptive Spectral

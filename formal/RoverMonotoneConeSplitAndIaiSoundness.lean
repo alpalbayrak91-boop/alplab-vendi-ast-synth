@@ -1,7 +1,7 @@
 -- SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 -- SPDX-License-Identifier: MIT
 /-
-  KONU-4-ONCU-ARGE-VITRIN | SAAT-fsporkulubu9-202611301920
+  KONU-4-ONCU-ARGE-VITRIN | SAAT-workerh-202611301920
   Pure-Init Lean 4.36.0 (--trust=0 -DwarningAsError=true) Constructive Soundness Module:
     1. Monotone Cone-Split Branch-and-Bound Global Lower-Bound Pruning
     2. Dominator-Stripped Incumbent-as-Ingredient (IaI) 4-Hop Pairwise Cone Intersection

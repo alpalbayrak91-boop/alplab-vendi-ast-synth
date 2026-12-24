@@ -3,7 +3,7 @@
 # Konu12StubbornSidonReflectionAndAnchorLaw.lean
 
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye (ORCID 0009-0008-9737-4477)
-Package: SAAT-alpeinstein2-202612060620 | Topic: KONU-12-NE-YAPABILIRIZ
+Package: SAAT-workerb-202612060620 | Topic: KONU-12-NE-YAPABILIRIZ
 
 ## Scope Disclosure (What Is Proved vs. What Is Not Proved)
 

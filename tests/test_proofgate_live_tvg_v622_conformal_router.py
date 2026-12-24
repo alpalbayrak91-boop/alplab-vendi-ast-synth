@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""Host Pytest & Unittest Verification Suite for IS-AGUGILO-C589AF:
+"""Host Pytest & Unittest Verification Suite for IS-TASK-C589AF:
 TVG v3.1 rc_sn_z2 C_strong Split-Conformal (alpha=0.05, q_hat=0.3569) & LOCO-CV (C_strong*=0.5943)
 Policy Profiles Wired into ProofGate-Live Cloud Run SARIF v2.1.0 Router.
 
@@ -9,6 +9,7 @@ Zero external dependencies required (FastAPI TestClient exercised when available
 """
 from __future__ import annotations
 
+import os
 import io
 import json
 import pathlib
@@ -316,7 +317,7 @@ class TestProofGateLiveTvgV622ConformalRouter(unittest.TestCase):
         except ModuleNotFoundError:
             pass
 
-        live_dir = pathlib.Path("/home/alp/dunyalab/deploy/proofgate_live")
+        live_dir = pathlib.Path(os.environ.get("PROOFGATE_LIVE_DIR", "deploy/proofgate_live"))
         if (live_dir / "tvg_v62_router.py").is_file():
             if str(live_dir) not in sys.path:
                 sys.path.insert(0, str(live_dir))

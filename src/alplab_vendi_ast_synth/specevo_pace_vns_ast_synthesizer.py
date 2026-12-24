@@ -8,7 +8,7 @@ Grounded in verified literature:
 - Vendi Novelty Score (https://arxiv.org/abs/2602.10062, Feb/May 2026) & Vendi Score
   (https://arxiv.org/abs/2210.02410, https://arxiv.org/abs/2310.12952):
   Linear-time incremental diversity novelty score VNS_2 via Mercer-PSD feature Gram covariance.
-- v1.1.0 hardening (IS-AKEREMP-42D84E): Closes 4 live soundness defects (SPECEVO-D1..D4):
+- v1.1.0 hardening (IS-TASK-42D84E): Closes 4 live soundness defects (SPECEVO-D1..D4):
   (D1) Exact symmetric Jacobi PSD check in exact_vendi_vs2_from_gram (min_eig >= -1e-9),
   (D2) AlphaNormalizer canonicalizes non-EAP FunctionDef.name to '_fn' (prevents rename-clone bypass),
   (D3) Fail-closed unit-norm & finiteness validation in IncrementalVNS2Index,

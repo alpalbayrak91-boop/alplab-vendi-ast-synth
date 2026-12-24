@@ -5,7 +5,7 @@
   Pure-Init Lean 4.36.0 (--trust=0 -DwarningAsError=true, zero imports, zero ASCII-36 bytes,
   zero Classical.choice, zero sorryAx, zero finite-decide-only numeric theorems).
 
-  KONU-12 / IS-KAPANIS-AFSPORK-5D0B3B Formal Synthesis:
+  KONU-12 / IS-KAPANIS-TASK-5D0B3B Formal Synthesis:
   1. Universal post-specialization hinge elision:
        (if decide (d <= incl) then 0 else d - incl) = maxInt 0 (d - incl)
      closing the formal gap between pre-specialization hinge rules and post-specialization diff_d.

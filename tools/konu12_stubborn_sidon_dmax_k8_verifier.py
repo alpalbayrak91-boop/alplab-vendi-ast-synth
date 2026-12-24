@@ -2,7 +2,7 @@
 """Exact Half-Diameter Reflection & {2,3,4,5}-Anchor Solver for Stubborn Sidon Sets.
 
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye (ORCID 0009-0008-9737-4477)
-Package: SAAT-alpeinstein2-202612060620 | Topic: KONU-12-NE-YAPABILIRIZ
+Package: SAAT-workerb-202612060620 | Topic: KONU-12-NE-YAPABILIRIZ
 
 Computes and cross-verifies maximally stubborn (anti-collapsible) k-element Sidon sets
 A subset {0, ..., D} (0 in A, D in A) satisfying m*(A) = 2*D + 1, i.e., A mod m fails to
@@ -454,7 +454,7 @@ def build_verification_report() -> Dict[str, object]:
     assert [b3_counts[n] for n in range(1, 8)] == [0, 0, 0, 0, 1, 4, 9]
 
     payload = {
-        "package": "SAAT-alpeinstein2-202612060620",
+        "package": "SAAT-workerb-202612060620",
         "topic": "KONU-12-NE-YAPABILIRIZ",
         "sequences": {
             "D_max_k2_to_8": [EXPECTED_D_MAX[k] for k in range(2, 9)],

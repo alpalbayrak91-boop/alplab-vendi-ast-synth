@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v4.0.0 Core (_cebh_dag_m1_core_v40.py):
 1. Zero-Dunder Immortal-Singleton Pure-AST Supermodular Gate (konu4_cebh_shareddag_m1bench_v40_gate_bps)

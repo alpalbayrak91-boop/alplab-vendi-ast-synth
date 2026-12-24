@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v5.9.3 (IS-AFSPORK-28EF82 / SAAT-fsporkulubu9-202611281350):
+"""alplab-vendi-ast-synth v5.9.3 (IS-TASK-28EF82 / SAAT-workerh-202611281350):
 ProofGate OC-EMI Yield/YieldFrom/Await Frame-Suspension Octagon Invalidation Barrier,
 Lexical Closure-Cell & Global Partitioner, ODeSSy Abductive Post-Suspension Guard Splitter,
 Closure-Pinned Liveness DSE, 6,200-Trial Generator/Coroutine/Galois PBT Engine, Reconciled
@@ -80,8 +80,8 @@ else:
     from alplab_vendi_ast_synth.v592_oc_emi_dyadic_iai_secular_bridge import NEW_OPERATORS_4_V592
 
 MODULE_VERSION_V593 = "5.9.3"
-WORK_ITEM_V593 = "IS-AFSPORK-28EF82"
-PACKAGE_CODE_V593 = "SAAT-fsporkulubu9-202611281350"
+WORK_ITEM_V593 = "IS-TASK-28EF82"
+PACKAGE_CODE_V593 = "SAAT-workerh-202611281350"
 DEADEND_CLOSED_V593 = "DEADEND-K4-V593-YIELD-AWAIT-FRAMESUSP-NONLOCALCRASH-CELLDSE-IFEXPRESTORE-20261128"
 
 _SPECTRUM_CACHE_V593: Optional[Dict[str, Any]] = None
@@ -396,7 +396,7 @@ def run_fs_d1_to_d6_defect_closure_benchmark_v593() -> Dict[str, Any]:
 
 
 def run_frame_suspension_pbt_suite_v593(trials: int = 6000, seed: int = 20261128) -> Dict[str, Any]:
-    assert trials >= 5000, "IS-AFSPORK-28EF82 requires >= 5,000 PBT trials"
+    assert trials >= 5000, "IS-TASK-28EF82 requires >= 5,000 PBT trials"
     cache_key = (int(trials), int(seed))
     if cache_key in _PBT_CACHE_V593:
         return dict(_PBT_CACHE_V593[cache_key])

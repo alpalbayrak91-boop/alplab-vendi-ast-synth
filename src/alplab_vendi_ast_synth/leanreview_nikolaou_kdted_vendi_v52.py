@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
 """
-AlpLab KONU-4 v5.2.2 (IS-AFSPORK-B03016):
+AlpLab KONU-4 v5.2.2 (IS-TASK-B03016):
 LeanReviewBench (arXiv:2611.30361) + Nikolaou Proof Dissimilarity (arXiv:2611.31811v1)
 + Pasarkar-Dieng Vendi Anomaly Score VAS (arXiv:2611.12871) + Exact Zhang-Shasha (1989)
 & Yujian-Bo (2007) Metric + Memoized Canonical Kernel-DAG Skeleton + Mercer-PSD Subtree/Bigram
@@ -1461,7 +1461,7 @@ def run_full_verification(pbt_trials: int = 10_000) -> Dict[str, object]:
     out: Dict[str, object] = {
         "module": "leanreview_nikolaou_kdted_vendi_v52",
         "version": MODULE_VERSION_V522,
-        "work_item_id": "IS-AFSPORK-B03016",
+        "work_item_id": "IS-TASK-B03016",
         "builds_on": ["BLG-BF595DAC", "BLG-DC5842AF", "BLG-DCA85F47", "BLG-81F11F44", "BLG-D4A9869E"],
         "ted_metric_axioms_ok": ted_metric_ok,
         "yujian_bo_metric_axioms_ok": yb_metric_ok,

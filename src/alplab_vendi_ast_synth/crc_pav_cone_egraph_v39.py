@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 AlpLab Research (fsporkulubu9@gmail.com)
+# SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
 """alplab-vendi-ast-synth v3.9.0: Inductive PAV-Isotonic + Conformal Risk Control (CRC) PR SARIF
 Gate, Lexicographic Subadditive-Cone Provenance Semiring Colored E-Graph, Zero-Dunder [-5..105]

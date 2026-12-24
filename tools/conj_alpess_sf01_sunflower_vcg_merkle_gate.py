@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 """
-KONU-4-ONCU-ARGE-VITRIN | HIBRIT-KESIF-202612031037-64F3B8 | IS-AALPESS-F3A112
+KONU-4-ONCU-ARGE-VITRIN | HIBRIT-KESIF-202612031037-64F3B8 | IS-TASK-F3A112
 CONJ-ALPESS-SF-01: 3-Bacakli Navlun Paketlerinde Aycicegi Klik Baskilama,
 Kesin Dal-ve-Sinir WDP + VCG-Clarke DSIC/IR Korunumu ve OEIS-Disi 3-Aycicegi Sayaci.
 Maliyet: 0.0000 USD (sifir para sembolu).

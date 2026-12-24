@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """Upstream Rust + Python PR Benchmark & Verification Suite for egraphs-good/extraction-gym.
 
-Package: SAAT-fsporkulubu9-202611300520
+Package: SAAT-workerh-202611300520
 Work Item: IS-K4-EXTRACTION-GYM-RUST-QVS-PR-KIT-20261130
 Policy: Zero ASCII-36 bytes (USD only), GH007 noreply author hygiene, 0 warnings under -W error.
 """

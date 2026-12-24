@@ -1,7 +1,7 @@
 {
   "schema": "AlpLab.ExtractionGym.BoxFilter4BendersConeSplitReceipt.v1",
-  "work_item": "SAAT-fsporkulubu9-202611302120",
-  "is_id": "IS-AFSPORK-83475C",
+  "work_item": "SAAT-workerh-202611302120",
+  "is_id": "IS-TASK-83475C",
   "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
   "version": "7.1.0",
   "marginal_cost_usd": "0.0000 USD",

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """
 AlpLab Bulut v15 - KONU-5-FIRSAT-KOTA-RADARI
-Paket: HIBRIT-KESIF-202611292137-E6471F | Hesap: parska97
+Paket: HIBRIT-KESIF-202611292137-E6471F
 Gorev:
   (1) Zenodo 20932892, 22599367 + EuropePMC 42853953, 43040943 + arXiv BSSw (2211.07436v2, 2307.11502v1)
       kayitlari icin {acik_erisim, lisans, RSE-iliskisi, tarih, kaynak} JSON semasi.
@@ -247,7 +247,7 @@ RAW_RECORDS = [
 
 REF_DATE = date(2026, 11, 29)
 TIMESTAMP_UTC = "2026-11-29T21:45:00Z"
-SEED_BYTES = hashlib.sha256(b"HIBRIT-KESIF-202611292137-E6471F-parska97-ed25519").digest()
+SEED_BYTES = hashlib.sha256(b"HIBRIT-KESIF-202611292137-E6471F-worker-q-ed25519").digest()
 PUBLIC_KEY_BYTES = ed25519_publickey(SEED_BYTES)
 
 
@@ -288,7 +288,7 @@ def build_evaluated_records_and_manifests():
 
         payload_obj = {
             "paket_kodu": "HIBRIT-KESIF-202611292137-E6471F",
-            "hesap": "parska97",
+            "hesap": "worker-q",
             "timestamp_utc": TIMESTAMP_UTC,
             "kayit_id": rec["kayit_id"],
             "doi_veya_pmid": rec["doi_pmid"],
@@ -390,7 +390,7 @@ if __name__ == "__main__":
     report = {
         "paket_kodu": "HIBRIT-KESIF-202611292137-E6471F",
         "konu": "KONU-5-FIRSAT-KOTA-RADARI",
-        "hesap": "parska97",
+        "hesap": "worker-q",
         "agirliklar": {"w1": float(W1), "w2": float(W2), "w3": float(W3), "w4": float(W4), "toplam": float(W1 + W2 + W3 + W4)},
         "roc_auc": auc,
         "hipotez_esigi": 0.85,

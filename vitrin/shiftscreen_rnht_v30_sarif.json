@@ -48,9 +48,9 @@
         }
       ],
       "properties": {
-        "workItem": "IS-AFSPORK-D0BB41",
+        "workItem": "IS-TASK-D0BB41",
         "liveGateScoreBps": 62284,
-        "merkleSha256": "86a1ceff4530608081aa3e78826be501dac42c8e62a049211d62d17df3269d93",
+        "merkleSha256": "d521768772c8835931e4f9d47143e3175d538ac2de68e9d9390edfa1ed778e22",
         "kural3Chr36Bytes": 0
       }
     }

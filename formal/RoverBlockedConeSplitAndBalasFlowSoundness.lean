@@ -1,7 +1,7 @@
 -- SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 -- SPDX-License-Identifier: MIT
 /-
-  KONU-4-ONCU-ARGE-VITRIN — IS-AFSPORK-83475C
+  KONU-4-ONCU-ARGE-VITRIN — IS-TASK-83475C
   Constructive Soundness Proofs for:
     1. Blocked Stopped-Cone Hyperpath Lower-Bound Decomposition & Dominance over Unblocked Split,
     2. Exhaustive Binary Decision-Tree Cube Partition Certifier,

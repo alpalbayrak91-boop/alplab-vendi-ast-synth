@@ -5,7 +5,7 @@
 # Set Cover Even-Threshold GL_4(GF(2)) Block Decoupling & R=6 / R=7 Mod-16 Pascal Closure
 
 Formal verification module for package `TAKIP-OEIS-21307-ANUM-SYNC-20261208`
-(`KONU-4-ONCU-ARGE-VITRIN`, account `mahmutmaho3169`, cost `0.0000 USD`).
+(`KONU-4-ONCU-ARGE-VITRIN`, account `worker-l`, cost `0.0000 USD`).
 
 Transparency note: zero `sorry`, zero `decide`, zero `omega`, zero `set_option`,
 zero `Classical.choice`, and zero `Quot.sound`.

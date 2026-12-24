@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""Frame-Suspension Hardened OC-EMI AST Canonicalizer (v5.9.3 / IS-AFSPORK-28EF82)
+"""Frame-Suspension Hardened OC-EMI AST Canonicalizer (v5.9.3 / IS-TASK-28EF82)
 and 6,000-Trial Generator + Coroutine Property-Based Testing Engine.
 Zero external dependencies; USD only (0 ASCII-36 bytes, KURAL-3).
 """

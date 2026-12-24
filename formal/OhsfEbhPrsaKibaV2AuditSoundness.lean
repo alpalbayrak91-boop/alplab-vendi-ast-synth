@@ -3,7 +3,7 @@
   OhsfEbhPrsaKibaV2AuditSoundness.lean
   Pure-Init Lean 4.36.0 Formal Certification (0 external imports, 0 sorry, 0 warnings)
   Work Item : IS-K4-OHSF-EBH-PRSA-KIBA-V2AUDIT-20261201 (KONU-4-ONCU-ARGE-VITRIN)
-  Author    : AlpLab Research (SAAT-fsporkulubu9-202612010035)
+  Author    : AlpLab Research (SAAT-workerh-202612010035)
   Note      : Theorems t01..t10 are universal constructive proofs over all Nat/Int inputs
               (without `decide` on universal quantifiers); theorems t11..t16 verify concrete
               rational/integer benchmark and 6-ring gate boundary invariants via `decide`.

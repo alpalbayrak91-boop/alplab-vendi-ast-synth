@@ -5,7 +5,7 @@
 # Set Cover Even-Gap GF(2) Rank/Corank OGF & Mod-8 Multisection Soundness
 
 Clean-room formal verification for `TAKIP-SETCOVER-EVENGAP-OEIS-COI0-20261207`
-(`KONU-4-ONCU-ARGE-VITRIN`, account `alpeinstein2018`, 0.0000 USD, zero ASCII-36).
+(`KONU-4-ONCU-ARGE-VITRIN`, account `worker-b`, 0.0000 USD, zero ASCII-36).
 
 All 12 theorems are Pure-Init Lean 4.36.0 (`--trust=0`), zero `decide`, zero `omega`,
 `0 sorryAx`, `0 Classical.choice`, and `0 Quot.sound` (only `[propext]` from `simp only`).

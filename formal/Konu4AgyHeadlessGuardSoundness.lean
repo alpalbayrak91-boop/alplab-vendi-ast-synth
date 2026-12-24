@@ -2,7 +2,7 @@
 /-!
   Konu4AgyHeadlessGuardSoundness.lean
   Pure-Init Lean 4.36.0 soundness proofs for:
-    1. IS-AWEBGEM-AFE1BE AST Guard structural preservation (`safeTransform_preserves_guards`,
+    1. IS-TASK-AFE1BE AST Guard structural preservation (`safeTransform_preserves_guards`,
        `composeSafe_preserves_guards`, `iterSafeTransform_preserves_guards`,
        `stripTopGuard_strictly_drops`), and
     2. KIMI-A583CF2A8C / dd0d02e536bd1433 Headless `agy -p` 420-second ceiling &

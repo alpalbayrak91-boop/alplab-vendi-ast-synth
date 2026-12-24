@@ -5,7 +5,7 @@
 # Set Cover X_{h,R} (R=8, R=9, and Even R=2^m) Mod-32 Pascal Slice & Dyadic Corank Laws
 
 Formal Pure-Init Lean 4.36.0 proof module for KONU-4-ONCU-ARGE-VITRIN
-(Ozel Direktif #2, account fsporkulubu9@gmail.com, 2026-12-06 UTC, cost 0.0000 USD).
+(Ozel Direktif #2, account worker-h@example.org, 2026-12-06 UTC, cost 0.0000 USD).
 
 Strict Proof Hygiene:
 - Zero imports (Pure-Init kernel)

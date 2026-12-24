@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v6.6.0 (SAAT-fsporkulubu9-202611281720 |
+"""alplab-vendi-ast-synth v6.6.0 (SAAT-workerh-202611281720 |
 IS-K4-V660-TWDNNF-POSTPASS-SSACANON-154OP-20261128):
 
 1. Upstream `egraphs-good/extraction-gym` `FasterGreedyDagCoupledPostPassV66` & Real 13-File
@@ -111,7 +111,7 @@ else:
     )
 
 MODULE_VERSION_V66 = "6.6.0"
-PACKAGE_CODE_V66 = "SAAT-fsporkulubu9-202611281720"
+PACKAGE_CODE_V66 = "SAAT-workerh-202611281720"
 WORK_ITEM_V66 = "IS-K4-V660-TWDNNF-POSTPASS-SSACANON-154OP-20261128"
 FLEX_RESOLVED_V66 = "FLEX-202611281501-CA53C1"
 DISCUSSION_ANSWERED_V66 = "TRT-775E62B6"

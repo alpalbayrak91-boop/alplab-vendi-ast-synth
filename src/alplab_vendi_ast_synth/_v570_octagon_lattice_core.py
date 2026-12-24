@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """Miné (2006) Integer Octagon (`+-x +- y <= c`) Tight Closure + ROBDD Lattice,
 Alpha-Normalized Depth-2 Ruzicka Kernel, Hardened Cyclic Signed Jacobi, and
-CPython 3.13/3.14 PEP 744/836 `_GUARD_IP` Stencil Cost Core for v5.7.0 (IS-AFSPORK-E3CC4B).
+CPython 3.13/3.14 PEP 744/836 `_GUARD_IP` Stencil Cost Core for v5.7.0 (IS-TASK-E3CC4B).
 Zero ASCII-36 bytes (USD only).
 """
 from __future__ import annotations

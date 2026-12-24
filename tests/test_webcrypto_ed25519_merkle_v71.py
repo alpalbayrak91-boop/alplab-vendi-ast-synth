@@ -207,7 +207,9 @@ class TestWebCryptoEd25519MerkleV71(unittest.TestCase):
         self.assertEqual(thms, prints)
 
         lean_bin = shutil.which("lean") or (
-            "/home/alp/.elan/bin/lean" if pathlib.Path("/home/alp/.elan/bin/lean").is_file() else None
+            str(pathlib.Path.home() / ".elan/bin/lean")
+            if (pathlib.Path.home() / ".elan/bin/lean").is_file()
+            else None
         )
         if lean_bin is not None:
             proc = subprocess.run(

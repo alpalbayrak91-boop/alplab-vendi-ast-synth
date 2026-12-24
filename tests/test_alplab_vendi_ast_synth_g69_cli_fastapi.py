@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """Comprehensive test suite for ProofGate Gate 6.9 v2.0 SARIF Action & Alpess/BorsaLab AST Pool.
 
-Task ID : IS-AALPESS-E0EC69 (IS-K4-G69-GH-SARIF-ACTION-02)
+Task ID : IS-TASK-E0EC69 (IS-K4-G69-GH-SARIF-ACTION-02)
 Topic   : KONU-4-ONCU-ARGE-VITRIN
 Cost    : 0.0000 USD | 0 chr(36) | 0 host-path leaks.
 """

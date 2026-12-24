@@ -36,7 +36,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 MODULE_VERSION_G70_V71 = "7.1.0"
-WORK_ITEM_ID_G70_V71 = "IS-AKEREMP-17DAC6"
+WORK_ITEM_ID_G70_V71 = "IS-TASK-17DAC6"
 CLI_ENTRYPOINT_G70_V71 = "proofgate-g70-v71-scoped-sarif"
 
 G70_V71_ROUTES: Tuple[str, ...] = (

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-FileCopyrightText: 2026 AlpLab Research (KONU-4-ONCU-ARGE-VITRIN)
 // SPDX-License-Identifier: MIT
-// Paket: HIBRIT-KESIF-202611301937-902877 | Hesap: fsporkulubu9
+// Paket: HIBRIT-KESIF-202611301937-902877
 // Zero-dependency W3C WebCrypto (crypto.subtle) 1000-Agent RFC 9162 Binary-Split
 // Merkle Tree + Ed25519 Root & STH Signer + 5-Regime 1000-Node Verification
 // Benchmark (including Flat-Arena Level-Order Slab Multiproof < 50 ms) +

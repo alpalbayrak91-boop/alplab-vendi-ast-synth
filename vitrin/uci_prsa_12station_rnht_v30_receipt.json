@@ -1,6 +1,6 @@
 {
-  "work_item": "IS-AFSPORK-D0BB41",
-  "package_code": "SAAT-fsporkulubu9-202611290520",
+  "work_item": "IS-TASK-D0BB41",
+  "package_code": "SAAT-workerh-202611290520",
   "module_version": "3.0.0",
   "operator_id": "OP-K4-SHIFTSCREEN-RNHT-CENSORED-EPBH-V30-GATE-20261129",
   "deadend_closed": "DEADEND-K4-OHSF-V20-ASYMHT-TIES-UNWEIGHTEDEB-LOOWSUM-20261129",
@@ -213,5 +213,5 @@
   "live_gate_score_bps": 62284,
   "kural3_chr36_bytes": 0,
   "cost_usd": "0.0000 USD",
-  "merkle_sha256": "86a1ceff4530608081aa3e78826be501dac42c8e62a049211d62d17df3269d93"
+  "merkle_sha256": "d521768772c8835931e4f9d47143e3175d538ac2de68e9d9390edfa1ed778e22"
 }

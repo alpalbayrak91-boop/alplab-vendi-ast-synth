@@ -4,7 +4,7 @@
 """Unconditional z(14, 20; 3, 3) <= 136 Exact Farkas + Venn-Pigeonhole Verifier & Pure-AST Vendi Gate.
 
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-Topic: KONU-4-ONCU-ARGE-VITRIN | Package: SAAT-fsporkulubu9-202612060435 | Cost: 0.0000 USD
+Topic: KONU-4-ONCU-ARGE-VITRIN | Package: SAAT-workerh-202612060435 | Cost: 0.0000 USD
 
 Primary Literature Grounding:
   - Kovari, Sos & Turan (1954), Colloq. Math. 3:50-57 (double-counting Zarankiewicz bound)

@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: MIT
 /-
 Konu4KrigingMirtVendiAndZarankiewiczSymbreakSoundness.lean
-Hesap: fsporkulubu9@gmail.com | Paket: KOTA-K4-fsporkulub-202612051905 | Konu: KONU-4-ONCU-ARGE-VITRIN
+Paket: KOTA-K4-workerh-202612051905 | Konu: KONU-4-ONCU-ARGE-VITRIN
 Kunye: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
 
 KANIT KURALLARI (b) ACIK BEYANI:
