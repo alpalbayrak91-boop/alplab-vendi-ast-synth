@@ -17,7 +17,7 @@ class TestPep562LazyInitAndBgCeqsat(unittest.TestCase):
             "dt_ms = (time.perf_counter() - t0) * 1000.0; "
             "loaded = [m for m in sys.modules if m.startswith('alplab_vendi_ast_synth')]; "
             "assert len(loaded) == 1, loaded; "
-            "assert pkg.__version__ == '7.3.0'; "
+            "assert pkg.__version__ == '8.4.0'; "
             "print(f'{dt_ms:.2f}')"
         )
         res = subprocess.run(

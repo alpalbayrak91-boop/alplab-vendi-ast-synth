@@ -7,6 +7,7 @@ import pathlib
 import shutil
 import subprocess
 import tempfile
+import tomllib
 import unittest
 
 import alplab_vendi_ast_synth as pkg_root_mod
@@ -20,17 +21,19 @@ from alplab_vendi_ast_synth.v730_semver_manifest_parity_auditor import (
 )
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
+# The package version lives in pyproject.toml; the tests follow it, so a release bump does not need edits here.
+CANON = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 
 
 class TestV730SemverManifestParityAuditor(unittest.TestCase):
     def test_01_five_surface_v730_parity_and_v600_closure(self) -> None:
         report = audit_v730_semver_and_release_manifest(REPO_ROOT)
-        self.assertEqual(report["canonical_version"], "7.3.0")
-        self.assertEqual(report["semver_tuple"], [7, 3, 0])
+        self.assertEqual(report["canonical_version"], CANON)
+        self.assertEqual(report["semver_tuple"], list(parse_strict_semver(CANON)))
         self.assertTrue(report["five_surface_parity"])
         self.assertTrue(report["v600_three_surface_parity"])
         self.assertTrue(report["monotone_above_v710"])
-        self.assertEqual(pkg_root_mod.__version__, "7.3.0")
+        self.assertEqual(pkg_root_mod.__version__, CANON)
         self.assertEqual(report["release_assets"]["asset_count"], 9)
         self.assertEqual(len(CANONICAL_V730_RELEASE_ASSETS), 9)
 
@@ -41,7 +44,7 @@ class TestV730SemverManifestParityAuditor(unittest.TestCase):
     def test_02_v710_auditor_accepts_monotone_v730_and_rejects_downgrade(self) -> None:
         v710_report = audit_v710_repository_release(REPO_ROOT)
         self.assertEqual(v710_report["version"], "7.1.0")
-        self.assertEqual(v710_report["package_version"], "7.3.0")
+        self.assertEqual(v710_report["package_version"], CANON)
         self.assertEqual(parse_strict_semver("v7.3.0"), (7, 3, 0))
         self.assertTrue(semver_le((7, 1, 0), (7, 3, 0)))
         self.assertFalse(semver_le((7, 3, 0), (7, 1, 0)))
@@ -64,7 +67,7 @@ class TestV730SemverManifestParityAuditor(unittest.TestCase):
             # Inject citation version drift -> fail closed
             cit = tmp_root / "CITATION.cff"
             orig_cit = cit.read_text(encoding="utf-8")
-            cit.write_text(orig_cit.replace('version: "7.3.0"', 'version: "3.2.0"'), encoding="utf-8")
+            cit.write_text(orig_cit.replace(f'version: "{CANON}"', 'version: "3.2.0"'), encoding="utf-8")
             with self.assertRaises(ValueError):
                 audit_v730_semver_and_release_manifest(tmp_root)
             cit.write_text(orig_cit, encoding="utf-8")
