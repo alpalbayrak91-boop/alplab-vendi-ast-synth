@@ -1,4 +1,4 @@
-# alplab-vendi-ast-synth (v7.3.0)
+# alplab-vendi-ast-synth (v8.4.0)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10--3.13](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776AB.svg)](https://www.python.org/)

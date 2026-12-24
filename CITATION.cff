@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use alplab-vendi-ast-synth in your research, please cite it using this metadata."
 title: "alplab-vendi-ast-synth: Vendi-Guided AST Co-Evolution, Exact-Rational DAG EqSat, RFC 9162 Legendre Duality, and Lean 4.36.0 Soundness Suite"
-version: "7.3.0"
-date-released: "2026-12-01"
+version: "8.4.0"
+date-released: "2026-12-06"
 license: "MIT"
 repository-code: "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth"
 url: "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth"

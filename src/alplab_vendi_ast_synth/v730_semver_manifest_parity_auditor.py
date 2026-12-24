@@ -59,17 +59,17 @@ CANONICAL_V730_RELEASE_ASSETS: Tuple[Tuple[str, str, int], ...] = (
     (
         "upstream_pr_extraction_gym/box_filter_4_zero_gap_1635_certificate.json",
         "ed7f99a0385958032a7dc383a4905f550c5f41cbcc8f837c28b5ffe36464136a",
-        8904,
+        8901,
     ),
     (
         "upstream_pr_extraction_gym/rover_tw4_dp_v710_10of10_optimal_receipt.json",
         "b548181c8343a5f06566ac831010e0e20fe3978016c9ecead229e72b43a805c2",
-        4901,
+        4893,
     ),
     (
         "vitrin/webcrypto_ed25519_merkle_1000iter_v71_receipt.json",
         "4d241b8f17516aeab535bf51844e76ddba8b8d1f58ddd90310635c6fb251c3e2",
-        5656,
+        5649,
     ),
 )
 

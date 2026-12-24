@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""alplab-vendi-ast-synth v7.3.0: EvoMem-GabaReplay Cross-Episode AST Co-Evolution,
+"""alplab-vendi-ast-synth v8.4.0: EvoMem-GabaReplay Cross-Episode AST Co-Evolution,
 Exact-Rational Hash-Consed DAG EqSat, Leave-One-Out VAS_2 Sybil Gate,
 OASIS SARIF v2.1.0 Cloud Run Microservice, and Pure-Init Lean 4.36.0 Soundness Proofs.
 
@@ -12,7 +12,7 @@ from __future__ import annotations
 import importlib
 from typing import Any
 
-__version__ = "7.3.0"
+__version__ = "8.4.0"
 
 _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     # ._evomem_vas_core_v32
